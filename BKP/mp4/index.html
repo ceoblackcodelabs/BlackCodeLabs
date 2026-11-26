@@ -281,6 +281,14 @@
     .story-section .glass-card :is(p, span) { color: #4a1525; }
     .story-section .glass-card i { color: #b83265; }
     .story-section .glass-card > div { background: rgba(255,255,255,0.35); border-color: rgba(184,50,101,0.35); }
+
+    /* --- FIX: Make the very first section appear immediately --- */
+    #sec-1 .glass-card,
+    #sec-1 .glass-card > :is(h1, h2, h3, p, span, button) {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
   </style>
 </head>
 
