@@ -556,127 +556,65 @@
         setTimeout(() => heart.remove(), 1200);
       });
 
+      // --- 4. Ambient White Noise Audio (Web Audio API) ---
       let audioCtx = null;
       let isPlaying = false;
-      let intervalId = null;
-      let master = null;
+      let noiseSource = null;
+      let masterGain = null;
 
-      const A4 = 432;
-      const hz = (semi) => A4 * Math.pow(2, semi / 12);
-      const scale = [-7, -5, -3, 0, 2, 5, 7, 9, 12].map(hz);
-
-      const buildEngine = () => {
+      const buildNoiseEngine = () => {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        master = audioCtx.createGain();
-        master.gain.value = 0;
-        const delay = audioCtx.createDelay(2);
-        delay.delayTime.value = 0.55;
-        const fb = audioCtx.createGain();
-        fb.gain.value = 0.42;
-        const wet = audioCtx.createGain();
-        wet.gain.value = 0.45;
-        const tone = audioCtx.createBiquadFilter();
-        tone.type = 'lowpass';
-        tone.frequency.value = 2800;
-        master.connect(audioCtx.destination);
-        master.connect(delay);
-        delay.connect(tone); tone.connect(fb); fb.connect(delay);
-        tone.connect(wet); wet.connect(audioCtx.destination);
 
-        [hz(-19), hz(-12)].forEach((f, i) => {
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          const lfo = audioCtx.createOscillator();
-          const lg = audioCtx.createGain();
-          o.type = 'sine'; o.frequency.value = f;
-          g.gain.value = 0.05;
-          lfo.frequency.value = 0.08 + i * 0.04;
-          lg.gain.value = 0.025;
-          lfo.connect(lg); lg.connect(g.gain);
-          o.connect(g); g.connect(master);
-          o.start(); lfo.start();
-        });
-      };
+        // Master volume control
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        masterGain.connect(audioCtx.destination);
 
-      const noiseBuffer = () => {
-        const len = audioCtx.sampleRate * 2;
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-        return buf;
-      };
+        // Create a 2-second buffer of white noise
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
 
-      const fluteNote = (freq, dur) => {
-        const t = audioCtx.currentTime;
-        const g = audioCtx.createGain();
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.16, t + 0.35);
-        g.gain.setValueAtTime(0.16, t + dur - 0.2);
-        g.gain.linearRampToValueAtTime(0, t + dur + 0.7);
-        g.connect(master);
+        // Create the looping noise source
+        noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = noiseBuffer;
+        noiseSource.loop = true;
 
-        [[1, 1], [2, 0.18], [3, 0.05]].forEach(([mult, amp]) => {
-          const o = audioCtx.createOscillator();
-          const og = audioCtx.createGain();
-          o.type = 'sine';
-          o.frequency.value = freq * mult;
-          og.gain.value = amp;
-          const vib = audioCtx.createOscillator();
-          const vg = audioCtx.createGain();
-          vib.frequency.value = 5 + Math.random();
-          vg.gain.setValueAtTime(0, t);
-          vg.gain.linearRampToValueAtTime(freq * mult * 0.006, t + 0.9);
-          vib.connect(vg); vg.connect(o.frequency);
-          o.connect(og); og.connect(g);
-          o.start(t); vib.start(t);
-          o.stop(t + dur + 0.8); vib.stop(t + dur + 0.8);
-        });
+        // Filter to make the white noise softer (like gentle rain/wind)
+        const lowpass = audioCtx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 1000; // Lower frequency = softer/deeper sound
 
-        const n = audioCtx.createBufferSource();
-        n.buffer = noiseBuffer();
-        const bp = audioCtx.createBiquadFilter();
-        bp.type = 'bandpass'; bp.frequency.value = freq * 2; bp.Q.value = 2;
-        const ng = audioCtx.createGain();
-        ng.gain.value = 0.35;
-        n.connect(bp); bp.connect(ng); ng.connect(g);
-        n.start(t); n.stop(t + dur + 0.8);
-      };
-
-      let noteIdx = 3;
-      const nextPhrase = () => {
-        if (!isPlaying) return;
-        noteIdx = Math.max(0, Math.min(scale.length - 1, noteIdx + Math.floor(Math.random() * 5) - 2));
-        const dur = 1.6 + Math.random() * 2.2;
-        fluteNote(scale[noteIdx], dur);
-        const rest = Math.random() < 0.3 ? 1.5 : 0.2;
-        intervalId = setTimeout(nextPhrase, (dur + rest) * 1000);
-      };
-
-      const playSoftAmbientNotes = () => {
-        if (!audioCtx) buildEngine();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        master.gain.cancelScheduledValues(audioCtx.currentTime);
-        master.gain.linearRampToValueAtTime(1, audioCtx.currentTime + 2);
-        nextPhrase();
+        // Connect the chain
+        noiseSource.connect(lowpass);
+        lowpass.connect(masterGain);
+        noiseSource.start();
       };
 
       const musicBtn = document.getElementById('music-btn');
       const musicIcon = document.getElementById('music-icon');
 
       musicBtn.addEventListener('click', () => {
+        if (!audioCtx) buildNoiseEngine();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
         if (!isPlaying) {
           isPlaying = true;
           musicIcon.className = 'fa-solid fa-volume-high text-blush-200 text-sm animate-pulse';
-          playSoftAmbientNotes();
+          // Fade in
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2); // 0.15 is a comfortable volume
         } else {
           isPlaying = false;
-          if (intervalId) clearTimeout(intervalId);
-          if (master) {
-            master.gain.cancelScheduledValues(audioCtx.currentTime);
-            master.gain.setValueAtTime(master.gain.value, audioCtx.currentTime);
-            master.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
-          }
           musicIcon.className = 'fa-solid fa-music text-blush-200 text-sm';
+          // Fade out
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
         }
       });
 
