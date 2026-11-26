@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday, Beautiful Soul</title>
-
-  <!-- Open Graph / link preview -->
-  <meta name="description" content="A little something, just for you." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Happy Birthday, Beautiful Soul" />
-  <meta property="og:description" content="A little something, just for you." />
-  <meta property="og:url" content="https://ceoblackcodelabs.github.io/BlackCodeLabs/BKP/mp4/" />
-  <meta property="og:image" content="https://ceoblackcodelabs.github.io/BlackCodeLabs/BKP/mp4/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://ceoblackcodelabs.github.io/BlackCodeLabs/BKP/mp4/og-image.jpg" />
+  <title>Happy Birthday, Boss LADY</title>
 
   <!-- Google Fonts for romantic typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,15 +59,18 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Fixed full screen background structure */
+    /* Fixed full screen background structure - Fixed for Desktop */
     #bg-wrapper {
       position: fixed;
       top: 0;
-      left: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 100vw;
+      max-width: 430px; /* Keeps the mobile frame look on desktop */
       height: 100vh;
       z-index: 0;
       overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,0.8);
     }
 
     #bg-image {
@@ -113,15 +104,21 @@
       background: radial-gradient(circle at center, transparent 30%, rgba(20, 5, 12, 0.6) 100%);
     }
 
-    /* Scrollable container setup */
+    /* Scrollable container setup - Fixed for Desktop */
     .scroll-container {
-      position: relative;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 52vh;
+      width: 100vw;
+      max-width: 430px;
+      height: 48vh;
       z-index: 10;
-      width: 100%;
-      height: 100vh;
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
     }
 
     /* Scroll section styling */
@@ -213,8 +210,7 @@
 
     /* Ambient background floating particles */
     .particle {
-      position: absolute;
-      top: 0;
+      position: fixed;
       pointer-events: none;
       background: radial-gradient(circle, rgba(255,228,225,0.8) 0%, rgba(253,171,178,0) 70%);
       border-radius: 50%;
@@ -276,11 +272,7 @@
       background: linear-gradient(180deg, rgba(248,200,214,0) 0%, rgba(248,200,214,0) 38%,
         rgba(248,200,214,0.85) 55%, #f8c8d6 66%, #f4b6c9 100%);
     }
-    .scroll-container {
-      position: fixed; left: 0; right: 0; top: 52vh; height: 48vh;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
-    }
+
     .scroll-container::before { height: 36vh; }
     .scroll-container::after { height: 48vh; }
     .story-section { padding: 0.75rem 1.5rem; }
@@ -289,16 +281,6 @@
     .story-section .glass-card :is(p, span) { color: #4a1525; }
     .story-section .glass-card i { color: #b83265; }
     .story-section .glass-card > div { background: rgba(255,255,255,0.35); border-color: rgba(184,50,101,0.35); }
-    /* Bigger screens: keep the same phone-shaped column, centred */
-    @media (min-width: 600px) {
-      html, body { background: #120610; }
-      #bg-wrapper, .scroll-container, #particle-container, body > header {
-        width: 430px !important; max-width: 100%;
-        left: 50% !important; right: auto !important;
-        transform: translateX(-50%);
-      }
-      #bg-wrapper { box-shadow: 0 0 60px rgba(0,0,0,0.6); }
-    }
   </style>
 </head>
 
@@ -306,7 +288,6 @@
 
   <!-- Background Layer -->
   <div id="bg-wrapper">
-    <!-- Default aesthetic placeholder photo (boy can change this live) -->
     <img id="bg-image" src="photo.jpg" alt="Her Photo" />
     <div class="blush-overlay"></div>
     <div class="vignette"></div>
@@ -316,8 +297,7 @@
   <div id="particle-container" class="fixed inset-0 pointer-events-none z-1"></div>
 
   <!-- Top Fixed Controls Header -->
-  <header class="fixed top-0 left-0 right-0 z-40 p-4 flex justify-between items-center bg-gradient-to-b from-black/50 to-transparent">
-    <!-- Music Toggle -->
+  <header class="fixed top-0 left-0 right-0 z-40 p-4 flex justify-between items-center bg-gradient-to-b from-black/50 to-transparent max-w-[430px] mx-auto">
     <button id="music-btn" class="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center shadow-lg active:scale-95 transition-transform" aria-label="Toggle Audio">
       <i id="music-icon" class="fa-solid fa-music text-blush-200 text-sm"></i>
     </button>
@@ -326,7 +306,6 @@
       <span class="font-script text-2xl text-blush-200 drop-shadow">Happy Birthday</span>
     </div>
 
-    <!-- Background Photo Customizer Trigger -->
     <button id="photo-config-btn" class="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center shadow-lg active:scale-95 transition-transform" aria-label="Upload Her Photo">
       <i class="fa-solid fa-camera text-blush-200 text-sm"></i>
     </button>
@@ -335,8 +314,8 @@
   <!-- Photo Config Modal / Popover -->
   <div id="photo-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6 hidden">
     <div class="bg-blush-900/90 border border-blush-300/30 rounded-2xl p-6 w-full max-w-sm text-center shadow-2xl">
-      <h3 class="font-serif text-2xl text-blush-100 mb-2">Set Her Photo</h3>
-      <p class="text-xs text-white/70 mb-5">Upload her picture or paste an image link to personalize this page for her.</p>
+      <h3 class="font-serif text-2xl text-blush-100 mb-2">Set a Photo</h3>
+      <p class="text-xs text-white/70 mb-5">Upload a picture or paste an image link to personalize this page.</p>
 
       <div class="space-y-4 mb-6">
         <div>
@@ -359,22 +338,22 @@
     </div>
   </div>
 
-  <!-- Main Scrolling Story Sections (Mobile First Narrative) -->
+  <!-- Main Scrolling Story Sections -->
   <main id="scroll-wrapper" class="scroll-container">
 
-    <!-- SECTION 1: Welcome & Birthday Wish -->
+    <!-- SECTION 1: Welcome -->
     <section class="story-section active" id="sec-1">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
-          <i class="fa-solid fa-heart text-blush-200 text-lg"></i>
+          <i class="fa-solid fa-crown text-blush-200 text-lg"></i>
         </div>
-        <span class="text-xs tracking-widest uppercase text-blush-200 font-semibold mb-2 block">For The Most Beautiful Soul</span>
+        <span class="text-xs tracking-widest uppercase text-blush-200 font-semibold mb-2 block">To A Great Leader</span>
         <h1 class="font-script text-5xl text-blush-100 mb-4 leading-tight">Happy Birthday</h1>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-4">
-          Today is all about you. Before anything else, I want you to know how special you are—not only in how you look, but in the calm and warmth you bring to any room just by being in it.
+          Today is all about you. I just wanted to take a moment to celebrate the incredible leader and person you are. You bring so much energy and vision to everything you do.
         </p>
         <p class="font-serif italic text-base text-blush-200">
-          "Your smile is my favorite kind of peace."
+          "Here's to a boss who truly inspires."
         </p>
       </div>
       <div class="absolute bottom-8 left-0 right-0 text-center bounce-scroll">
@@ -383,93 +362,88 @@
       </div>
     </section>
 
-    <!-- SECTION 2: The Observation (Seeing Her True Strength & Fragility) -->
+    <!-- SECTION 2: Thank you for opportunities -->
     <section class="story-section" id="sec-2">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
-          <i class="fa-solid fa-eye text-blush-200 text-lg"></i>
+          <i class="fa-solid fa-key text-blush-200 text-lg"></i>
         </div>
-        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">About My Silence</h2>
+        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">Thank You</h2>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-4">
-          I know there are times I go quiet, and it may leave you wondering where I stand. I'm sorry if it ever felt like mixed signals. It was never my heart pulling away.
+          Thank you for the opportunities you've given me. every event and activity has helped me grow so much in different ways.
         </p>
         <p class="text-sm leading-relaxed text-white/90 font-light">
-          The truth is simple: I really do love talking to you. Even on the days my words don't come, you are still on my mind.
+          I don't take that for granted. Working with you has been one of the best parts of my career.
         </p>
       </div>
     </section>
 
-    <!-- SECTION 3: You Don't Have to be Perfect -->
+    <!-- SECTION 3: Ego boost -->
     <section class="story-section" id="sec-3">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
-          <i class="fa-solid fa-feather-pointed text-blush-200 text-lg"></i>
+          <i class="fa-solid fa-star text-blush-200 text-lg"></i>
         </div>
-        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">Be Gentle With Yourself</h2>
+        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">You're One of a Kind</h2>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-4">
-          I know you try so hard to make everything just right, and some days it feels like things aren't going your way.
+          You have a rare mix of sharp vision and genuine warmth. It's not every day you meet a boss who commands respect while making everyone feel valued.
         </p>
         <p class="text-sm leading-relaxed text-white/90 font-light italic font-serif text-blush-200">
-          You don't have to be perfect for the world, or for me. You are already enough, exactly as you are.
+          You make leading look easy, even when it's not.
         </p>
       </div>
     </section>
 
-    <!-- SECTION 4: Safe Haven & No Pressure -->
+    <!-- SECTION 4: Take a break -->
     <section class="story-section" id="sec-4">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
-          <i class="fa-solid fa-hands-holding-child text-blush-200 text-lg"></i>
+          <i class="fa-solid fa-mug-hot text-blush-200 text-lg"></i>
         </div>
-        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">No Pressure, Ever</h2>
+        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">Time to Relax</h2>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-4">
-          Opening up can feel scary when you're afraid of being judged. Here, there is no pressure at all. Take all the time you need.
+          You give so much of your time and energy to the team. Today, I hope you step away from the emails and the meetings.
         </p>
         <p class="text-sm leading-relaxed text-white/90 font-light">
-          I'm not asking for labels or expectations. I just want to be near you, in your happiest moments and in your quietest ones.
+          Put your feet up, enjoy the day, and let yourself be celebrated. You've earned it.
         </p>
       </div>
     </section>
 
-    <!-- SECTION 5: Precious Moments -->
+    <!-- SECTION 5: Success wish -->
     <section class="story-section" id="sec-5">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
-          <i class="fa-solid fa-infinity text-blush-200 text-lg"></i>
+          <i class="fa-solid fa-chart-line text-blush-200 text-lg"></i>
         </div>
-        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">Every Moment Counts</h2>
+        <h2 class="font-serif text-3xl text-blush-100 mb-3 font-normal">Bigger Wins Ahead</h2>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-4">
-          Every conversation with you is my favorite part of the day. Even the small moments mean so much to me.
+          I hope this new year brings you even more success, good health, and happiness. The best is still ahead for you.
         </p>
         <p class="text-sm leading-relaxed text-white/90 font-light font-serif italic text-blush-200">
-          "I'm here for you—quietly, patiently, and always."
+          "Wishing you a year as brilliant as you are."
         </p>
       </div>
     </section>
 
-    <!-- SECTION 6: Closing & Final Surprise Trigger -->
+    <!-- SECTION 6: Closing -->
     <section class="story-section" id="sec-6">
       <div class="glass-card p-7 text-center max-w-sm w-full">
         <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-blush-300/20 border border-blush-200/40 flex items-center justify-center">
           <i class="fa-solid fa-cake-candles text-blush-200 text-lg"></i>
         </div>
-        <h2 class="font-script text-4xl text-blush-100 mb-3">Happy Birthday, Beautiful</h2>
+        <h2 class="font-script text-4xl text-blush-100 mb-3">Happy Birthday, Boss Lady</h2>
         <p class="text-sm leading-relaxed text-white/90 font-light mb-6">
-          May today bring your heart the peace, rest and comfort it deserves.
+          Thank you for everything. Have a wonderful day—you deserve all the good things coming your way.
         </p>
 
         <p class="text-sm leading-relaxed font-light mb-3">
-          When you have a quiet moment, please listen to this song. It says what I feel better than I can.
+          When you have a quiet moment, give this song a listen. A small thank you from me.
         </p>
-        <a href="https://youtu.be/n9dKp7rZCrU?list=RDn9dKp7rZCrU" target="_blank" rel="noopener"
-           class="block w-full py-3 px-6 mb-4 rounded-xl border border-blush-300/60 bg-white/30 text-sm font-semibold text-center no-underline" style="color:#7a1f3d">
-          <i class="fa-solid fa-headphones mr-2"></i>Listen to this for me
-        </a>
 
-        <!-- Surprise Note Button -->
         <button id="surprise-btn" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-blush-300 via-blush-400 to-blush-500 text-blush-900 font-semibold text-sm shadow-xl transform active:scale-95 transition-all flex items-center justify-center gap-2">
           <i class="fa-solid fa-envelope-open-text text-base"></i>
-          <span>A Little Note Just For You...</span>
+          <span>A Little Note Just For The Boss Lady</span>
         </button>
       </div>
     </section>
@@ -479,23 +453,22 @@
   <!-- FINAL SURPRISE MODAL -->
   <div id="surprise-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-5 hidden transition-opacity duration-500 opacity-0">
     <div class="bg-gradient-to-b from-blush-900/90 to-black/95 border border-blush-300/40 rounded-3xl p-7 w-full max-w-sm text-center shadow-2xl relative overflow-hidden">
-      <!-- Glow effect -->
       <div class="absolute -top-12 -left-12 w-32 h-32 bg-blush-300/20 rounded-full blur-2xl"></div>
       <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-blush-500/20 rounded-full blur-2xl"></div>
 
       <div class="relative z-10">
-        <span class="text-4xl block mb-2">🌸✨</span>
-        <h3 class="font-script text-4xl text-blush-200 mb-4">My Promise To You</h3>
+        <span class="text-4xl block mb-2">🎉✨</span>
+        <h3 class="font-script text-4xl text-blush-200 mb-4">A Note of Thanks</h3>
 
         <div class="text-left space-y-3 text-xs leading-relaxed text-white/90 font-light mb-6 border-y border-white/10 py-4 max-h-60 overflow-y-auto">
           <p>
-            You never have to pretend to have it all together around me. If you want to talk, I'm listening. If you'd rather sit in silence, I'll sit right beside you.
+            Thank you for being a boss who leads with both strength and kindness. Your belief in the team, and in me, has made a real difference.
           </p>
           <p>
-            Things may feel heavy right now, but you don't have to carry them alone. I'm not asking for anything except your company, whenever you feel ready to share it.
+            I hope this year brings you everything you're working toward—and then some. Enjoy your day, you've truly earned it.
           </p>
           <p class="text-blush-200 font-serif italic text-sm text-center pt-2">
-            You are cared for and appreciated more than words can say. Happy Birthday. ❤️
+            Happy Birthday ADAKU! 🎂
           </p>
         </div>
 
@@ -510,10 +483,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-      // --- Auto-scroll from below (pauses while the user touches/scrolls) ---
       const scroller = document.getElementById('scroll-wrapper');
       let pos = 0, paused = false, resumeTimer = null;
-      const speed = 0.3; // px per frame
+      const speed = 0.3;
       const pause = () => {
         paused = true;
         clearTimeout(resumeTimer);
@@ -524,7 +496,7 @@
         if (!paused) {
           pos += speed;
           scroller.scrollTop = pos;
-          if (scroller.scrollTop < pos - 1) { // reached the end: start over
+          if (scroller.scrollTop < pos - 1) {
             pos = 0;
             scroller.scrollTop = 0;
           }
@@ -533,34 +505,29 @@
       };
       requestAnimationFrame(tick);
 
-      // --- 1. Ambient Background Particle Generator ---
       const particleContainer = document.getElementById('particle-container');
       const createParticles = () => {
         const particleCount = 18;
         for (let i = 0; i < particleCount; i++) {
           const particle = document.createElement('div');
           particle.classList.add('particle');
-
-          const size = Math.random() * 14 + 6; // 6px to 20px
+          const size = Math.random() * 14 + 6;
           particle.style.width = `${size}px`;
           particle.style.height = `${size}px`;
-          particle.style.left = `${Math.random() * 100}%`;
-
-          const duration = Math.random() * 12 + 10; // 10s to 22s
+          particle.style.left = `${Math.random() * 100}vw`;
+          const duration = Math.random() * 12 + 10;
           const delay = Math.random() * 10;
           particle.style.animationDuration = `${duration}s`;
           particle.style.animationDelay = `${delay}s`;
-
           particleContainer.appendChild(particle);
         }
       };
       createParticles();
 
-      // --- 2. Scroll Intersection Observer for Text Card Fading ---
       const sections = document.querySelectorAll('.story-section');
       const observerOptions = {
         root: document.getElementById('scroll-wrapper'),
-        threshold: 0.55 // Triggers when section is halfway in photo view
+        threshold: 0.55
       };
 
       const observer = new IntersectionObserver((entries) => {
@@ -575,40 +542,33 @@
 
       sections.forEach(section => observer.observe(section));
 
-      // --- 3. Interactive Touch Heart Ripple Effect ---
       const heartIcons = ['fa-heart', 'fa-sparkles', 'fa-heart-pulse'];
       window.addEventListener('click', (e) => {
-        // Prevent ripple if clicking modal or buttons directly
         if (e.target.closest('button') || e.target.closest('#photo-modal') || e.target.closest('#surprise-modal')) {
           return;
         }
-
         const heart = document.createElement('i');
         const randomIcon = heartIcons[Math.floor(Math.random() * heartIcons.length)];
         heart.className = `fa-solid ${randomIcon} touch-heart text-xl`;
         heart.style.left = `${e.clientX}px`;
         heart.style.top = `${e.clientY}px`;
-
         document.body.appendChild(heart);
         setTimeout(() => heart.remove(), 1200);
       });
 
-      // --- 4. Synthesized Ambient Audio (Web Audio API - Healing Flute) ---
       let audioCtx = null;
       let isPlaying = false;
-      let intervalId = null; // melody timer
+      let intervalId = null;
       let master = null;
 
-      // Healing flute: A=432Hz tuning, D major pentatonic, slow breathy phrases over a soft drone
       const A4 = 432;
-      const hz = (semi) => A4 * Math.pow(2, semi / 12); // semitones from A4
-      const scale = [-7, -5, -3, 0, 2, 5, 7, 9, 12].map(hz); // D4 E4 F#4 A4 B4 D5 E5 F#5 A5
+      const hz = (semi) => A4 * Math.pow(2, semi / 12);
+      const scale = [-7, -5, -3, 0, 2, 5, 7, 9, 12].map(hz);
 
       const buildEngine = () => {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         master = audioCtx.createGain();
         master.gain.value = 0;
-        // Airy echo for a spacious, temple-like feel
         const delay = audioCtx.createDelay(2);
         delay.delayTime.value = 0.55;
         const fb = audioCtx.createGain();
@@ -623,7 +583,6 @@
         delay.connect(tone); tone.connect(fb); fb.connect(delay);
         tone.connect(wet); wet.connect(audioCtx.destination);
 
-        // Warm drone (D3 + A3) that slowly breathes
         [hz(-19), hz(-12)].forEach((f, i) => {
           const o = audioCtx.createOscillator();
           const g = audioCtx.createGain();
@@ -651,19 +610,17 @@
         const t = audioCtx.currentTime;
         const g = audioCtx.createGain();
         g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.16, t + 0.35);          // soft breath attack
+        g.gain.linearRampToValueAtTime(0.16, t + 0.35);
         g.gain.setValueAtTime(0.16, t + dur - 0.2);
-        g.gain.linearRampToValueAtTime(0, t + dur + 0.7);        // gentle release
+        g.gain.linearRampToValueAtTime(0, t + dur + 0.7);
         g.connect(master);
 
-        // Body: sine fundamental + faint 2nd/3rd harmonics
         [[1, 1], [2, 0.18], [3, 0.05]].forEach(([mult, amp]) => {
           const o = audioCtx.createOscillator();
           const og = audioCtx.createGain();
           o.type = 'sine';
           o.frequency.value = freq * mult;
           og.gain.value = amp;
-          // Vibrato that fades in after the note starts
           const vib = audioCtx.createOscillator();
           const vg = audioCtx.createGain();
           vib.frequency.value = 5 + Math.random();
@@ -675,7 +632,6 @@
           o.stop(t + dur + 0.8); vib.stop(t + dur + 0.8);
         });
 
-        // Breath noise
         const n = audioCtx.createBufferSource();
         n.buffer = noiseBuffer();
         const bp = audioCtx.createBiquadFilter();
@@ -689,7 +645,6 @@
       let noteIdx = 3;
       const nextPhrase = () => {
         if (!isPlaying) return;
-        // Wander by small steps so the melody feels like a calm, singing line
         noteIdx = Math.max(0, Math.min(scale.length - 1, noteIdx + Math.floor(Math.random() * 5) - 2));
         const dur = 1.6 + Math.random() * 2.2;
         fluteNote(scale[noteIdx], dur);
@@ -725,7 +680,6 @@
         }
       });
 
-      // --- 5. Photo Customizer Modal & File Uploader ---
       const photoConfigBtn = document.getElementById('photo-config-btn');
       const photoModal = document.getElementById('photo-modal');
       const cancelPhotoBtn = document.getElementById('cancel-photo-btn');
@@ -743,7 +697,6 @@
       });
 
       applyPhotoBtn.addEventListener('click', () => {
-        // Priority to file input
         if (fileInput.files && fileInput.files[0]) {
           const reader = new FileReader();
           reader.onload = function (e) {
@@ -753,11 +706,9 @@
         } else if (urlInput.value.trim() !== '') {
           bgImage.src = urlInput.value.trim();
         }
-
         photoModal.classList.add('hidden');
       });
 
-      // --- 6. Birthday Surprise Modal & Heart Shower ---
       const surpriseBtn = document.getElementById('surprise-btn');
       const surpriseModal = document.getElementById('surprise-modal');
       const closeSurpriseBtn = document.getElementById('close-surprise-btn');
