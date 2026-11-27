@@ -192,7 +192,13 @@
       nightsEl.textContent = s && e ? n + ' night' + (n === 1 ? '' : 's') + (n >= cfg.discounts.monthly.minNights ? ' · ' + cfg.discounts.monthly.percent + '% off' : n >= cfg.discounts.weekly.minNights ? ' · ' + cfg.discounts.weekly.percent + '% off' : '') : (s ? 'Now pick your check-out date' : 'Pick check-in, then check-out');
       if (s && e) setTimeout(close, 450);
     });
-    function open() { pop.hidden = false; requestAnimationFrame(function () { pop.classList.add('is-open'); }); trig.setAttribute('aria-expanded', 'true'); var b = $('button[data-date]:not([disabled])', pop); if (b) b.focus(); }
+    /* open popovers upwards when there isn't room below */
+    function flip(el) {
+      el.classList.remove('is-up');
+      var r = el.parentElement.getBoundingClientRect(), need = el.offsetHeight + 24;
+      if (innerHeight - r.bottom < need && r.top > need) el.classList.add('is-up');
+    }
+    function open() { pop.hidden = false; flip(pop); requestAnimationFrame(function () { pop.classList.add('is-open'); }); trig.setAttribute('aria-expanded', 'true'); var b = $('button[data-date]:not([disabled])', pop); if (b) b.focus(); }
     function close() { pop.classList.remove('is-open'); trig.setAttribute('aria-expanded', 'false'); setTimeout(function () { if (!pop.classList.contains('is-open')) pop.hidden = true; }, 220); }
     trig.addEventListener('click', function () { pop.hidden ? open() : close(); });
     $('[data-q-done]', form).addEventListener('click', function () { close(); trig.focus(); });
@@ -207,6 +213,41 @@
       cal.setBlocked(blockedAll[apt.value] || []);
     }
     apt.addEventListener('change', hint);
+    /* custom apartment dropdown (styled like the calendar popover) */
+    var aBtn = $('[data-q-apt]', form), aList = $('#q-apt-list', form), aLbl = $('[data-q-apt-label]', form);
+    if (aBtn && aList) {
+      var opts = $$('[role="option"]', aList);
+      var openList = function () {
+        if (!pop.hidden) close();
+        aList.hidden = false; flip(aList); requestAnimationFrame(function () { aList.classList.add('is-open'); });
+        aBtn.setAttribute('aria-expanded', 'true');
+        (aList.querySelector('[aria-selected="true"]') || opts[0]).focus();
+      };
+      var closeList = function (refocus) {
+        aList.classList.remove('is-open'); aBtn.setAttribute('aria-expanded', 'false');
+        setTimeout(function () { if (!aList.classList.contains('is-open')) aList.hidden = true; }, 200);
+        if (refocus) aBtn.focus();
+      };
+      var choose = function (o) {
+        opts.forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
+        apt.value = o.dataset.value; aLbl.textContent = o.dataset.label;
+        apt.dispatchEvent(new Event('change')); closeList(true);
+      };
+      aBtn.addEventListener('click', function () { aList.hidden ? openList() : closeList(); });
+      aList.addEventListener('click', function (e) { var o = e.target.closest('[role="option"]'); if (o) choose(o); });
+      aList.addEventListener('keydown', function (e) {
+        var i = opts.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i > -1) choose(opts[i]); }
+        else if (e.key === 'Escape' || e.key === 'Tab') { closeList(e.key === 'Escape'); }
+      });
+      aBtn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(); } });
+      document.addEventListener('click', function (e) { if (!aList.hidden && e.target.isConnected && !e.target.closest('.q-apt')) closeList(); });
+      trig.addEventListener('click', function () { if (!aList.hidden) closeList(); });
+    }
     form.addEventListener('click', function (e) {
       var g = e.target.closest('[data-q-guests]'); if (!g) return;
       guests = Math.max(1, Math.min(12, guests + (+g.dataset.qGuests)));

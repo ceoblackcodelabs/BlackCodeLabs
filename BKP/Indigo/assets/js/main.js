@@ -155,3 +155,55 @@
     if ($('.mobile-book')) document.body.classList.add('has-mobile-book');
   });
 })(window.INDIGO = window.INDIGO || {});
+
+/* ---------- home: residences showcase tabs (auto-rotating) ---------- */
+(function () {
+  'use strict';
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.querySelector('[data-res]'); if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('[role="tab"]')), panels = [].slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    var MS = 2500, RESUME = 4000, timer = null, resumeT = null, cur = 0, hover = false, visible = true;
+    root.style.setProperty('--res-ms', MS + 'ms');
+    function show(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { var on = k === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p, k) { var on = k === cur; p.hidden = !on; p.classList.toggle('is-active', on); });
+      if (focus) tabs[cur].focus();
+      var strip = tabs[cur].parentElement;
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[cur].offsetLeft - 16, behavior: 'smooth' });
+    }
+    function stop() { clearInterval(timer); timer = null; root.classList.remove('is-auto'); }
+    function start() {
+      stop(); if (hover || !visible || document.hidden) return;
+      // restart the timer bar on the active tab
+      root.classList.remove('is-auto'); void root.offsetWidth; root.classList.add('is-auto');
+      timer = setInterval(function () { show(cur + 1); root.classList.remove('is-auto'); void root.offsetWidth; root.classList.add('is-auto'); }, MS);
+    }
+    function pauseThenResume() { stop(); clearTimeout(resumeT); resumeT = setTimeout(start, RESUME); }
+
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); pauseThenResume(); }); });
+    root.addEventListener('keydown', function (e) {
+      if (!e.target.matches('[role="tab"]')) return;
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(cur + d, true); pauseThenResume(); }
+      if (e.key === 'Home') { e.preventDefault(); show(0, true); pauseThenResume(); }
+      if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); pauseThenResume(); }
+    });
+    // thumbnails swap the big photo
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-swap]'); if (!b) return;
+      pauseThenResume();
+      var panel = b.closest('.res-panel'), img = panel.querySelector('[data-res-main]'), src = panel.querySelector('source');
+      [].forEach.call(panel.querySelectorAll('[data-swap]'), function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+      img.classList.add('is-swapping');
+      setTimeout(function () { if (src) src.srcset = b.dataset.swap; img.src = b.dataset.swap; img.alt = b.dataset.alt; img.onload = function () { img.classList.remove('is-swapping'); }; }, 220);
+    });
+    // pause only while the pointer is over it; resume when it leaves
+    root.addEventListener('mouseenter', function () { hover = true; stop(); });
+    root.addEventListener('mouseleave', function () { hover = false; clearTimeout(resumeT); resumeT = setTimeout(start, 600); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { visible = en.isIntersecting; visible ? start() : stop(); }); }, { threshold: .25 }).observe(root);
+    } else start();
+  });
+})();
