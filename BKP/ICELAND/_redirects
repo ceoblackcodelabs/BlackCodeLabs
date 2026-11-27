@@ -1,0 +1,25 @@
+# Netlify: redirects from the old Wix site
+/copy-of-email-us  /airport-transfers/  301
+/bookatransfer  /airport-transfers/  301
+/bluelagoon  /blue-lagoon-transfer/  301
+/goldencircletour  /day-tours/golden-circle/  301
+/copy-of-golden-circle-tour  /day-tours/south-coast/  301
+/womensprivatetours  /womens-private-tours/  301
+/cruiseshipservice  /cruise-ship-service/  301
+/seaadventure  /experiences/sea-adventure/  301
+/wellnessandspa  /experiences/wellness-spa/  301
+/swimmingpools  /experiences/swimming-pools/  301
+/usefulwebsites  /good-to-know/useful-websites/  301
+/daylightsiniceland  /good-to-know/daylight/  301
+/travelqoutes  /good-to-know/  301
+/emailus  /contact/  301
+/solar-eclipse-iceland-2026  /day-tours/  301
+/terms-and-conditions  /terms/  301
+/privacy-policy  /privacy/  301
+/about-1  /about/  301
+/about-1-1  /vip-custom-trips/  301
+/about-4  /about/  301
+/about-5  /reviews/  301
+/forum  /  301
+/members  /  301
+/cart-page  /  301

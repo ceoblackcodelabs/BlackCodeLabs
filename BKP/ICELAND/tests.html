@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"/>
+<title>Price and date tests | Travel Service Iceland</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1e1a2e}
+h1{font-size:1.5rem}#summary{font-size:1.2rem;font-weight:700;padding:.8rem 1rem;border-radius:10px;margin:1rem 0}
+.ok{background:#e3f2ea;color:#1f7a4d}.bad{background:#fde8e6;color:#b3261e}
+li{padding:.3rem 0;border-bottom:1px solid #eee;font-size:.92rem}li.pass::before{content:"\2714  ";color:#1f7a4d}li.fail::before{content:"\2716  ";color:#b3261e}
+code{background:#f3f0f8;padding:0 .3rem;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Travel Service Iceland price &amp; date tests</h1>
+<p>Runs <code>assets/js/calculator.js</code> against <code>assets/js/config.js</code>. If you change prices in <code>config.js</code>, update the expected numbers here too.</p>
+<div id="summary">Running&hellip;</div>
+<ol id="results"></ol>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/calculator.js"></script>
+<script src="assets/js/tests.js"></script>
+</body>
+</html>

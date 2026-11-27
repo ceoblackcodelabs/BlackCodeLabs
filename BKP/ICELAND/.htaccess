@@ -1,0 +1,34 @@
+# Apache: redirects from the old Wix site, custom 404 and security headers
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^copy-of-email-us/?$ /airport-transfers/ [R=301,L]
+RewriteRule ^bookatransfer/?$ /airport-transfers/ [R=301,L]
+RewriteRule ^bluelagoon/?$ /blue-lagoon-transfer/ [R=301,L]
+RewriteRule ^goldencircletour/?$ /day-tours/golden-circle/ [R=301,L]
+RewriteRule ^copy-of-golden-circle-tour/?$ /day-tours/south-coast/ [R=301,L]
+RewriteRule ^womensprivatetours/?$ /womens-private-tours/ [R=301,L]
+RewriteRule ^cruiseshipservice/?$ /cruise-ship-service/ [R=301,L]
+RewriteRule ^seaadventure/?$ /experiences/sea-adventure/ [R=301,L]
+RewriteRule ^wellnessandspa/?$ /experiences/wellness-spa/ [R=301,L]
+RewriteRule ^swimmingpools/?$ /experiences/swimming-pools/ [R=301,L]
+RewriteRule ^usefulwebsites/?$ /good-to-know/useful-websites/ [R=301,L]
+RewriteRule ^daylightsiniceland/?$ /good-to-know/daylight/ [R=301,L]
+RewriteRule ^travelqoutes/?$ /good-to-know/ [R=301,L]
+RewriteRule ^emailus/?$ /contact/ [R=301,L]
+RewriteRule ^solar-eclipse-iceland-2026/?$ /day-tours/ [R=301,L]
+RewriteRule ^terms-and-conditions/?$ /terms/ [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
+RewriteRule ^about-1/?$ /about/ [R=301,L]
+RewriteRule ^about-1-1/?$ /vip-custom-trips/ [R=301,L]
+RewriteRule ^about-4/?$ /about/ [R=301,L]
+RewriteRule ^about-5/?$ /reviews/ [R=301,L]
+RewriteRule ^forum/?$ / [R=301,L]
+RewriteRule ^members/?$ / [R=301,L]
+RewriteRule ^cart-page/?$ / [R=301,L]
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

@@ -1,0 +1,260 @@
+{
+ "glacier-lagoon-sunset": {
+  "alt": "Icebergs floating in Jökulsárlón glacier lagoon under a sunset sky",
+  "w": 1600,
+  "h": 1200,
+  "src": "1f9eb7_d378da54034d4419ac4bcf889ffac1bf.png"
+ },
+ "glacier-ice": {
+  "alt": "Blue glacier ice and snow-covered mountains in South Iceland",
+  "w": 1600,
+  "h": 2133,
+  "src": "1f9eb7_c827f51d7cb04f77ad8ccdcde2698e60.jpg"
+ },
+ "south-coast-sunset": {
+  "alt": "Orange sunset over the Icelandic coastline on a private tour",
+  "w": 1600,
+  "h": 2133,
+  "src": "1f9eb7_fbf8d245cf414db18c0861b3643a5b36.jpg"
+ },
+ "northern-lights": {
+  "alt": "Green northern lights over the Icelandic countryside at night",
+  "w": 1600,
+  "h": 2133,
+  "src": "1f9eb7_d1ca9127d4da4f4fbe1e7314025dc121.png"
+ },
+ "winter-sightseeing": {
+  "alt": "Traveller enjoying winter scenery on a private sightseeing tour",
+  "w": 1600,
+  "h": 2133,
+  "src": "1f9eb7_1a4661f8fdb34d66b7b9b2de5c75bd54.jpg"
+ },
+ "gullfoss": {
+  "alt": "Gullfoss waterfall plunging into the Hvítá canyon",
+  "w": 1354,
+  "h": 1306,
+  "src": "1f9eb7_673fc680871041f687ae046858f7ed53.jpg"
+ },
+ "thingvellir": {
+  "alt": "Walking path between the rock walls of Þingvellir National Park",
+  "w": 1000,
+  "h": 667,
+  "src": "1f9eb7_617c6683fff24f1e90938586452fb57d.jpg"
+ },
+ "geysir": {
+  "alt": "Strokkur geyser erupting in the Geysir geothermal area",
+  "w": 596,
+  "h": 699,
+  "src": "1f9eb7_cd11782d111a4526b8b58bb7f66129e7.jpg"
+ },
+ "blue-lagoon": {
+  "alt": "Milky-blue water and lava rocks at the Blue Lagoon",
+  "w": 1600,
+  "h": 1067,
+  "src": "1f9eb7_e7a03a3917774b5082831ad4cd5a4e9d.jpg"
+ },
+ "blue-lagoon-bathing": {
+  "alt": "Guest relaxing in the warm water of the Blue Lagoon",
+  "w": 1600,
+  "h": 1200,
+  "src": "1f9eb7_5a7f0f5ff1884634a191d714e7eba74b.jpg"
+ },
+ "blue-lagoon-panorama": {
+  "alt": "Panorama of the Blue Lagoon with steam rising from the water",
+  "w": 1199,
+  "h": 400,
+  "src": "1f9eb7_dd524b158d0c4fe3a56aedbf82b082a4.jpg"
+ },
+ "blue-lagoon-sign": {
+  "alt": "Blue Lagoon entrance sign in the lava field",
+  "w": 1280,
+  "h": 960,
+  "src": "1f9eb7_b69a9cbd0c9942d38716cbeae898362d.jpg"
+ },
+ "womens-tour-group": {
+  "alt": "A women’s private tour group at the Blue Lagoon entrance",
+  "w": 1006,
+  "h": 1077,
+  "src": "1f9eb7_5687ed4bb1e54e33b1d06e03a0ac8021.jpg"
+ },
+ "womens-tour-coast": {
+  "alt": "Two women enjoying the view on a women’s private tour",
+  "w": 1042,
+  "h": 1747,
+  "src": "1f9eb7_1d8788902dce47869f8d7f40aabb355c.jpg"
+ },
+ "womens-tour-sunset": {
+  "alt": "Women’s private tour group on a boardwalk at sunset",
+  "w": 1013,
+  "h": 1200,
+  "src": "1f9eb7_918d16c67a7c4dd6889867b4f1d89868.png"
+ },
+ "womens-tour-golden-circle": {
+  "alt": "Women’s private tour group on the Golden Circle",
+  "w": 1600,
+  "h": 1200,
+  "src": "1f9eb7_904a1266cb5b4b98972df35385d5edc4.jpg"
+ },
+ "cruise-port": {
+  "alt": "Cruise ship docked at the port in Reykjavík",
+  "w": 863,
+  "h": 1134,
+  "src": "1f9eb7_76cd25ef46f749bcbc32924da373ed71.jpg"
+ },
+ "cruise-ship": {
+  "alt": "Large cruise ship arriving in Iceland",
+  "w": 1200,
+  "h": 675,
+  "src": "1f9eb7_4680a43e0d0942bea6d10269b9c0d945.jpg"
+ },
+ "cruise-ships-harbour": {
+  "alt": "Cruise ships in the harbour in Reykjavík",
+  "w": 1600,
+  "h": 900,
+  "src": "1f9eb7_a2addd02c58944a8ad33b0ac5d4001b4.jpg"
+ },
+ "whale-watching": {
+  "alt": "Humpback whale surfacing beside a whale watching boat",
+  "w": 1024,
+  "h": 768,
+  "src": "1f9eb7_c5fcc26b694442de901bf32e407981d3.jpg"
+ },
+ "whale-breach": {
+  "alt": "Whale breaching in Faxaflói bay near Reykjavík",
+  "w": 340,
+  "h": 220,
+  "src": "1f9eb7_7638d7db547b4ca8b7126643c4dac66e.jpg"
+ },
+ "whale-boat": {
+  "alt": "Whale watching boat leaving Reykjavík harbour",
+  "w": 800,
+  "h": 444,
+  "src": "1f9eb7_3810cd73059342618149d411405176fb.jpg"
+ },
+ "yacht": {
+  "alt": "Private yacht cruising off the coast of Reykjavík",
+  "w": 1280,
+  "h": 720,
+  "src": "1f9eb7_eb21331702cc4a46801bde1d90fb24ef.jpg"
+ },
+ "sky-lagoon": {
+  "alt": "Infinity edge of Sky Lagoon overlooking the ocean",
+  "w": 599,
+  "h": 400,
+  "src": "1f9eb7_b7fe4b51e683471f860790d894c08220.jpg"
+ },
+ "fontana": {
+  "alt": "Geothermal pools at Fontana spa by Lake Laugarvatn",
+  "w": 800,
+  "h": 550,
+  "src": "1f9eb7_e9ec55a68a564e4782e98923e7904769.jpg"
+ },
+ "krauma": {
+  "alt": "Krauma geothermal baths beside Deildartunguhver hot spring",
+  "w": 1600,
+  "h": 900,
+  "src": "1f9eb7_0f171ed852d54aee9c6b36846b5e818c.jpg"
+ },
+ "secret-lagoon": {
+  "alt": "Steaming water at the Secret Lagoon in Flúðir",
+  "w": 758,
+  "h": 408,
+  "src": "1f9eb7_79d2baba62fb4fa2acac946cd20ac2ef.webp"
+ },
+ "pool-countryside": {
+  "alt": "Outdoor swimming pool in an Icelandic town",
+  "w": 1000,
+  "h": 750,
+  "src": "1f9eb7_ad6376b0ca3e4b52a9f26cb0fb72c392.jpg"
+ },
+ "pools-reykjavik": {
+  "alt": "Outdoor swimming pool with hot tubs in the Reykjavík area",
+  "w": 1500,
+  "h": 844,
+  "src": "1f9eb7_f3e7fff0bd2341d591d3e5ff11aa16b5.jpg"
+ },
+ "pools-iceland": {
+  "alt": "Swimming pool and hot tubs in Iceland",
+  "w": 891,
+  "h": 494,
+  "src": "1f9eb7_9eb874940d0a4e5b993bf7b5812d4a2b.jpg"
+ },
+ "vehicle-mercedes-vito": {
+  "alt": "Black Mercedes-Benz Vito used for private tours and transfers",
+  "w": 1600,
+  "h": 892,
+  "src": "1f9eb7_3fa1c37f6f7e4f97ab7c8d2a63947455.jpg"
+ },
+ "vehicle-toyota-proace": {
+  "alt": "Toyota Proace seven-seat van for private transfers",
+  "w": 1024,
+  "h": 768,
+  "src": "1f9eb7_34d2b1e0c1794a6f91300f1e20a9bb03.jpg"
+ },
+ "vehicle-interior": {
+  "alt": "Leather seats inside the private tour vehicle",
+  "w": 1280,
+  "h": 591,
+  "src": "1f9eb7_26a6a40523dd47b29dc6592ff23c68f1.jpeg"
+ },
+ "vehicle-interior-wide": {
+  "alt": "Spacious passenger seating inside the private vehicle",
+  "w": 1600,
+  "h": 739,
+  "src": "1f9eb7_83f3d980ed7b4d1fa7b2decb5d95580f.jpeg"
+ },
+ "child-seats": {
+  "alt": "Child car seat and booster seat available free of charge",
+  "w": 676,
+  "h": 392,
+  "src": "1f9eb7_88518323d6c942678c2278f92e90783d.jpg"
+ },
+ "airport-arrivals": {
+  "alt": "Traveller watching a plane take off from the airport window",
+  "w": 1202,
+  "h": 902,
+  "src": "1f9eb7_8f688346669b4d63b26320c02af0f85e.jpg"
+ },
+ "founders": {
+  "alt": "Ruth and Kristófer, founders of Travel Service Iceland",
+  "w": 1600,
+  "h": 2400,
+  "src": "1f9eb7_78969c1349b44f6387505800b3cd2288.jpg"
+ },
+ "founders-landscape": {
+  "alt": "Ruth and Kristófer in the Icelandic countryside",
+  "w": 1600,
+  "h": 1067,
+  "src": "1f9eb7_122b5a00c9424802b9781d8e3b00d465.jpg"
+ },
+ "ruth": {
+  "alt": "Ruth Nadala Pétursdóttir Alexandersson, founder of Travel Service Iceland",
+  "w": 1600,
+  "h": 2317,
+  "src": "1f9eb7_d7936fab87a5456a807b7edc16ba52c6.jpg"
+ },
+ "kristofer": {
+  "alt": "Kristófer Alexandersson, co-founder of Travel Service Iceland",
+  "w": 1600,
+  "h": 2400,
+  "src": "1f9eb7_9f4ed27a1d55477a8532e4a30251f39a.jpg"
+ },
+ "founders-hot-spring": {
+  "alt": "Ruth and Kristófer soaking in a geothermal bath",
+  "w": 1600,
+  "h": 720,
+  "src": "1f9eb7_b4c3a970b16449418c8e381e457d456b.jpg"
+ },
+ "founders-blue-lagoon": {
+  "alt": "Ruth and Kristófer relaxing together at the Blue Lagoon",
+  "w": 960,
+  "h": 1280,
+  "src": "1f9eb7_e79b1abc19a74e8793558d6ebd0a87e9.jpg"
+ },
+ "licence-badge": {
+  "alt": "Icelandic Tourist Board authorised day tour provider badge, licence 2026-032",
+  "w": 1252,
+  "h": 1299,
+  "src": "1f9eb7_b72b52b8a8cd49679bdba45d93ebf552.jpg"
+ }
+}

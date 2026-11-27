@@ -1,0 +1,48 @@
+/* Travel Service Iceland — design tokens.
+   Base indigo is taken from the current site header (#3F3D73 / #5956B0); the warm accent is the
+   sunset orange of the glacier-lagoon hero photo. Variable names are shared with the component
+   library, so changing a value here re-themes everything. */
+:root{
+  /* colour */
+  --c-indigo-950:#141332;   /* deepest text / dark sections */
+  --c-indigo-900:#1e1d48;
+  --c-indigo-800:#3f3d73;   /* header indigo from the current site */
+  --c-purple:#4b48a8;       /* primary action (deepened #5956B0 for AA contrast) */
+  --c-purple-600:#5956b0;
+  --c-lilac:#e9e8f7;
+  --c-mist:#f3f4f9;
+  --c-ivory:#fbfbfd;
+  --c-white:#ffffff;
+  --c-gold:#d9622b;         /* sunset orange accent */
+  --c-gold-soft:#ffc79a;
+  --c-ice:#dff1f7;          /* glacier tint */
+  --c-text:#1b1c2e;
+  --c-muted:#595b70;
+  --c-line:#e2e3ee;
+  --c-success:#1f7a4d;
+  --c-error:#b3261e;
+  --c-whatsapp:#1f7a4d;
+
+  /* type */
+  --f-serif:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;   /* headings */
+  --f-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;   /* text */
+  --fs-xs:clamp(.75rem,.72rem + .1vw,.8rem);
+  --fs-sm:clamp(.86rem,.83rem + .15vw,.93rem);
+  --fs-base:clamp(1rem,.97rem + .15vw,1.06rem);
+  --fs-lg:clamp(1.1rem,1.04rem + .3vw,1.25rem);
+  --fs-xl:clamp(1.35rem,1.2rem + .8vw,1.8rem);
+  --fs-2xl:clamp(1.75rem,1.4rem + 1.8vw,2.7rem);
+  --fs-3xl:clamp(2.2rem,1.6rem + 3.2vw,4.1rem);
+
+  /* spacing scale */
+  --sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4.5rem;--sp-9:clamp(4rem,8vw,7rem);
+
+  /* shape & depth */
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-pill:999px;
+  --sh-1:0 2px 10px rgba(20,19,50,.06);
+  --sh-2:0 14px 40px rgba(20,19,50,.10);
+  --sh-3:0 28px 70px rgba(20,19,50,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --container:1200px;
+  --header-h:72px;
+}

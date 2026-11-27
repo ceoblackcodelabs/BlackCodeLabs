@@ -1,0 +1,127 @@
+[
+  {
+    "old": "/copy-of-email-us",
+    "new": "/airport-transfers/",
+    "status": 301
+  },
+  {
+    "old": "/bookatransfer",
+    "new": "/airport-transfers/",
+    "status": 301
+  },
+  {
+    "old": "/bluelagoon",
+    "new": "/blue-lagoon-transfer/",
+    "status": 301
+  },
+  {
+    "old": "/goldencircletour",
+    "new": "/day-tours/golden-circle/",
+    "status": 301
+  },
+  {
+    "old": "/copy-of-golden-circle-tour",
+    "new": "/day-tours/south-coast/",
+    "status": 301
+  },
+  {
+    "old": "/womensprivatetours",
+    "new": "/womens-private-tours/",
+    "status": 301
+  },
+  {
+    "old": "/cruiseshipservice",
+    "new": "/cruise-ship-service/",
+    "status": 301
+  },
+  {
+    "old": "/seaadventure",
+    "new": "/experiences/sea-adventure/",
+    "status": 301
+  },
+  {
+    "old": "/wellnessandspa",
+    "new": "/experiences/wellness-spa/",
+    "status": 301
+  },
+  {
+    "old": "/swimmingpools",
+    "new": "/experiences/swimming-pools/",
+    "status": 301
+  },
+  {
+    "old": "/usefulwebsites",
+    "new": "/good-to-know/useful-websites/",
+    "status": 301
+  },
+  {
+    "old": "/daylightsiniceland",
+    "new": "/good-to-know/daylight/",
+    "status": 301
+  },
+  {
+    "old": "/travelqoutes",
+    "new": "/good-to-know/",
+    "status": 301
+  },
+  {
+    "old": "/emailus",
+    "new": "/contact/",
+    "status": 301
+  },
+  {
+    "old": "/book-online",
+    "new": "/book-online/",
+    "status": 301
+  },
+  {
+    "old": "/solar-eclipse-iceland-2026",
+    "new": "/day-tours/",
+    "status": 301
+  },
+  {
+    "old": "/terms-and-conditions",
+    "new": "/terms/",
+    "status": 301
+  },
+  {
+    "old": "/privacy-policy",
+    "new": "/privacy/",
+    "status": 301
+  },
+  {
+    "old": "/about-1",
+    "new": "/about/",
+    "status": 301
+  },
+  {
+    "old": "/about-1-1",
+    "new": "/vip-custom-trips/",
+    "status": 301
+  },
+  {
+    "old": "/about-4",
+    "new": "/about/",
+    "status": 301
+  },
+  {
+    "old": "/about-5",
+    "new": "/reviews/",
+    "status": 301
+  },
+  {
+    "old": "/forum",
+    "new": "/",
+    "status": 301
+  },
+  {
+    "old": "/members",
+    "new": "/",
+    "status": 301
+  },
+  {
+    "old": "/cart-page",
+    "new": "/",
+    "status": 301
+  }
+]

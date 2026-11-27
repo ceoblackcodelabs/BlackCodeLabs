@@ -1,0 +1,5 @@
+{
+  "_how_to_edit": "Add real guest reviews here (with the guest's permission). Never invent reviews. Each item: {\"quote\": \"...\", \"author\": \"First name\", \"country\": \"\", \"trip\": \"Golden Circle\", \"rating\": 5, \"date\": \"2026-06\", \"source\": \"Google\"}. Then add the same review to reviews/index.html.",
+  "google": { "rating": 5.0, "count": 9, "url": "https://www.google.com/maps/search/?api=1&query=Travel%20Service%20Iceland%20Reykjavik" },
+  "reviews": []
+}

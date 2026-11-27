@@ -1,0 +1,4 @@
+# original full-size photos from the old site (~70 MB) — kept locally only
+content_export/images/
+dist/
+__pycache__/
