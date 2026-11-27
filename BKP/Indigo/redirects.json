@@ -1,0 +1,42 @@
+[
+  {
+    "old": "/",
+    "new": "/",
+    "status": 301
+  },
+  {
+    "old": "/residences-overview",
+    "new": "/apartments/",
+    "status": 301
+  },
+  {
+    "old": "/oak-classic-residency",
+    "new": "/apartments/oak-classic-residency/",
+    "status": 301
+  },
+  {
+    "old": "/copy-of-oak-classic-residency",
+    "new": "/apartments/astoria-residency/",
+    "status": 301
+  },
+  {
+    "old": "/neptune-residency",
+    "new": "/apartments/neptune-residency/",
+    "status": 301
+  },
+  {
+    "old": "/testimanials",
+    "new": "/reviews/",
+    "status": 301
+  },
+  {
+    "old": "/about-1",
+    "new": "/about/",
+    "status": 301
+  },
+  {
+    "old": "/book-now",
+    "new": "/book-now/",
+    "status": 301
+  }
+]

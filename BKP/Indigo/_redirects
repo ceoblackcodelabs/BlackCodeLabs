@@ -1,0 +1,7 @@
+# Netlify redirects from the old Wix site
+/residences-overview  /apartments/  301
+/oak-classic-residency  /apartments/oak-classic-residency/  301
+/copy-of-oak-classic-residency  /apartments/astoria-residency/  301
+/neptune-residency  /apartments/neptune-residency/  301
+/testimanials  /reviews/  301
+/about-1  /about/  301

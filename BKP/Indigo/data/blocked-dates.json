@@ -1,0 +1,7 @@
+{
+  "_how_to_edit": "List booked nights per apartment. Each range blocks every night from 'from' to 'to' (both included). The guest can still check out on the morning after 'to'. Example: {\"from\": \"2026-12-20\", \"to\": \"2026-12-26\", \"note\": \"Airbnb\"}",
+  "oak-classic-residency": [],
+  "neptune-residency": [],
+  "astoria-residency": [],
+  "city-oasis-residency": []
+}

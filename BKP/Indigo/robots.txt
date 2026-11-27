@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /guest/
+Sitemap: https://ceoblackcodelabs.github.io/BlackCodeLabs/BKP/Indigo/sitemap.xml

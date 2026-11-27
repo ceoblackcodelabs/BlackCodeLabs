@@ -1,0 +1,17 @@
+# Apache: redirects from the old Wix site + custom 404
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^residences-overview/?$ /apartments/ [R=301,L]
+RewriteRule ^oak-classic-residency/?$ /apartments/oak-classic-residency/ [R=301,L]
+RewriteRule ^copy-of-oak-classic-residency/?$ /apartments/astoria-residency/ [R=301,L]
+RewriteRule ^neptune-residency/?$ /apartments/neptune-residency/ [R=301,L]
+RewriteRule ^testimanials/?$ /reviews/ [R=301,L]
+RewriteRule ^about-1/?$ /about/ [R=301,L]
+
+# Security headers (also set in each page where possible)
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

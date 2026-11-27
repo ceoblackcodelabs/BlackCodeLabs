@@ -1,0 +1,46 @@
+/* Indigo Luxury Residences — design tokens.
+   Brand colours are taken from the original site (#5C3D99 purple, #2E1A6B and #070D3A indigo)
+   and the logo (navy + gold). Change a value here and it updates everywhere. */
+:root{
+  /* colour */
+  --c-indigo-950:#070d3a;
+  --c-indigo-900:#120f45;
+  --c-indigo-800:#2e1a6b;
+  --c-purple:#5c3d99;
+  --c-purple-600:#6e4fb0;
+  --c-lilac:#ece7f6;
+  --c-mist:#f6f3fb;
+  --c-ivory:#fbf9f5;
+  --c-white:#ffffff;
+  --c-gold:#b8913f;
+  --c-gold-soft:#e9d9b0;
+  --c-text:#1e1a2e;
+  --c-muted:#5d5870;
+  --c-line:#e6e0ef;
+  --c-success:#1f7a4d;
+  --c-error:#b3261e;
+  --c-whatsapp:#1f7a4d;
+
+  /* type */
+  --f-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --f-sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-xs:clamp(.75rem,.72rem + .1vw,.8rem);
+  --fs-sm:clamp(.86rem,.83rem + .15vw,.93rem);
+  --fs-base:clamp(1rem,.97rem + .15vw,1.06rem);
+  --fs-lg:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  --fs-xl:clamp(1.45rem,1.25rem + 1vw,2rem);
+  --fs-2xl:clamp(1.9rem,1.5rem + 2vw,3rem);
+  --fs-3xl:clamp(2.4rem,1.7rem + 3.6vw,4.6rem);
+
+  /* spacing scale */
+  --sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4.5rem;--sp-9:clamp(4rem,8vw,7rem);
+
+  /* shape & depth */
+  --r-sm:10px;--r-md:16px;--r-lg:24px;--r-pill:999px;
+  --sh-1:0 2px 10px rgba(7,13,58,.06);
+  --sh-2:0 14px 40px rgba(7,13,58,.10);
+  --sh-3:0 28px 70px rgba(7,13,58,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --container:1200px;
+  --header-h:72px;
+}

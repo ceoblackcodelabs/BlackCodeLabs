@@ -1,0 +1,12 @@
+{
+  "google": { "rating": 5.0, "count": 7, "url": "https://www.google.com/maps/search/?api=1&query=Indigo%20Luxury%20Residences%20Nairobi" },
+  "reviews": [
+    {
+      "quote": "Indigo Luxury Residences is the true definition of elegance. Impeccable service, breathtaking views, and a seamless blend of comfort and sophistication.",
+      "author": "Guest review",
+      "apartment": null,
+      "rating": 5,
+      "source": "indigoluxuryresidence.com"
+    }
+  ]
+}
