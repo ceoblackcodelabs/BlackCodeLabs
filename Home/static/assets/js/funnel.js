@@ -1,9 +1,10 @@
 /* BlackCodeLabs first-visit pop-up: industry -> need -> details -> matching article.
  *
  * Light by design: no libraries, CSS fetched only when the pop-up opens, and it
- * waits for a real visitor (an interaction plus a short delay) so crawlers and
- * people who bounce in a second never see it. Shown once; a dismissal is
- * remembered for 30 days. Add ?bclpopup=1 to any URL to force it (testing).
+ * waits for a real visitor so crawlers never see it. It opens by itself once per
+ * visit (a browser session, tracked with a session cookie that disappears when
+ * the browser closes). After that, the "Quote" buttons open it on demand.
+ * Add ?bclpopup=1 to any URL to force it (testing).
  */
 (function () {
   'use strict';
@@ -16,7 +17,6 @@
   var ENDPOINT = script.getAttribute('data-endpoint');
   var GO = script.getAttribute('data-go') || '/industries/';
   var KEY = 'bcl_funnel';
-  var DAY = 864e5;
 
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
@@ -51,17 +51,17 @@
     });
   }
 
-  // ---- should the pop-up show?
-  // data-funnel="always" (home page): open on every visit/refresh. "off": never. Otherwise once.
+  // ---- should the pop-up open by itself?
+  // Once per visit: a session cookie (no expiry) marks it as seen until the browser is closed.
+  // data-funnel="always" (home page) opens it quickly; "off" pages never open it by themselves.
+  var SEEN = 'bcl_funnel_seen';
+  var seen = document.cookie.split('; ').indexOf(SEEN + '=1') !== -1;
+  function markSeen() { document.cookie = SEEN + '=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); }
   var force = /[?&]bclpopup=1\b/.test(location.search);
   var mode = document.body.getAttribute('data-funnel');
   var always = mode === 'always';
-  var auto = true;
-  if (!force) {
-    if (mode === 'off') auto = false;
-    else if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) auto = false;
-    else if (!always && (state.done || (state.dismissed && Date.now() - state.dismissed < 30 * DAY))) auto = false;
-  }
+  var auto = force || !(seen || mode === 'off' || navigator.webdriver ||
+                        /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent));
 
   var shown = false, t0 = Date.now();
   var EVENTS = ['scroll', 'pointerdown', 'keydown', 'mousemove', 'touchstart'];
@@ -69,7 +69,7 @@
     EVENTS.forEach(function (e) { window.removeEventListener(e, arm, { passive: true }); });
     setTimeout(autoOpen, Math.max(0, 3500 - (Date.now() - t0)));
   }
-  function autoOpen() { if (!shown) open(); }
+  function autoOpen() { if (!shown && !root && !pending) { markSeen(); open(); } }
   if (auto) {
     if (force || always) setTimeout(autoOpen, force ? 300 : 800);
     else EVENTS.forEach(function (e) { window.addEventListener(e, arm, { passive: true }); });

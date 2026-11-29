@@ -453,24 +453,59 @@ footer {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #25D366;
-  color: #fff;
+  background: #0d0d0d;
+  color: var(--accent-h, #e74c3c);
+  border: 1px solid rgba(192, 57, 43, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999;
-  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  animation: wa-pulse 2.4s ease-in-out infinite;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  animation: wa-pulse 3s ease-in-out infinite;
 }
-.whatsapp-float:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  transform: scale(1.06);
+  background: var(--accent, #c0392b);
+  border-color: var(--accent, #c0392b);
+  color: #fff;
 }
+.whatsapp-float:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes wa-pulse {
-  0%, 100% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45); }
-  50% { box-shadow: 0 6px 30px rgba(37, 211, 102, 0.75), 0 0 0 8px rgba(37, 211, 102, 0.08); }
+  0%, 100% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(192, 57, 43, 0.25); }
+  50% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 0 7px rgba(192, 57, 43, 0); }
 }
+@media (prefers-reduced-motion: reduce) { .whatsapp-float { animation: none; } }
 @media (max-width: 640px) {
   .whatsapp-float { bottom: 18px; right: 18px; width: 52px; height: 52px; }
 }
+
+/* ===========================================================================
+   MOBILE FILTER SHEET (blog, portfolio): one "Filter" button opens a bottom sheet.
+   Markup: .bf-bar > .bf-open, .bf-backdrop, #bf-sheet.bf-sheet; JS: assets/js/filter-sheet.js
+   =========================================================================== */
+.bf-bar{max-width:1200px;margin:0 auto;padding:0 5vw}
+.bf-open,.bf-head,.bf-backdrop,.bf-only{display:none}
+.bf-only{font-family:var(--font-m);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text2)}
+@media(max-width:759px){
+  .bf-bar{padding-bottom:1.4rem}
+  .bf-open{display:flex;align-items:center;gap:.6rem;width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(192,57,43,.4);background:var(--bg2);color:var(--text);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+  .bf-open svg{width:18px;height:18px;color:var(--accent-h)}
+  .bf-cur{margin-left:auto;font-family:var(--font-m);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);font-weight:400;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bf-backdrop{display:block;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .bf-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2001;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg2,#111);border-top:1px solid rgba(192,57,43,.4);border-radius:18px 18px 0 0;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform .3s var(--ease,ease),visibility .3s}
+  .bf-open-state .bf-backdrop{opacity:1;visibility:visible}
+  .bf-open-state .bf-sheet{transform:none;visibility:visible}
+  .bf-head{display:flex;align-items:center;position:sticky;top:0;z-index:1;padding:1.2rem 1.2rem .8rem;background:var(--bg2,#111)}
+  .bf-head b{font-family:var(--font-d);font-size:1.25rem}
+  .bf-grab{position:absolute;top:.5rem;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.2)}
+  .bf-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+  .bf-only{display:block;flex-basis:100%;margin-top:.4rem}
+  .bf-sheet .filter-row{padding:0 1.2rem 1rem;justify-content:flex-start}
+}
+@media(max-width:759px) and (prefers-reduced-motion:reduce){.bf-sheet,.bf-backdrop{transition:none}}
+
+/* Quote lives in the hamburger menu on small screens */
+.nav-actions [data-bcl-quote] { display: none; }
+@media (min-width: 1024px) { .nav-actions [data-bcl-quote] { display: inline-flex; } }

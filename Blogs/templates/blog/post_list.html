@@ -23,26 +23,7 @@
 .stats-row .stat-label{font-family:var(--font-m);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
 
 .industry-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:0 5vw 1.2rem;max-width:1200px;margin:0 auto}
-.bf-bar{max-width:1200px;margin:0 auto;padding:0 5vw}
-.bf-open,.bf-head,.bf-backdrop,.bf-only{display:none}
-@media(max-width:759px){
-  .bf-bar{padding-bottom:1.4rem}
-  .bf-open{display:flex;align-items:center;gap:.6rem;width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(192,57,43,.4);background:var(--bg2);color:var(--text);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
-  .bf-open svg{width:18px;height:18px;color:var(--accent-h)}
-  .bf-cur{margin-left:auto;font-family:var(--font-m);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);font-weight:400;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bf-backdrop{display:block;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-  .bf-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2001;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg2,#111);border-top:1px solid rgba(192,57,43,.4);border-radius:18px 18px 0 0;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform .3s var(--ease,ease),visibility .3s}
-  .bf-open-state .bf-backdrop{opacity:1;visibility:visible}
-  .bf-open-state .bf-sheet{transform:none;visibility:visible}
-  .bf-head{display:flex;align-items:center;position:sticky;top:0;z-index:1;padding:1.2rem 1.2rem .8rem;background:var(--bg2,#111)}
-  .bf-head b{font-family:var(--font-d);font-size:1.25rem}
-  .bf-grab{position:absolute;top:.5rem;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.2)}
-  .bf-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
-  .bf-only{display:block;flex-basis:100%;margin-top:.4rem}
-  .bf-sheet .industry-row,.bf-sheet .filter-row{padding:0 1.2rem 1rem}
-  .bf-sheet .industry-label{flex-basis:100%;margin-bottom:.2rem}
-}
-@media(max-width:759px) and (prefers-reduced-motion:reduce){.bf-sheet,.bf-backdrop{transition:none}}
+@media(max-width:759px){.bf-sheet .industry-row{padding:0 1.2rem 1rem}.bf-sheet .industry-label{flex-basis:100%;margin-bottom:.2rem}}
 .industry-label{font-family:var(--font-m);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);margin-right:.4rem}
 .industry-pill{font-size:.82rem;padding:.4rem .85rem;border-radius:99px;border:1px solid rgba(192,57,43,.35);color:var(--text);text-decoration:none;transition:background .2s}
 .industry-pill:hover{background:var(--accent-g)}
@@ -209,17 +190,5 @@
 {% endblock %}
 
 {% block extra_js %}{{ block.super }}
-<script>
-(function(){
-  var btn=document.querySelector('.bf-open'),sheet=document.getElementById('bf-sheet');
-  if(!btn||!sheet)return;
-  var root=document.documentElement,last;
-  function open(){last=document.activeElement;root.classList.add('bf-open-state');btn.setAttribute('aria-expanded','true');sheet.setAttribute('aria-modal','true');document.body.style.overflow='hidden';sheet.querySelector('.bf-x').focus();}
-  function close(){root.classList.remove('bf-open-state');btn.setAttribute('aria-expanded','false');sheet.removeAttribute('aria-modal');document.body.style.overflow='';if(last)last.focus();}
-  btn.addEventListener('click',open);
-  document.querySelectorAll('[data-bf-close]').forEach(function(e){e.addEventListener('click',close);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('bf-open-state'))close();});
-  matchMedia('(min-width:760px)').addEventListener('change',function(m){if(m.matches&&root.classList.contains('bf-open-state'))close();});
-})();
-</script>
+<script src="{% static "assets/js/filter-sheet.js" %}" defer></script>
 {% endblock extra_js %}

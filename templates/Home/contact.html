@@ -120,19 +120,19 @@
       <p class="info-intro">We'd love to <em>hear</em> from you.</p>
       <p class="info-body">Whether you have a fully scoped brief or a rough idea, we're here to help you shape it into something exceptional. No jargon, no pressure.</p>
       <div class="info-cards">
-        <div class="info-card"><div class="info-ic">📧</div><div><h4>Email</h4><a href="mailto:ceoblackcodelabs@gmail.com">ceo@blackcodelabs@gmail.com</a></div></div>
-        <div class="info-card"><div class="info-ic">📞</div><div><h4>Phone</h4><a href="tel:+254731209601">+254 (731) 209-01</a></div></div>
-        <div class="info-card"><div class="info-ic">💬</div><div><h4>Live Chat</h4><p>Available business hours</p></div></div>
-        <div class="info-card"><div class="info-ic">📍</div><div><h4>Location</h4><p>Remote-first · Global</p></div></div>
+        <div class="info-card"><div class="info-ic">📧</div><div><h4>Email</h4><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>{% if SITE.sales_email %}<br><a href="mailto:{{ SITE.sales_email }}">{{ SITE.sales_email }}</a>{% endif %}</div></div>
+        <div class="info-card"><div class="info-ic">📞</div><div><h4>Phone</h4><a href="tel:{{ SITE.phone_tel }}">{{ SITE.phone_display }}</a></div></div>
+        <div class="info-card"><div class="info-ic">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/{{ SITE.whatsapp_digits }}?text={{ SITE.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ SITE.whatsapp_display }}</a></div></div>
+        <div class="info-card"><div class="info-ic">📍</div><div><h4>Location</h4>{% if SITE.map_url %}<a href="{{ SITE.map_url }}" target="_blank" rel="noopener">{{ SITE.location }}</a>{% else %}<p>{{ SITE.location }}</p>{% endif %}{% if SITE.street_address %}<p>{{ SITE.street_address }}</p>{% endif %}{% if SITE.remote_note %}<p>{{ SITE.remote_note }}</p>{% endif %}</div></div>
       </div>
       <div class="hours-card">
-        <h4>Business Hours (WAT / UTC+1)</h4>
-        <div class="h-row"><span>Mon – Fri</span><span class="on">9:00 AM – 6:00 PM</span></div>
-        <div class="h-row"><span>Saturday</span><span>10:00 AM – 2:00 PM</span></div>
-        <div class="h-row"><span>Sunday</span><span>Closed</span></div>
+        <h4>Business Hours ({{ SITE.hours_timezone }})</h4>
+        <div class="h-row"><span>Mon – Fri</span><span class="on">{{ SITE.hours_weekdays }}</span></div>
+        <div class="h-row"><span>Saturday</span><span>{{ SITE.hours_saturday }}</span></div>
+        <div class="h-row"><span>Sunday</span><span>{{ SITE.hours_sunday }}</span></div>
         <div class="h-row"><span>Emergency (Premium+)</span><span class="on">24 / 7</span></div>
       </div>
-      <div class="resp-badge"><div class="r-dot"></div><span>Typically respond within <strong style="color:var(--text)">4–8 hours</strong></span></div>
+      <div class="resp-badge"><div class="r-dot"></div><span>Typically respond within <strong style="color:var(--text)">{{ SITE.response_time }}</strong></span></div>
     </div>
 
     <!-- FORM -->

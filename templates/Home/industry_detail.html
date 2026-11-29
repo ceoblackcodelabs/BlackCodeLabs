@@ -70,7 +70,7 @@
 .card-grid{display:grid;grid-template-columns:1fr;gap:1rem}
 .pcard{display:block;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
 .pcard:hover{transform:translateY(-3px);border-color:rgba(192,57,43,.45)}
-.pcard img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;background:var(--bg3)}
+.pcard img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top center;display:block;background:var(--bg3)}
 .pcard .b{padding:1rem 1.1rem 1.2rem}
 .pcard .k{font-family:var(--font-m);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-h)}
 .pcard h3{font-size:1rem;line-height:1.4;margin-top:.35rem;font-weight:600}
@@ -107,7 +107,7 @@
       <p class="lead">{{ niche.intro }}</p>
       <div class="ind-ctas">
         <a href="#offers" class="btn btn-red btn-lg">See what we build →</a>
-        <a href="https://wa.me/254799804185?text={{ 'Hi BlackCodeLabs, I would like to see what you can build for my '|add:niche.noun|add:'.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">WhatsApp us</a>
+        <a href="https://wa.me/{{ SITE.whatsapp_digits }}?text={{ 'Hi BlackCodeLabs, I would like to see what you can build for my '|add:niche.noun|add:'.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">WhatsApp us</a>
       </div>
     </div>
     {% if hero %}
@@ -192,9 +192,9 @@
       <h2>See it running on <em>your</em> leads</h2>
       <p class="sub" style="margin-bottom:0">A free 20-minute demo. Bring one week of enquiries and we will show you which leads went cold and what the system would have done.</p>
       <div class="cta-grid">
-        <a class="cta-btn cta-wa" target="_blank" rel="noopener" href="https://wa.me/254799804185?text={{ 'Hi BlackCodeLabs, I would like a demo for my '|add:niche.noun|add:'.'|urlencode }}"><b>WhatsApp us</b><small>0799 804 185</small></a>
+        <a class="cta-btn cta-wa" target="_blank" rel="noopener" href="https://wa.me/{{ SITE.whatsapp_digits }}?text={{ 'Hi BlackCodeLabs, I would like a demo for my '|add:niche.noun|add:'.'|urlencode }}"><b>WhatsApp us</b><small>{{ SITE.whatsapp_display }}</small></a>
         <a class="cta-btn cta-demo" href="{% url 'contact' %}"><b>Book a free demo</b><small>20 minutes, no cost</small></a>
-        <a class="cta-btn cta-call" href="tel:+254181405430"><b>Call us</b><small>+254 181 405430</small></a>
+        <a class="cta-btn cta-call" href="tel:{{ SITE.phone_tel }}"><b>Call us</b><small>{{ SITE.phone_display }}</small></a>
       </div>
     </div>
   </section>

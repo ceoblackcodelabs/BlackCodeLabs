@@ -22,15 +22,16 @@ def _btn(href, label, detail, style, extra=""):
 
 
 def cta(title, sub, wa_text):
-    wa = "https://wa.me/254799804185?text=" + quote(wa_text)
+    # [[...]] tokens are filled in from admin → Site settings when the post is shown (Blogs filter `site_tokens`).
+    wa = "https://wa.me/[[WA]]?text=" + quote(wa_text)
     return ('<div style="margin:2rem 0;padding:1.6rem;border:1px solid rgba(255,255,255,.1);border-top:3px solid #c0392b;'
             'border-radius:12px;background:rgba(255,255,255,.03)">'
             f'<p style="margin:0 0 .3rem;font-size:1.2rem;font-weight:700;color:#fff;line-height:1.3">{title}</p>'
             f'<p style="margin:0 0 1.2rem;color:#a9a9a4">{sub}</p>'
             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem">'
-            + _btn(wa, "WhatsApp us", "0799 804 185", "background:#1fb85a;color:#04210f;", ' target="_blank" rel="noopener"')
+            + _btn(wa, "WhatsApp us", "[[WA_DISPLAY]]", "background:#1fb85a;color:#04210f;", ' target="_blank" rel="noopener"')
             + _btn("/contact/", "Book a free demo", "20 minutes, no cost", "background:#c0392b;color:#fff;")
-            + _btn("tel:+254181405430", "Call us", "+254 181 405430",
+            + _btn("tel:[[TEL]]", "Call us", "[[TEL_DISPLAY]]",
                    "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);")
             + "</div></div>")
 

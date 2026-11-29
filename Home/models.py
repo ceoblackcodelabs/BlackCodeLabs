@@ -923,3 +923,114 @@ class FunnelLead(models.Model):
     def service_name(self):
         from .niches import SERVICE_BY_SLUG
         return SERVICE_BY_SLUG.get(self.service, {}).get("name", self.service or "Not sure yet")
+
+
+class SiteSettings(models.Model):
+    """One editable record (admin → Site settings) for contact details, location, hours and socials.
+
+    Read everywhere through the `SITE` template variable (Home/context_processors.py). Cached; saving clears
+    the cache (including cached pages), so changes show on the next page load.
+    """
+    CACHE_KEY = "site_settings_v1"
+
+    # Contact
+    email = models.EmailField("Main email", default="ceoblackcodelabs@gmail.com")
+    sales_email = models.EmailField("Sales email", blank=True, help_text="Optional. Shown on the contact page if set.")
+    phone = models.CharField("Call number", max_length=20, default="+254731209601",
+                             help_text="International format, e.g. +254712345678. Used for every “Call us” button.")
+    whatsapp = models.CharField("WhatsApp number", max_length=20, default="254731209601",
+                                help_text="Digits only with country code, no + (e.g. 254712345678). Used for every WhatsApp button.")
+    whatsapp_message = models.CharField("Default WhatsApp message", max_length=200,
+                                        default="Hi BlackCodeLabs, I'd like to talk about a project")
+
+    # Location
+    location = models.CharField("Location (short)", max_length=120, default="Nairobi, Kenya",
+                                help_text="Shown in the footer and contact page.")
+    street_address = models.CharField(max_length=200, blank=True, help_text="Optional, e.g. building, road and floor.")
+    city = models.CharField(max_length=80, default="Nairobi")
+    country_code = models.CharField(max_length=2, default="KE")
+    map_url = models.URLField("Google Maps link", blank=True)
+    remote_note = models.CharField("Location note", max_length=120, default="Remote-first · Serving clients across Kenya and beyond",
+                                   blank=True)
+
+    # Hours
+    hours_weekdays = models.CharField("Mon – Fri", max_length=60, default="9:00 AM – 6:00 PM")
+    hours_saturday = models.CharField("Saturday", max_length=60, default="10:00 AM – 2:00 PM")
+    hours_sunday = models.CharField("Sunday", max_length=60, default="Closed")
+    hours_timezone = models.CharField("Time zone label", max_length=40, default="EAT / UTC+3")
+    response_time = models.CharField(max_length=60, default="4–8 hours", help_text="“Typically respond within …”")
+
+    # Brand
+    footer_text = models.CharField(max_length=300, default="Elite software engineering for the digital age. "
+                                   "We build systems that power tomorrow's most ambitious businesses.")
+
+    # Socials (leave blank to hide)
+    x_twitter = models.URLField("X (Twitter)", blank=True, default="https://twitter.com/blackcodelabs")
+    linkedin = models.URLField("LinkedIn", blank=True, default="https://linkedin.com/company/blackcodelabs")
+    github = models.URLField("GitHub", blank=True, default="https://github.com/ceoblackcodelabs")
+    instagram = models.URLField(blank=True)
+    youtube = models.URLField("YouTube", blank=True)
+    facebook = models.URLField(blank=True)
+    tiktok = models.URLField("TikTok", blank=True)
+    google_reviews = models.URLField("Google reviews link", blank=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "Site settings"
+
+    def __str__(self):
+        return "Site settings"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+        from django.core.cache import cache
+        # Pages are cached for a few minutes; clear everything so the change is visible right away.
+        # (Only page/content caches live there; sessions are stored in the database.)
+        cache.clear()
+
+    def delete(self, *args, **kwargs):
+        pass  # the single record stays
+
+    @classmethod
+    def load(cls):
+        from django.core.cache import cache
+        obj = cache.get(cls.CACHE_KEY)
+        if obj is None:
+            obj, _ = cls.objects.get_or_create(pk=1)
+            cache.set(cls.CACHE_KEY, obj, 3600)
+        return obj
+
+    # Display helpers -------------------------------------------------------
+    @property
+    def phone_display(self):
+        return _pretty_phone(self.phone)
+
+    @property
+    def phone_tel(self):
+        return "+" + "".join(c for c in self.phone if c.isdigit())
+
+    @property
+    def whatsapp_digits(self):
+        return "".join(c for c in self.whatsapp if c.isdigit())
+
+    @property
+    def whatsapp_display(self):
+        return _pretty_phone(self.whatsapp_digits)
+
+    @property
+    def socials(self):
+        """[(name, url)] for every filled-in profile, in display order."""
+        pairs = [("X (Twitter)", self.x_twitter), ("LinkedIn", self.linkedin), ("GitHub", self.github),
+                 ("Instagram", self.instagram), ("YouTube", self.youtube), ("Facebook", self.facebook),
+                 ("TikTok", self.tiktok)]
+        return [(n, u) for n, u in pairs if u]
+
+
+def _pretty_phone(raw):
+    """'254712345678' / '+254712345678' -> '+254 712 345 678'; anything else is returned as typed."""
+    d = "".join(c for c in raw if c.isdigit())
+    if len(d) == 12 and d.startswith("254"):
+        return f"+254 {d[3:6]} {d[6:9]} {d[9:]}"
+    return raw

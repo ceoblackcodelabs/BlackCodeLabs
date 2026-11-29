@@ -348,6 +348,7 @@ SOCIAL_TWITTER = config('SOCIAL_TWITTER', default='https://twitter.com/blackcode
 SOCIAL_LINKEDIN = config('SOCIAL_LINKEDIN', default='https://linkedin.com/company/blackcodelabs')
 SOCIAL_GITHUB = config('SOCIAL_GITHUB', default='https://github.com/blackcodelabs')
 SOCIAL_INSTAGRAM = config('SOCIAL_INSTAGRAM', default='')
+SOCIAL_YOUTUBE = config('SOCIAL_YOUTUBE', default='')
 
 # For production, uncomment and configure the following:
 # EMAIL_BACKEND = config('EMAIL_BACKEND')

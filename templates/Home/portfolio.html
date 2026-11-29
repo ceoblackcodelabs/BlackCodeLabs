@@ -49,11 +49,23 @@
   </div>
 </div>
 
-<div class="filter-row">
-  <a href="{% url 'portfolio' %}" class="filter-pill {% if active_category == 'all' %}active{% endif %}">All</a>
-  {% for value, label in categories %}
-  <a href="?category={{ value }}" class="filter-pill {% if active_category == value %}active{% endif %}">{{ label }}</a>
-  {% endfor %}
+<div class="bf-bar">
+  <button type="button" class="bf-open" aria-controls="bf-sheet" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    Filter projects
+    <span class="bf-cur">{% if active_category == 'all' %}All work{% else %}{% for value, label in categories %}{% if value == active_category %}{{ label }}{% endif %}{% endfor %}{% endif %}</span>
+  </button>
+</div>
+<div class="bf-backdrop" data-bf-close></div>
+<div class="bf-sheet" id="bf-sheet" role="dialog" aria-label="Filter projects">
+  <div class="bf-head"><span class="bf-grab" aria-hidden="true"></span><b>Filter projects</b><button type="button" class="bf-x" data-bf-close aria-label="Close filters">&times;</button></div>
+  <div class="filter-row">
+    <span class="bf-only">Type of work</span>
+    <a href="{% url 'portfolio' %}" class="filter-pill {% if active_category == 'all' %}active{% endif %}">All</a>
+    {% for value, label in categories %}
+    <a href="?category={{ value }}" class="filter-pill {% if active_category == value %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
 </div>
 
 <div class="pf-grid">
@@ -92,6 +104,7 @@
 
 {% block threejs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>{% endblock threejs %}
 {% block extra_js %}
+<script src="{% static "assets/js/filter-sheet.js" %}" defer></script>
 <script>
 (function(){
   const c=document.getElementById('pf-canvas');

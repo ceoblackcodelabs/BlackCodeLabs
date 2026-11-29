@@ -258,3 +258,37 @@ class FunnelLeadAdmin(admin.ModelAdmin):
     search_fields = ("name", "company", "phone", "goal")
     readonly_fields = ("niche", "service", "name", "company", "goal", "phone", "page", "referrer",
                        "ip_address", "user_agent", "created_at")
+
+
+from django.shortcuts import redirect  # noqa: E402
+from django.urls import reverse  # noqa: E402
+
+from .models import SiteSettings  # noqa: E402
+
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(admin.ModelAdmin):
+    """One page for the site's contact details, location, hours and socials. Opens straight on the form."""
+    fieldsets = (
+        ("Contact", {"fields": ("email", "sales_email", "phone", "whatsapp", "whatsapp_message"),
+                     "description": "Used by every Call, WhatsApp and email link on the site, including the blog posts."}),
+        ("Location", {"fields": ("location", "street_address", "city", "country_code", "map_url", "remote_note")}),
+        ("Business hours", {"fields": ("hours_weekdays", "hours_saturday", "hours_sunday", "hours_timezone",
+                                       "response_time")}),
+        ("Social media", {"fields": ("x_twitter", "linkedin", "github", "instagram", "youtube", "facebook", "tiktok",
+                                     "google_reviews"),
+                          "description": "Leave a box empty to hide that icon. Filled-in profiles appear in the footer "
+                                         "and are shared with Google."}),
+        ("Footer", {"fields": ("footer_text",)}),
+    )
+    readonly_fields = ("updated_at",)
+
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        obj = SiteSettings.load()
+        return redirect(reverse("admin:Home_sitesettings_change", args=[obj.pk]))

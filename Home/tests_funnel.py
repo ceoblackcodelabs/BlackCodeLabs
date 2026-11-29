@@ -168,6 +168,27 @@ class FunnelTests(TestCase):
         r = self.client.get("/accounts/signup/")
         self.assertNotContains(r, 'name="password1"', status_code=200)  # allauth shows "sign up closed"
 
+    def test_site_settings_drive_contacts_socials_and_post_buttons(self):
+        from .models import SiteSettings
+        self.seed()
+        site = SiteSettings.load()
+        site.phone, site.whatsapp, site.email = "+254700111222", "254733444555", "hello@example.com"
+        site.instagram, site.youtube = "https://instagram.com/bcl-test", ""
+        site.save()  # clears the cache
+        r = self.client.get("/contact/")
+        self.assertContains(r, 'href="tel:+254700111222"')
+        self.assertContains(r, "+254 700 111 222")
+        self.assertContains(r, "hello@example.com")
+        self.assertContains(r, "https://instagram.com/bcl-test")
+        self.assertNotContains(r, "on YouTube")  # empty profile is hidden
+        r = self.client.get(f"/Blogs/post/{ALL_POSTS[0]['slug']}/")
+        self.assertContains(r, "https://wa.me/254733444555?text=")
+        self.assertContains(r, 'href="tel:+254700111222"')
+        self.assertNotContains(r, "[[")
+        self.assertEqual(SiteSettings.objects.count(), 1)
+        SiteSettings().save()  # a second save still updates the single record
+        self.assertEqual(SiteSettings.objects.count(), 1)
+
     def test_api_accepts_niche_and_service(self):
         h = {"HTTP_AUTHORIZATION": "Bearer t0ken"}
         body = {"title": "Insurer guide", "excerpt": "x", "body": "<p>y</p>", "niche": "insurance", "service": "ai-erp"}
