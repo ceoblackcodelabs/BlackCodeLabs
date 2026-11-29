@@ -56,23 +56,41 @@
   var force = /[?&]bclpopup=1\b/.test(location.search);
   var mode = document.body.getAttribute('data-funnel');
   var always = mode === 'always';
+  var auto = true;
   if (!force) {
-    if (mode === 'off') return;
-    if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return;
-    if (!always) {
-      if (state.done) return;
-      if (state.dismissed && Date.now() - state.dismissed < 30 * DAY) return;
-    }
+    if (mode === 'off') auto = false;
+    else if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) auto = false;
+    else if (!always && (state.done || (state.dismissed && Date.now() - state.dismissed < 30 * DAY))) auto = false;
   }
 
   var shown = false, t0 = Date.now();
   var EVENTS = ['scroll', 'pointerdown', 'keydown', 'mousemove', 'touchstart'];
   function arm() {
     EVENTS.forEach(function (e) { window.removeEventListener(e, arm, { passive: true }); });
-    setTimeout(open, Math.max(0, 3500 - (Date.now() - t0)));
+    setTimeout(autoOpen, Math.max(0, 3500 - (Date.now() - t0)));
   }
-  if (force || always) setTimeout(open, force ? 300 : 800);
-  else EVENTS.forEach(function (e) { window.addEventListener(e, arm, { passive: true }); });
+  function autoOpen() { if (!shown) open(); }
+  if (auto) {
+    if (force || always) setTimeout(autoOpen, force ? 300 : 800);
+    else EVENTS.forEach(function (e) { window.addEventListener(e, arm, { passive: true }); });
+  }
+
+  // ---- "Quote" buttons open the same pop-up on demand, on every page.
+  // Capture phase, so the page-transition link handler in shared.js never sees the click.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-bcl-quote]');
+    if (!t || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var drawer = document.querySelector('.mobile-drawer.open');
+    if (drawer) {
+      drawer.classList.remove('open');
+      var burger = document.querySelector('.hamburger');
+      if (burger) burger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    open();
+  }, true);
 
   // ---- icons: Feather (MIT) paths sent in the config by Home/niches.py
   var ICONS = CFG.icons || {};
@@ -86,7 +104,7 @@
     return e;
   }
 
-  var root, dialog, body, lastFocus, step3At = 0;
+  var root, dialog, body, lastFocus, step3At = 0, pending = false;
   // serviceChosen separates "not sure yet" (service '') from "not answered yet"
   var choice = { niche: '', service: '', serviceChosen: false, form: {} };
   if (state.niche && niches[state.niche]) choice.niche = state.niche;
@@ -94,12 +112,13 @@
 
   var startAt = 1;
   function open() {
-    if (shown) return;
+    if (pending || root) return;  // already opening or on screen
+    pending = true;
     shown = true;
     var preset = document.body.getAttribute('data-niche');
     if (preset && niches[preset]) choice.niche = preset;
     startAt = preset && niches[preset] ? 2 : 1;
-    loadCss().then(build);
+    loadCss().then(function () { pending = false; build(); });
   }
 
   function build() {
@@ -291,10 +310,11 @@
   function dismiss() {
     store.set({ dismissed: Date.now(), done: state.done, niche: choice.niche || state.niche || '',
                 service: choice.serviceChosen ? choice.service : state.service });
-    root.classList.remove('is-open');
+    var r = root; root = null;
+    r.classList.remove('is-open');
     document.documentElement.style.overflow = '';
     document.removeEventListener('keydown', onKey);
-    setTimeout(function () { if (root && root.parentNode) root.parentNode.removeChild(root); }, 260);
+    setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 260);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 

@@ -156,6 +156,18 @@ class FunnelTests(TestCase):
             for target in re.findall(r'href="/Blogs/post/([^/"]+)/"', p["body"]):
                 self.assertIn(target, slugs, f"{p['slug']} links to missing post {target}")
 
+    def test_nav_has_quote_button_and_no_registration(self):
+        r = self.client.get("/industries/")
+        self.assertContains(r, "data-bcl-quote", count=2)  # desktop nav + mobile drawer
+        self.assertNotContains(r, "Get Started")
+        self.assertNotContains(r, "/auth/register/")
+        self.assertContains(r, 'href="/auth/login/"')  # footer only
+        r = self.client.get("/auth/register/")
+        self.assertEqual(r.status_code, 301)
+        self.assertEqual(r["Location"], "/auth/login/")
+        r = self.client.get("/accounts/signup/")
+        self.assertNotContains(r, 'name="password1"', status_code=200)  # allauth shows "sign up closed"
+
     def test_api_accepts_niche_and_service(self):
         h = {"HTTP_AUTHORIZATION": "Bearer t0ken"}
         body = {"title": "Insurer guide", "excerpt": "x", "body": "<p>y</p>", "niche": "insurance", "service": "ai-erp"}

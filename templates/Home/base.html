@@ -104,8 +104,7 @@
   <a href="{% url "affiliate" %}">Affiliate</a>
   <a href="{% url "contact" %}">Contact</a>
   <div class="drawer-actions">
-    <a href="{% url "accounts:login" %}" class="btn btn-outline btn-full">Sign In</a>
-    <a href="{% url "accounts:register" %}" class="btn btn-red btn-full">Get Started</a>
+    <a href="{% url "contact" %}" class="btn btn-red btn-full" data-bcl-quote>Quote</a>
   </div>
 </div>
 
@@ -122,8 +121,7 @@
     <li><a href="{% url "contact" %}" class="{% block nav_contact_active %}{% endblock %}">Contact</a></li>
   </ul>
   <div class="nav-actions">
-    <a href="{% url "accounts:login" %}" class="btn btn-outline btn-sm">Sign In</a>
-    <a href="{% url "accounts:register" %}" class="btn btn-red btn-sm">Get Started</a>
+    <a href="{% url "contact" %}" class="btn btn-red btn-sm" data-bcl-quote>Quote</a>
     <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -194,8 +192,7 @@
         <ul>
           <li><a href="{% url "contact" %}">Get in Touch</a></li>
           <li><a href="mailto:ceoblackcodelabs@gmail.com">ceoblackcodelabs@gmail.com</a></li>
-          <li><a href="{% url "accounts:login" %}">Client Portal</a></li>
-          <li><a href="{% url "accounts:register" %}">Register</a></li>
+          <li><a href="{% url "accounts:login" %}" rel="nofollow">Client sign in</a></li>
         </ul>
       </div>
     </div>

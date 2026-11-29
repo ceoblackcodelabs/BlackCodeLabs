@@ -63,6 +63,10 @@ AUTHENTICATION_BACKENDS = (
     'allauth.account.auth_backends.AuthenticationBackend',
 )
 
+# No self sign-up (Users/adapters.py): staff create client accounts.
+ACCOUNT_ADAPTER = 'Users.adapters.NoSignupAccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'Users.adapters.NoSignupSocialAccountAdapter'
+
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {

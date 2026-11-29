@@ -25,7 +25,7 @@
 <div class="auth-wrap">
   <div class="auth-card reveal">
     <h1>Welcome back</h1>
-    <p class="muted">Sign in to comment, like and engage with posts.</p>
+    <p class="muted">Sign in to your client account.</p>
     <form method="post">
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
@@ -34,7 +34,7 @@
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn btn-red btn-full" type="submit">Sign In</button>
     </form>
-    <p class="muted center small" style="margin-top:1.2rem">New here? <a href="{% url 'accounts:register' %}" style="color:var(--accent)">Create an account</a></p>
+    <p class="muted center small" style="margin-top:1.2rem">Client accounts are created by BlackCodeLabs. Need access? <a href="{% url 'contact' %}" style="color:var(--accent)">Contact us</a></p>
   </div>
 </div>
 {% endblock %}
