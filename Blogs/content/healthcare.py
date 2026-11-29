@@ -1,0 +1,105 @@
+from .kit import cta, hub, post, ul
+
+N, NAME = "healthcare", "Healthcare & Clinics"
+
+POSTS = [
+    post(N, "ai-erp", "clinic-ai-erp-kenya",
+         "The AI ERP for Clinics in Kenya: Appointments, Reminders, Patients and Staff in One System",
+         "Appointments in a book, reminders by phone, no-shows nobody tracks and staff rosters on paper. See how an "
+         "AI-powered ERP runs a clinic, dental practice or pharmacy from one screen.",
+         6,
+         "<p>A patient books for Tuesday morning, forgets, and never comes. That slot could have gone to someone on the "
+         "waiting list. Multiply that by every no-show this month, and you can see where the money goes.</p>",
+         "<h2>Be honest. Is your clinic…</h2>",
+         ul("<strong>Booking appointments in a book</strong> or a spreadsheet only one person can see?",
+            "<strong>Losing slots to no-shows</strong> because reminders depend on someone calling?",
+            "<strong>Answering the same phone questions</strong> about prices, hours and services all day?",
+            "<strong>Planning staff rosters on paper</strong> and finding gaps on the day?",
+            "<strong>Unsure which services</strong> are growing and which are quiet?"),
+         "<h2>What the AI ERP does for a clinic</h2>",
+         ul("<strong>Online and WhatsApp booking</strong> into a shared diary for every doctor and service.",
+            "<strong>Automatic reminders</strong> before each appointment, with easy confirm or reschedule.",
+            "<strong>Patient enquiries answered instantly</strong> with your approved hours, services and prices.",
+            "<strong>Follow-ups</strong> for check-ups, reviews and repeat prescriptions, on a schedule you set.",
+            "<strong>Staff rosters, clock-in and attendance</strong> from any phone.",
+            "<strong>M-Pesa payments</strong> for deposits and bills, matched to the patient.",
+            "<strong>Reports</strong>: bookings, no-shows and revenue by service and by doctor."),
+         cta("What if your diary filled itself and patients turned up?",
+             "See it with your own services and schedule in a free 20-minute demo.",
+             "Hi BlackCodeLabs, I run a clinic and I would like to see the AI ERP."),
+         "<h2>Built with care for patient data</h2>",
+         "<p>Health information is sensitive. Access is limited by role, every action is logged, and data is handled in "
+         "line with the Kenya Data Protection Act, 2019. The assistant answers practical questions only. It never gives "
+         "medical advice and always hands clinical questions to your staff.</p>",
+         hub(N, NAME)),
+
+    post(N, "website-revamp", "clinic-website-revamp",
+         "Clinic Website Revamp: Online Booking, Clear Services and Trust",
+         "Patients search for a clinic on their phone and book the first one that looks trustworthy and easy. A revamped "
+         "clinic website shows your services clearly and lets patients book in a minute.",
+         5,
+         "<p>When someone needs a doctor or a dentist, they search, compare two or three clinics and book the one that "
+         "looks professional and makes booking easy. An outdated website quietly sends them elsewhere.</p>",
+         "<h2>Does your clinic website…</h2>",
+         ul("<strong>Let patients book an appointment</strong> online, any time?",
+            "<strong>List your services, doctors and hours</strong> clearly?",
+            "<strong>Show your location</strong> with directions and parking information?",
+            "<strong>Load fast on a phone</strong> and work for older patients too?",
+            "<strong>Appear on Google</strong> for “dentist near me” or “clinic in Westlands”?"),
+         "<h2>What a clinic revamp includes</h2>",
+         ul("<strong>Online booking</strong> connected to your diary, with automatic confirmations.",
+            "<strong>Service and doctor pages</strong> that explain what you offer in plain language.",
+            "<strong>Accessible design</strong>: large text, high contrast and simple navigation.",
+            "<strong>Local SEO and a Google Business Profile</strong> so nearby patients find you.",
+            "<strong>WhatsApp and call buttons</strong> for quick questions.",
+            "<strong>Fast pages</strong> that work on any phone and any connection."),
+         cta("What if patients could book you at 10 pm?",
+             "Send us your site and we will show you what we would change.",
+             "Hi BlackCodeLabs, I would like a revamp of my clinic website."),
+         hub(N, NAME)),
+
+    post(N, "lead-automation", "clinic-ai-patient-follow-up",
+         "AI Patient Follow-Up for Clinics: Fewer No-Shows, More Booked Appointments",
+         "No-shows and unanswered enquiries cost clinics more than most owners realise. AI follow-up answers patients in "
+         "seconds, books appointments and sends reminders so the diary stays full.",
+         5,
+         "<p>Every empty slot is lost income you can't get back. Most come from two places: enquiries that never got an "
+         "answer, and booked patients who forgot to come.</p>",
+         "<h2>Ask yourself</h2>",
+         ul("<strong>How quickly does a patient get an answer</strong> on WhatsApp after hours?",
+            "<strong>How many appointments were no-shows</strong> last month?",
+            "<strong>Do patients due for a check-up</strong> ever hear from you?",
+            "<strong>Is your front desk</strong> spending the day on the phone?"),
+         "<h2>What AI follow-up does</h2>",
+         ul("<strong>Answers practical questions in seconds</strong>: hours, location, services and prices you approve.",
+            "<strong>Books, confirms and reschedules</strong> appointments into your diary.",
+            "<strong>Sends reminders</strong> the day before and on the day.",
+            "<strong>Brings patients back</strong> for reviews and check-ups on a schedule you set.",
+            "<strong>Never gives medical advice</strong>: clinical questions go straight to your staff.",
+            "<strong>Logs every message</strong>, with patient data protected under the Kenya Data Protection Act, 2019."),
+         cta("What if every empty slot was filled?",
+             "We will show you what it would have done with last month's enquiries.",
+             "Hi BlackCodeLabs, I want AI patient follow-up for my clinic."),
+         hub(N, NAME)),
+
+    post(N, "system-integration", "clinic-systems-integration",
+         "Connect Your Clinic Systems: Booking, Patient Records, Billing and M-Pesa",
+         "Bookings in one place, patient records in another and payments matched by hand. See how we connect a clinic's "
+         "systems so information flows safely from booking to billing.",
+         4,
+         "<p>A patient books online, the receptionist re-enters the details into the patient system, and the bill is "
+         "matched to an M-Pesa payment at the end of the day. Every retype is time lost and a chance for an error with "
+         "someone's records.</p>",
+         "<h2>What we connect</h2>",
+         ul("<strong>Online and WhatsApp bookings</strong> straight into your diary or patient system.",
+            "<strong>Patient records</strong> shared safely between reception, clinicians and billing.",
+            "<strong>M-Pesa and card payments</strong> matched automatically to the right patient and visit.",
+            "<strong>Insurance claim details</strong> prepared once from the visit record.",
+            "<strong>Accounting</strong>: revenue and expenses posted without retyping.",
+            "<strong>Reports</strong>: visits, revenue and no-shows by service and doctor."),
+         cta("What if patient details only had to be entered once?",
+             "Tell us what you use today and we will map the connections for free.",
+             "Hi BlackCodeLabs, I want to connect my clinic systems."),
+         "<p>Every connection is encrypted and access is limited by role, because patient data deserves extra care.</p>",
+         hub(N, NAME)),
+]

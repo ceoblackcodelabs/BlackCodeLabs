@@ -1,0 +1,106 @@
+from .kit import cta, hub, post, ul
+
+N, NAME = "insurance", "Insurance"
+
+POSTS = [
+    post(N, "ai-erp", "insurance-agency-ai-erp-kenya",
+         "The AI ERP for Insurance Agencies in Kenya: Quotes, Renewals, Agents and Commissions in One System",
+         "Quote requests lost in inboxes, renewals missed and commissions tracked in spreadsheets. See how an "
+         "AI-powered ERP runs an insurance agency or brokerage from one screen.",
+         6,
+         "<p>A client's motor cover expires on Friday. Nobody reminded them. On Monday they renew with another agent who "
+         "called first. You lost the renewal, and probably the client's other policies too.</p>",
+         "<h2>Be honest. Are you…</h2>",
+         ul("<strong>Losing quote requests</strong> in email and WhatsApp because nobody owns them?",
+            "<strong>Missing renewals</strong> because reminders depend on someone's diary?",
+            "<strong>Calculating agent commissions</strong> in a spreadsheet every month?",
+            "<strong>Collecting client documents</strong> through five different WhatsApp chats?",
+            "<strong>Unable to see each agent's pipeline</strong> without asking them?"),
+         "<h2>What the AI ERP does for an agency</h2>",
+         ul("<strong>A quote pipeline</strong> from request to quote sent, accepted, paid and policy issued.",
+            "<strong>Renewal engine</strong>: automatic reminders to clients and agents well before cover expires.",
+            "<strong>Client records</strong>: policies, documents and conversations in one place.",
+            "<strong>Automatic follow-ups</strong> by WhatsApp, email and calls on every open quote.",
+            "<strong>AI lead hunting and competitor watch</strong>: new prospects and competitors' offers tracked for you.",
+            "<strong>Agents and commissions</strong>: every client has an owner, so commission is clear.",
+            "<strong>Staff and attendance</strong> for office and field agents.",
+            "<strong>Premium payments by M-Pesa</strong> and alerts when a policy is bound."),
+         cta("What if no renewal ever slipped again?",
+             "See it on your own book of business in a free 20-minute demo.",
+             "Hi BlackCodeLabs, I run an insurance agency and I would like to see the AI ERP."),
+         "<h2>What if…</h2>",
+         "<p>What if your renewal rate went up simply because every client was reminded on time? What if a new agent "
+         "inherited a full client history instead of a contact list? Records stay organised and easy to find when "
+         "management or an auditor asks.</p>",
+         hub(N, NAME)),
+
+    post(N, "website-revamp", "insurance-website-revamp",
+         "Insurance Agency Website Revamp: Quote Requests That Actually Convert",
+         "Most insurance agency websites list products and a phone number. A revamped site captures quote requests "
+         "with the right details, builds trust and sends every request straight to an agent.",
+         5,
+         "<p>People shopping for cover want two things: to understand their options and to get a quote without a long "
+         "phone call. If your website can't do both, they fill in a comparison form somewhere else.</p>",
+         "<h2>Does your website…</h2>",
+         ul("<strong>Let visitors request a quote</strong> for motor, medical, life or business cover in a few minutes?",
+            "<strong>Explain products in plain language</strong> instead of policy jargon?",
+            "<strong>Show which underwriters you work with</strong> and why clients trust you?",
+            "<strong>Work well on a phone</strong>, where most people will visit?",
+            "<strong>Appear on Google</strong> for “motor insurance quote Nairobi”?"),
+         "<h2>What an insurance revamp includes</h2>",
+         ul("<strong>Smart quote forms</strong> per product that ask only what an agent needs to quote.",
+            "<strong>Secure document upload</strong> for logbooks, IDs and previous policies.",
+            "<strong>Clear product pages</strong> and FAQs that answer the questions your agents hear every day.",
+            "<strong>WhatsApp and call buttons</strong> that connect to the right agent.",
+            "<strong>Guides that rank on Google</strong> and bring in people who are still comparing.",
+            "<strong>Fast, accessible pages</strong> that work on any phone."),
+         cta("What if your website brought you quote requests every day?",
+             "Send us your site and we will show you what we would change.",
+             "Hi BlackCodeLabs, I would like a revamp of my insurance agency website."),
+         hub(N, NAME)),
+
+    post(N, "lead-automation", "insurance-ai-lead-follow-up",
+         "AI Lead Follow-Up for Insurance Agents: Never Lose a Quote or a Renewal",
+         "Insurance is sold on follow-up: the quote that gets chased and the renewal that gets a reminder. AI lead "
+         "follow-up does both automatically, so agents spend their time closing.",
+         5,
+         "<p>Most quotes are not rejected. They are simply forgotten by the client and never chased by the agent. The "
+         "same goes for renewals. Follow-up is where insurance revenue is won or lost.</p>",
+         "<h2>Ask yourself</h2>",
+         ul("<strong>How many quotes did you send last month</strong> that never got a second message?",
+            "<strong>How early do clients hear from you</strong> before their cover expires?",
+            "<strong>Who answers enquiries</strong> after 5 pm and on weekends?",
+            "<strong>Where will next month's new clients come from</strong>?"),
+         "<h2>What AI follow-up does</h2>",
+         ul("<strong>Replies in seconds</strong> to quote requests on WhatsApp and email, collecting the details an agent needs.",
+            "<strong>Chases open quotes</strong> politely until the client decides.",
+            "<strong>Sends renewal reminders</strong> on a schedule you set, with the agent copied.",
+            "<strong>Cross-sells carefully</strong>: a motor client can be offered medical or home cover when it makes sense.",
+            "<strong>Scores leads</strong> so agents focus on people ready to buy.",
+            "<strong>Hands over to a licensed agent</strong> for advice, pricing decisions and anything it is unsure about."),
+         cta("What if every quote got followed up?",
+             "We will run it on a week of your enquiries and show you the difference.",
+             "Hi BlackCodeLabs, I want AI follow-up for my insurance agency."),
+         "<p>The assistant only uses information you approve and never gives advice on its own. Every message is "
+         "logged, and client data is protected in line with the Kenya Data Protection Act, 2019.</p>",
+         hub(N, NAME)),
+
+    post(N, "system-integration", "insurance-systems-integration",
+         "Connect Your Insurance Systems: Underwriters, CRM, M-Pesa and WhatsApp in One Flow",
+         "Client details retyped for every underwriter, premiums matched by hand and documents scattered across chats. "
+         "See how we connect an agency's systems so information flows once.",
+         4,
+         "<p>One client, one policy, and the same details typed into a quote form, a CRM, an underwriter portal and an "
+         "accounting sheet. Every retype is wasted time and a chance for an expensive mistake.</p>",
+         "<h2>What we connect</h2>",
+         ul("<strong>Website quote forms</strong> into your CRM or our ERP automatically.",
+            "<strong>Underwriter workflows</strong>: client details prepared once and sent in the format each one needs.",
+            "<strong>M-Pesa premium payments</strong> matched to the right client and policy.",
+            "<strong>WhatsApp and email</strong> conversations and documents saved against the client.",
+            "<strong>Commissions and accounting</strong> calculated and posted automatically.",
+            "<strong>Reports</strong>: premiums, renewals and agent performance without spreadsheets."),
+         cta("What if client details only had to be entered once?",
+             "Tell us what you use today and we will map the connections for free.",
+             "Hi BlackCodeLabs, I want to connect my insurance agency systems."),
+         hub(N, NAME)),
+]

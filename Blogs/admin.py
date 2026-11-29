@@ -10,8 +10,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "author", "status", "featured", "published_at")
-    list_filter = ("status", "featured", "category")
+    list_display = ("title", "category", "niche", "service", "author", "status", "featured", "published_at")
+    list_filter = ("status", "featured", "niche", "service", "category")
     search_fields = ("title", "excerpt", "body")
     prepopulated_fields = {"slug": ("title",)}
     autocomplete_fields = ()

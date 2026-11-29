@@ -10,7 +10,7 @@ class StaticViewSitemap(Sitemap):
     def items(self):
         return [
             "home", "solutions", "pricing", "portfolio",
-            "affiliate", "contact", "qr_generator", "blog:list",
+            "affiliate", "contact", "qr_generator", "blog:list", "industries",
         ]
 
     def location(self, item):
@@ -66,9 +66,22 @@ class BlogSitemap(Sitemap):
         return obj.published_at
 
 
+class IndustrySitemap(Sitemap):
+    changefreq = "weekly"
+    priority = 0.8
+
+    def items(self):
+        from .niches import NICHES
+        return [n["slug"] for n in NICHES]
+
+    def location(self, item):
+        return reverse("industry_detail", args=[item])
+
+
 sitemaps = {
     "static": StaticViewSitemap,
     "solutions": SolutionSitemap,
     "portfolio": PortfolioSitemap,
     "blog": BlogSitemap,
+    "industries": IndustrySitemap,
 }

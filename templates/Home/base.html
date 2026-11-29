@@ -54,7 +54,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="stylesheet" href="{% static "assets/css/shared.css" %}"/>
 
 <script type="application/ld+json">
@@ -91,13 +90,14 @@
 
 {% block injectcss %}{% endblock injectcss %}
 </head>
-<body>
+<body{% block body_attrs %}{% endblock body_attrs %}>
 <div id="cursor"></div><div id="cursor-ring"></div><div id="page-veil"></div>
 
 <!-- MOBILE DRAWER -->
 <div class="mobile-drawer">
   <a href="{% url "home" %}">Home</a>
   <a href="{% url "solutions" %}">Solutions</a>
+  <a href="{% url "industries" %}">Industries</a>
   <a href="{% url "portfolio" %}">Portfolio</a>
   <a href="{% url "pricing" %}">Pricing</a>
   <a href="{% url "blog:list" %}">Blog</a>
@@ -114,6 +114,7 @@
   <ul class="nav-links">
     <li><a href="{% url "home" %}" class="{% block nav_home_active %}{% endblock %}">Home</a></li>
     <li><a href="{% url "solutions" %}" class="{% block nav_solutions_active %}{% endblock %}">Solutions</a></li>
+    <li><a href="{% url "industries" %}" class="{% block nav_industries_active %}{% endblock %}">Industries</a></li>
     <li><a href="{% url "portfolio" %}" class="{% block nav_portfolio_active %}{% endblock %}">Portfolio</a></li>
     <li><a href="{% url "pricing" %}" class="{% block nav_pricing_active %}{% endblock %}">Pricing</a></li>
     <li><a href="{% url "blog:list" %}" class="{% block nav_blog_active %}{% endblock %}">Blog</a></li>
@@ -179,6 +180,12 @@
         </ul>
       </div>
       <div class="footer-col">
+        <h5>Industries</h5>
+        <ul>
+          {% for n in FUNNEL_CONFIG.niches %}<li><a href="{% url "industry_detail" n.slug %}">{{ n.name }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
         <h5>Tools</h5>
         <ul>
           <li><a href="{% url "qr_generator" %}">QR Code Generator</a></li>
@@ -200,6 +207,10 @@
 </footer>
 
 <script src="{% static "assets/js/shared.min.js" %}" defer></script>
+{% block funnel %}{{ FUNNEL_CONFIG|json_script:"bcl-funnel-data" }}
+<script src="{% static "assets/js/funnel.js" %}" defer data-css="{% static "assets/css/funnel.css" %}" data-endpoint="{% url "funnel_lead" %}" data-go="{% url "industries" %}"></script>{% endblock funnel %}
+{# three.js (~600 KB) only on the pages whose scripts use it, loaded at the end so it never blocks rendering #}
+{% block threejs %}{% endblock threejs %}
 {% block extra_js %}{% endblock extra_js %}
 </body>
 </html>

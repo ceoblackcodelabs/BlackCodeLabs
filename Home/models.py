@@ -888,3 +888,38 @@ class CourseStat(models.Model):
 
     def __str__(self):
         return f"Course Statistics ({self.last_updated.date()})"
+
+
+class FunnelLead(models.Model):
+    """A visitor who answered the first-visit pop-up (industry -> need -> details)."""
+
+    STATUS_CHOICES = [("new", "New"), ("contacted", "Contacted"), ("won", "Won"), ("lost", "Lost")]
+
+    niche = models.CharField(max_length=30, db_index=True)
+    service = models.CharField(max_length=30, blank=True)
+    name = models.CharField(max_length=120)
+    company = models.CharField(max_length=160, blank=True)
+    goal = models.TextField("What they want to build", blank=True, max_length=1500)
+    phone = models.CharField(max_length=40, blank=True)
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default="new")
+    page = models.CharField(max_length=300, blank=True, help_text="Page the pop-up was shown on")
+    referrer = models.CharField(max_length=300, blank=True)
+    ip_address = models.GenericIPAddressField(blank=True, null=True)
+    user_agent = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Pop-up lead"
+        verbose_name_plural = "Pop-up leads"
+
+    def __str__(self):
+        return f"{self.name} ({self.niche})"
+
+    def niche_name(self):
+        from .niches import NICHE_BY_SLUG
+        return NICHE_BY_SLUG.get(self.niche, {}).get("name", self.niche)
+
+    def service_name(self):
+        from .niches import SERVICE_BY_SLUG
+        return SERVICE_BY_SLUG.get(self.service, {}).get("name", self.service or "Not sure yet")

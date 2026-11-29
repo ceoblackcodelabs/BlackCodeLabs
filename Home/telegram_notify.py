@@ -138,3 +138,27 @@ def notify_new_contact_inquiry(inquiry, background=True):
     )
     thread.start()
     return None
+
+
+
+def _build_funnel_message(lead):
+    return (
+        "\U0001F3AF <b>New pop-up lead — BlackCodeLabs</b>\n\n"
+        f"<b>Name:</b> {_escape_html(lead.name)}\n"
+        f"<b>Company:</b> {_escape_html(lead.company or 'Not provided')}\n"
+        f"<b>Industry:</b> {_escape_html(lead.niche_name())}\n"
+        f"<b>Needs:</b> {_escape_html(lead.service_name())}\n"
+        f"<b>Phone:</b> {_escape_html(lead.phone or 'Not provided')}\n"
+        f"<b>Wants to build:</b>\n{_escape_html(lead.goal or 'Not provided')}\n\n"
+        f"<b>Page:</b> {_escape_html(lead.page or '-')}\n"
+        f"<b>Received:</b> {lead.created_at.strftime('%Y-%m-%d %H:%M:%S')}"
+    )
+
+
+def notify_funnel_lead(lead, background=True):
+    """Telegram alert for a visitor who completed the first-visit pop-up. Never raises."""
+    text = _build_funnel_message(lead)
+    if not background:
+        return send_telegram_message(text)
+    threading.Thread(target=send_telegram_message, args=(text,), name=f"telegram-funnel-{lead.pk}", daemon=True).start()
+    return None

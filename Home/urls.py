@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 from . import test
 from Affiliate.views import AffiliateView
+from . import industry_views
 
 urlpatterns = [
     path('test-email/', test.test_email_config, name='test_email'),
@@ -16,6 +17,11 @@ urlpatterns = [
     path('socials/', views.SocialsPageView.as_view(), name='socials'),
     path('contact/', views.contact_view, name='contact'),
     path("affiliates/", AffiliateView.as_view(), name="affiliate"),
+
+    path('industries/', industry_views.industries_index, name='industries'),
+    path('industries/<slug:niche>/', industry_views.industry_detail, name='industry_detail'),
+    path('industries/<slug:niche>/go/<slug:service>/', industry_views.industry_go, name='industry_go'),
+    path('api/funnel-lead/', industry_views.funnel_lead, name='funnel_lead'),
 
     path('qr-code/', views.QRGeneratorPageView.as_view(), name='qr_generator'),
     path('qr-code/image/', views.qr_code_image, name='qr_code_image'),

@@ -1,5 +1,9 @@
 from django.conf import settings
 
+from .niches import funnel_config
+
+_FUNNEL = funnel_config()  # constant: computed once per process
+
 
 def site_meta(request):
     """Makes site-wide SEO/identity settings available in every template
@@ -16,4 +20,5 @@ def site_meta(request):
         "SOCIAL_LINKEDIN": settings.SOCIAL_LINKEDIN,
         "SOCIAL_GITHUB": settings.SOCIAL_GITHUB,
         "SOCIAL_INSTAGRAM": settings.SOCIAL_INSTAGRAM,
+        "FUNNEL_CONFIG": _FUNNEL,
     }

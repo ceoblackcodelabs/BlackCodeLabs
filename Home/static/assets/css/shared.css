@@ -422,7 +422,7 @@ footer {
 
 /* ── MEDIUM SCREENS (≥640px) ── */
 @media (min-width: 640px) {
-  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
   .footer-brand { grid-column: 1 / 2; }
   .footer-bottom { flex-direction: row; justify-content: space-between; }
 }
@@ -435,6 +435,13 @@ footer {
   .hamburger { display: none; }
   .footer-grid { grid-template-columns: 1.8fr 1fr 1fr 1fr; }
   .footer-brand { grid-column: auto; }
+}
+/* Laptop widths: eight nav links + two buttons need tighter spacing */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav-links { gap: 1.15rem; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.04em; }
+  .nav-actions { gap: 0.5rem; }
+  .nav-actions .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.74rem; }
 }
 /* ===========================================================================
    FLOATING WHATSAPP BUTTON

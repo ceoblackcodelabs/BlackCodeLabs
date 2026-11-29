@@ -1,9 +1,11 @@
 from django.conf import settings
 from django.db import models
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.text import slugify
 from django.utils import timezone
 
+from Home.niches import NICHE_CHOICES, SERVICE_CHOICES
 from utils.upload_validators import validate_image_10mb
 
 
@@ -38,6 +40,11 @@ class Post(models.Model):
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="published")
     read_minutes = models.PositiveSmallIntegerField(default=4)
     published_at = models.DateTimeField(default=timezone.now)
+    # Industry targeting (see Home/niches.py). Blank = a general post.
+    niche = models.CharField(max_length=30, blank=True, default="", db_index=True, choices=NICHE_CHOICES,
+                             help_text="Industry this post is written for. Industry posts only show each other in the sidebar.")
+    service = models.CharField(max_length=30, blank=True, default="", choices=SERVICE_CHOICES,
+                               help_text="Which of our offers the post is about (used by the pop-up redirect).")
     created_at = models.DateTimeField(auto_now_add=True)
     likes = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="liked_posts", blank=True)
 
@@ -64,7 +71,7 @@ class Post(models.Model):
     def cover(self):
         if self.image:
             return self.image.url
-        return self.image_url or "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80"
+        return self.image_url or static("assets/images/og-image.jpg")  # self-hosted: the old Unsplash fallback URL now 404s
 
     def __str__(self):
         return self.title

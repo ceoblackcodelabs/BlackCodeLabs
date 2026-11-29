@@ -1,0 +1,207 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+
+{% block title %}AI Systems & Software for {{ niche.display }} in Kenya{% endblock %}
+{% block title_suffix %} | BlackCodeLabs{% endblock title_suffix %}
+{% block meta_description %}{{ niche.headline }} {{ niche.intro|truncatechars:120 }}{% endblock meta_description %}
+{% block canonical_url %}{{ SITE_URL }}{% url 'industry_detail' niche.slug %}{% endblock canonical_url %}
+{% block og_title %}{{ niche.headline }} | {{ niche.name }} | BlackCodeLabs{% endblock og_title %}
+{% block og_description_inner %}{{ niche.intro }}{% endblock og_description_inner %}
+{% block twitter_title %}{{ niche.headline }} | BlackCodeLabs{% endblock twitter_title %}
+{% block twitter_description %}{{ niche.intro }}{% endblock twitter_description %}
+{% block og_image %}{% if hero %}{% with c=hero.cover %}{% if c|slice:":4" == "http" %}{{ c }}{% else %}{{ SITE_URL }}{{ c }}{% endif %}{% endwith %}{% else %}{{ block.super }}{% endif %}{% endblock og_image %}
+{% block og_image_secure %}{% if hero %}{% with c=hero.cover %}{% if c|slice:":4" == "http" %}{{ c }}{% else %}{{ SITE_URL }}{{ c }}{% endif %}{% endwith %}{% else %}{{ block.super }}{% endif %}{% endblock og_image_secure %}
+{% block twitter_image %}{% if hero %}{% with c=hero.cover %}{% if c|slice:":4" == "http" %}{{ c }}{% else %}{{ SITE_URL }}{{ c }}{% endif %}{% endwith %}{% else %}{{ block.super }}{% endif %}{% endblock twitter_image %}
+{% block body_attrs %} data-niche="{{ niche.slug }}"{% endblock body_attrs %}
+{% block nav_industries_active %}active{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Service", "name": "AI systems and software for {{ niche.audience|escapejs }}",
+     "description": "{{ niche.intro|escapejs }}", "provider": {"@id": "{{ SITE_URL }}/#organization"},
+     "areaServed": {"@type": "Country", "name": "Kenya"}, "url": "{{ SITE_URL }}{% url 'industry_detail' niche.slug %}",
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "{{ niche.name|escapejs }} solutions", "itemListElement": [
+       {% for o in offers %}{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{ o.name|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}]}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Industries", "item": "{{ SITE_URL }}{% url 'industries' %}"},
+      {"@type": "ListItem", "position": 2, "name": "{{ niche.name|escapejs }}", "item": "{{ SITE_URL }}{% url 'industry_detail' niche.slug %}"}]}
+  ]
+}
+</script>
+{% endblock structured_data %}
+
+{% block injectcss %}
+<style>
+.ind{--pad:clamp(1.2rem,5vw,5vw)}
+.ind-hero{padding:calc(var(--nav-h) + 3rem) var(--pad) 3.5rem;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:2.4rem;align-items:center}
+.ind-crumb{font-family:var(--font-m);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);margin-bottom:1.2rem}
+.ind-crumb a{color:var(--accent);text-decoration:none}
+.ind-badge{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .8rem;border:1px solid rgba(192,57,43,.35);border-radius:99px;font-size:.8rem;color:var(--text);margin-bottom:1.3rem}
+.ind-badge svg{width:16px;height:16px;color:var(--accent-h)}
+.ind-hero h1{font-family:var(--font-d);font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:900;line-height:1.04;letter-spacing:-.02em}
+.ind-hero p.lead{margin-top:1.2rem;color:var(--text2);font-size:clamp(.95rem,2vw,1.08rem);line-height:1.8;max-width:560px}
+.ind-ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.ind-media{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);aspect-ratio:1200/630;background:var(--bg2)}
+.ind-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ind-media .tag{position:absolute;left:14px;bottom:14px;padding:.45rem .8rem;border-radius:8px;background:rgba(5,5,5,.82);font-size:.78rem;color:var(--text)}
+.ind-sec{padding:clamp(2.6rem,6vw,4.5rem) var(--pad);max-width:1240px;margin:0 auto}
+.ind-sec+.ind-sec{border-top:1px solid var(--border)}
+.ind-sec h2{font-family:var(--font-d);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:.6rem}
+.ind-sec h2 em{font-style:italic;color:var(--accent)}
+.ind-sec .sub{color:var(--text2);max-width:640px;line-height:1.75;margin-bottom:1.8rem}
+.q-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+.q-card{padding:1.1rem 1.2rem;border-radius:10px;background:var(--bg2);border:1px solid var(--border);font-size:.98rem;line-height:1.55}
+.q-card::before{content:'?';display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:.7rem;border-radius:50%;background:var(--accent-g);color:var(--accent-h);font-weight:700;font-size:.8rem;vertical-align:1px}
+.offer-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.offer{display:flex;flex-direction:column;padding:1.4rem;border-radius:12px;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.offer:hover{border-color:rgba(192,57,43,.5);transform:translateY(-3px)}
+.offer .ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-g);color:var(--accent-h);margin-bottom:1rem}
+.offer .ic svg{width:21px;height:21px}
+.offer h3{font-family:var(--font-d);font-size:1.25rem;margin-bottom:.45rem}
+.offer p{color:var(--text2);font-size:.88rem;line-height:1.7;flex:1}
+.offer .go{margin-top:1rem;font-family:var(--font-m);font-size:.72rem;letter-spacing:.08em;color:var(--accent-h)}
+.feat-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+.feat{padding:1.1rem 1.2rem;border-left:2px solid var(--accent);background:var(--bg2);border-radius:0 10px 10px 0}
+.feat b{display:block;font-size:.98rem;margin-bottom:.25rem}
+.feat span{color:var(--text2);font-size:.86rem;line-height:1.6}
+.card-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.pcard{display:block;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+.pcard:hover{transform:translateY(-3px);border-color:rgba(192,57,43,.45)}
+.pcard img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;background:var(--bg3)}
+.pcard .b{padding:1rem 1.1rem 1.2rem}
+.pcard .k{font-family:var(--font-m);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-h)}
+.pcard h3{font-size:1rem;line-height:1.4;margin-top:.35rem;font-weight:600}
+.fg-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+.fg{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.2rem;border-radius:10px;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .2s}
+.fg:hover{border-color:rgba(192,57,43,.5)}
+.fg b{font-size:1rem}
+.fg span{color:var(--text2);font-size:.86rem;line-height:1.6;flex:1}
+.fg i{font-style:normal;font-family:var(--font-m);font-size:.68rem;letter-spacing:.08em;color:var(--accent-h);margin-top:.3rem}
+@media(min-width:700px){.fg-grid{grid-template-columns:1fr 1fr}}
+.others{display:flex;flex-wrap:wrap;gap:.6rem}
+.others a{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .95rem;border-radius:99px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:.88rem}
+.others a:hover{border-color:var(--accent)}
+.others svg{width:16px;height:16px;color:var(--accent-h)}
+.cta-box{padding:clamp(1.6rem,4vw,2.6rem);border-radius:16px;border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--accent);background:linear-gradient(180deg,rgba(192,57,43,.08),rgba(255,255,255,.02))}
+.cta-box h2{margin-bottom:.4rem}
+.cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1.4rem}
+.cta-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:64px;padding:.8rem 1rem;border-radius:10px;text-decoration:none;text-align:center;line-height:1.25}
+.cta-btn b{font-size:1rem}.cta-btn small{font-size:.8rem;opacity:.85}
+.cta-wa{background:#1fb85a;color:#04210f}.cta-demo{background:var(--accent);color:#fff}.cta-call{border:1px solid rgba(255,255,255,.3);color:#fff}
+.cta-wa:hover{background:#25d366}.cta-demo:hover{background:var(--accent-h)}.cta-call:hover{border-color:#fff}
+@media(min-width:720px){.q-grid{grid-template-columns:1fr 1fr}.offer-grid{grid-template-columns:1fr 1fr}.feat-grid{grid-template-columns:1fr 1fr}.card-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.ind-hero{grid-template-columns:1.05fr 1fr}.offer-grid{grid-template-columns:repeat(4,1fr)}.feat-grid{grid-template-columns:repeat(4,1fr)}.card-grid{grid-template-columns:repeat(3,1fr)}.card-grid.g4{grid-template-columns:repeat(4,1fr)}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ind">
+  <section class="ind-hero">
+    <div>
+      <div class="ind-crumb"><a href="{% url 'industries' %}">Industries</a> / {{ niche.name }}</div>
+      <span class="ind-badge">{{ niche.svg }} For {{ niche.label|lower }}</span>
+      <h1>{{ niche.headline }}</h1>
+      <p class="lead">{{ niche.intro }}</p>
+      <div class="ind-ctas">
+        <a href="#offers" class="btn btn-red btn-lg">See what we build →</a>
+        <a href="https://wa.me/254799804185?text={{ 'Hi BlackCodeLabs, I would like to see what you can build for my '|add:niche.noun|add:'.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">WhatsApp us</a>
+      </div>
+    </div>
+    {% if hero %}
+    <a class="ind-media" href="{{ hero.get_absolute_url }}">
+      <img src="{{ hero.cover }}" alt="{{ hero.title }}" width="1200" height="630" fetchpriority="high"/>
+      <span class="tag">Read: {{ hero.title|truncatechars:64 }}</span>
+    </a>
+    {% endif %}
+  </section>
+
+  <section class="ind-sec">
+    <h2>Be honest. <em>Does this sound familiar?</em></h2>
+    <p class="sub">If two of these hit home, you are losing customers you have already paid to attract.</p>
+    <div class="q-grid">{% for q in niche.questions %}<div class="q-card">{{ q }}</div>{% endfor %}</div>
+  </section>
+
+  <section class="ind-sec" id="offers">
+    <h2>What we build for <em>{{ niche.display }}</em></h2>
+    <p class="sub">Pick what you need now. Everything connects, so you can start small and grow into the full system.</p>
+    <div class="offer-grid">
+      {% for o in offers %}
+      <a class="offer" href="{% if o.post %}{{ o.post.get_absolute_url }}{% else %}{% url 'contact' %}{% endif %}">
+        <span class="ic">{{ o.svg }}</span>
+        <h3>{{ o.name }}</h3>
+        <p>{{ o.short }}</p>
+        <span class="go">{% if o.post %}READ HOW IT WORKS →{% else %}TALK TO US →{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="ind-sec">
+    <h2>One AI system that <em>runs the company</em></h2>
+    <p class="sub">Our ERP is built for {{ niche.audience }}: your people do the selling, the system does the chasing, and you only get pinged when a deal closes.</p>
+    <div class="feat-grid">{% for t, d in features %}<div class="feat"><b>{{ t }}</b><span>{{ d }}</span></div>{% endfor %}</div>
+  </section>
+
+  {% if guides %}
+  <section class="ind-sec" id="features">
+    <h2>Every feature, <em>explained</em></h2>
+    <p class="sub">In-depth guides to the features inside the system, and what each one achieves for {{ niche.audience }}.</p>
+    <div class="fg-grid">
+      {% for g in guides %}
+      <a class="fg" href="{% url 'blog:detail' g.slug %}"><b>{{ g.name }}</b><span>{{ g.outcome|truncatewords:32 }}</span><i>READ THE GUIDE →</i></a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if proof %}
+  <section class="ind-sec">
+    <h2>Built for businesses <em>like yours</em></h2>
+    <p class="sub">A few of the projects we have delivered for {{ niche.audience }}.</p>
+    <div class="card-grid">
+      {% for p in proof %}
+      <a class="pcard" href="{{ p.get_absolute_url }}">
+        <img src="{{ p.cover }}" alt="{{ p.title }}" loading="lazy" width="1200" height="630"/>
+        <div class="b"><span class="k">Case study</span><h3>{{ p.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if posts %}
+  <section class="ind-sec">
+    <h2>Guides for <em>{{ niche.display }}</em></h2>
+    <p class="sub">Straight answers on running a faster, smarter {{ niche.noun }}.</p>
+    <div class="card-grid g4">
+      {% for p in posts %}
+      <a class="pcard" href="{{ p.get_absolute_url }}">
+        <img src="{{ p.cover }}" alt="{{ p.title }}" loading="lazy" width="1200" height="630"/>
+        <div class="b"><span class="k">{{ p.read_minutes }} min read</span><h3>{{ p.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="ind-sec">
+    <div class="cta-box">
+      <h2>See it running on <em>your</em> leads</h2>
+      <p class="sub" style="margin-bottom:0">A free 20-minute demo. Bring one week of enquiries and we will show you which leads went cold and what the system would have done.</p>
+      <div class="cta-grid">
+        <a class="cta-btn cta-wa" target="_blank" rel="noopener" href="https://wa.me/254799804185?text={{ 'Hi BlackCodeLabs, I would like a demo for my '|add:niche.noun|add:'.'|urlencode }}"><b>WhatsApp us</b><small>0799 804 185</small></a>
+        <a class="cta-btn cta-demo" href="{% url 'contact' %}"><b>Book a free demo</b><small>20 minutes, no cost</small></a>
+        <a class="cta-btn cta-call" href="tel:+254181405430"><b>Call us</b><small>+254 181 405430</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ind-sec">
+    <h2 style="font-size:1.3rem">Other industries we serve</h2>
+    <div class="others" style="margin-top:1rem">{% for o in others %}<a href="{% url 'industry_detail' o.slug %}">{{ o.svg }} {{ o.name }}</a>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

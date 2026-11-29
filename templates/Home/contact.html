@@ -1,5 +1,6 @@
 <!-- Home/templates/Home/contact.html -->
 {% extends 'Home/base.html' %}
+{% block body_attrs %} data-funnel="off"{% endblock body_attrs %}
 {% load static %}
 
 {% block title %}Contact BlackCodeLabs | Get a Free Software Quote in Kenya{% endblock %}
@@ -198,6 +199,7 @@
 </div>
 {% endblock %}
 
+{% block threejs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>{% endblock threejs %}
 {% block extra_js %}
 <script>
 /* 3D HERO */

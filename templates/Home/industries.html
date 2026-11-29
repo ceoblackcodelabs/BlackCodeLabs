@@ -1,0 +1,63 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+
+{% block title %}Industries We Serve: AI Systems for Kenyan Businesses{% endblock %}
+{% block title_suffix %} | BlackCodeLabs{% endblock title_suffix %}
+{% block meta_description %}AI-powered ERPs, website revamps, lead generation and system integration for real estate, tourism, car dealers, insurance and more across Kenya.{% endblock meta_description %}
+{% block og_title %}Industries We Serve | BlackCodeLabs{% endblock og_title %}
+{% block og_description_inner %}AI-powered ERPs, website revamps, lead generation and integrations built for your industry.{% endblock og_description_inner %}
+{% block nav_industries_active %}active{% endblock %}
+
+{% block injectcss %}
+<style>
+.inx{padding:calc(var(--nav-h) + 3rem) clamp(1.2rem,5vw,5vw) 4rem;max-width:1240px;margin:0 auto}
+.inx-head{max-width:760px;margin-bottom:2.6rem}
+.inx-eyebrow{font-family:var(--font-m);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.inx h1{font-family:var(--font-d);font-size:clamp(2.3rem,6vw,4.2rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:.8rem 0 1rem}
+.inx h1 em{font-style:italic;color:var(--accent)}
+.inx-head p{color:var(--text2);line-height:1.8;font-size:1.02rem}
+.inx-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.inx-card{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+.inx-card:hover{transform:translateY(-4px);border-color:rgba(192,57,43,.5)}
+.inx-card .img{aspect-ratio:1200/630;background:linear-gradient(135deg,#1a0c0a,#0d0d0d)}
+.inx-card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.inx-card .b{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.inx-card .t{display:flex;align-items:center;gap:.6rem;font-family:var(--font-d);font-size:1.35rem;font-weight:700}
+.inx-card .t svg{width:20px;height:20px;color:var(--accent-h)}
+.inx-card .l{color:var(--text2);font-size:.88rem;line-height:1.6;flex:1}
+.inx-card .go{font-family:var(--font-m);font-size:.72rem;letter-spacing:.08em;color:var(--accent-h);margin-top:.6rem}
+.inx-svc{margin-top:3.2rem;display:grid;grid-template-columns:1fr;gap:.9rem}
+.inx-svc div{padding:1.2rem;border-radius:12px;border:1px solid var(--border);background:var(--bg2)}
+.inx-svc svg{width:20px;height:20px;color:var(--accent-h);margin-bottom:.6rem}
+.inx-svc b{display:block;margin-bottom:.3rem}
+.inx-svc span{color:var(--text2);font-size:.86rem;line-height:1.65}
+.inx-wide{grid-column:1/-1}
+@media(min-width:700px){.inx-wide{flex-direction:row}.inx-wide .img{flex:0 0 38%;aspect-ratio:auto;min-height:180px}.inx-grid{grid-template-columns:1fr 1fr}.inx-svc{grid-template-columns:1fr 1fr}}
+@media(min-width:1050px){.inx-grid{grid-template-columns:repeat(3,1fr)}.inx-svc{grid-template-columns:repeat(4,1fr)}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="inx">
+  <header class="inx-head">
+    <span class="inx-eyebrow">Industries</span>
+    <h1>Systems built for <em>your</em> industry.</h1>
+    <p>Every industry loses leads in its own way. We build AI-powered systems that find leads, follow up automatically, run your team and tell you when a deal closes. Pick your industry to see what we would build for you.</p>
+  </header>
+  <div class="inx-grid">
+    {% for c in cards %}
+    <a class="inx-card{% if c.slug == 'other' %} inx-wide{% endif %}" href="{% url 'industry_detail' c.slug %}">
+      <div class="img">{% if c.cover %}<img src="{{ c.cover }}" alt="{{ c.name }}" loading="{% if forloop.counter < 4 %}eager{% else %}lazy{% endif %}" width="1200" height="630"/>{% endif %}</div>
+      <div class="b">
+        <span class="t">{{ c.svg }} {{ c.name }}</span>
+        <span class="l">{{ c.label }}. {{ c.headline }}</span>
+        <span class="go">{% if c.count %}{{ c.count }} GUIDE{{ c.count|pluralize:"S" }} · {% endif %}EXPLORE →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="inx-svc">
+    {% for s in services %}<div>{{ s.svg }}<b>{{ s.name }}</b><span>{{ s.short }}</span></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

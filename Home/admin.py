@@ -244,3 +244,17 @@ class PortfolioProjectAdmin(admin.ModelAdmin):
     list_filter = ('category', 'is_active', 'is_featured')
     search_fields = ('title', 'client_name', 'summary')
     prepopulated_fields = {'slug': ('title',)}
+
+
+
+from .models import FunnelLead  # noqa: E402
+
+
+@admin.register(FunnelLead)
+class FunnelLeadAdmin(admin.ModelAdmin):
+    list_display = ("name", "company", "niche", "service", "phone", "status", "created_at")
+    list_filter = ("niche", "service", "status", "created_at")
+    list_editable = ("status",)
+    search_fields = ("name", "company", "phone", "goal")
+    readonly_fields = ("niche", "service", "name", "company", "goal", "phone", "page", "referrer",
+                       "ip_address", "user_agent", "created_at")

@@ -7,6 +7,25 @@ from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, View, TemplateView
 
+import re
+
+from django.utils.html import strip_tags
+
+from Home.niches import NICHE_BY_SLUG, NICHES
+
+_FAQ_START = re.compile(r"<h2>\s*(Questions we get asked|Frequently asked questions)\s*</h2>", re.I)
+_FAQ_PAIR = re.compile(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", re.S)
+
+
+def extract_faq(html):
+    """Q&A pairs from a post's FAQ section, for FAQPage structured data (rich results)."""
+    m = _FAQ_START.search(html or "")
+    if not m:
+        return []
+    section = re.split(r"<h2", html[m.end():], maxsplit=1)[0]
+    pairs = [(strip_tags(q).strip(), strip_tags(a).strip()) for q, a in _FAQ_PAIR.findall(section)]
+    return [p for p in pairs if p[0] and p[1]][:10]
+
 from .models import Post, Category, Comment
 from .forms import CommentForm, ContactForm
 
@@ -46,6 +65,7 @@ class PostListView(ListView):
         ctx["active_category"] = self.request.GET.get("category", "all")
         ctx["query"] = self.request.GET.get("q", "")
         ctx["all_categories"] = get_cached_categories()
+        ctx["industries"] = NICHES
         stats = cache.get("blog_list_stats")
         if stats is None:
             stats = {
@@ -70,12 +90,23 @@ class PostDetailView(DetailView):
         ctx = super().get_context_data(**kwargs)
         ctx["comment_form"] = CommentForm()
         ctx["comments"] = self.object.comments.filter(parent__isnull=True).select_related("author").prefetch_related("replies__author")
-        ctx["related"] = Post.objects.filter(status="published").exclude(pk=self.object.pk)[:3]
+        published = Post.objects.filter(status="published").exclude(pk=self.object.pk)
+        niche = NICHE_BY_SLUG.get(self.object.niche)
+        if niche:
+            # Industry posts only point at the same industry: that's the visitor's world.
+            same = list(published.filter(niche=self.object.niche).order_by("-published_at")[:6])
+            ctx["niche"] = niche
+            ctx["niche_posts"] = same
+            ctx["related"] = same[:3]
+        else:
+            ctx["related"] = published[:3]
         ctx["liked"] = self.request.user.is_authenticated and self.object.likes.filter(pk=self.request.user.pk).exists()
         ctx["author_post_count"] = Post.objects.filter(author=self.object.author, status="published").count()
         ctx["author_comment_count"] = Comment.objects.filter(author=self.object.author).count()
-        ctx["popular_posts"] = Post.objects.filter(status="published").exclude(pk=self.object.pk)[:5]
+        if not niche:
+            ctx["popular_posts"] = published[:5]
         ctx["all_categories"] = get_cached_categories()
+        ctx["faq"] = extract_faq(self.object.body)
         return ctx
 
 

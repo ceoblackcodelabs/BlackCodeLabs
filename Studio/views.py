@@ -45,7 +45,7 @@ def _admin_link(name):
 
 def _nav(request, active):
     site = [(label, _admin_link(model)) for label, model in [
-        ("Inquiries", "Home_contactinquiry"), ("Blog posts", "Blogs_post"), ("Portfolio", "Home_portfolioproject"),
+        ("Inquiries", "Home_contactinquiry"), ("Pop-up leads", "Home_funnellead"), ("Blog posts", "Blogs_post"), ("Portfolio", "Home_portfolioproject"),
         ("Services", "Home_techservices"), ("Solutions", "Home_solution"), ("Pricing plans", "Home_pricingplan")]]
     return {"active": active, "site_links": [(l, u) for l, u in site if u],
             "doc_types": [(t.key, t.label) for t in doctypes.all_types()], "admin_url": _admin_link("auth_user")}
@@ -65,7 +65,7 @@ def _type_or_404(key):
 # ----------------------------------------------------------------- dashboard
 @staff_required
 def dashboard(request):
-    from Home.models import ContactInquiry, PortfolioProject, Solution, TechServices
+    from Home.models import ContactInquiry, FunnelLead, PortfolioProject, Solution, TechServices
     days = RANGES.get(request.GET.get("range", "90"), 90)
     today = timezone.localdate()
     since = today - timedelta(days=days - 1)
@@ -114,6 +114,8 @@ def dashboard(request):
     stats = {
         "docs": in_range.count(), "docs_all": docs.count(), "value": total_value, "won": won_value, "open": open_value,
         "inquiries": inq_total, "new_inquiries": ContactInquiry.objects.filter(status="new").count(),
+        "funnel": FunnelLead.objects.filter(created_at__gte=since_dt).count(),
+        "funnel_new": FunnelLead.objects.filter(status="new").count(),
         "projects": PortfolioProject.objects.filter(is_active=True).count(),
         "solutions": Solution.objects.filter(is_active=True).count(), "services": TechServices.objects.count(), "posts": posts,
     }

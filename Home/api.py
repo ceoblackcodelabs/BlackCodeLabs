@@ -28,7 +28,8 @@ Base:   /api/v1/
     PUT    /api/v1/portfolio/<slug>/      replace   (PATCH = partial update)
     DELETE /api/v1/portfolio/<slug>/      delete
 
-Posts and portfolio projects accept an optional base64 image (see POST_IMAGE_FIELD / PORTFOLIO_IMAGE_FIELD).
+Posts and portfolio projects accept an optional base64 image (`image_base64` / `cover_image_base64`).
+Posts also take `niche` and `service` (see Home/niches.py) to target an industry.
 Saves go through the ORM, so the existing signals clear the relevant caches.
 """
 import base64
@@ -48,6 +49,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
 from .models import Solution, TechServices
+from .niches import NICHE_CHOICES, SERVICE_CHOICES
 
 ICON_HTML_RE = re.compile(r'^<i class="[A-Za-z0-9 _-]{1,80}"></i>$')
 ICON_CLASS_RE = re.compile(r'^fa-[a-z0-9-]{1,45}$')
@@ -365,6 +367,8 @@ POST_SPEC = {
     "image_url": (False, 500, URL_RE, "Must be an http(s) URL"),
     "status": (False, 10, re.compile(r"^(draft|published)$"), "Must be draft or published"),
     "published_at": (False, 40, None, ""),
+    "niche": (False, 30, re.compile("^(" + "|".join(n for n, _ in NICHE_CHOICES) + ")?$"), "Use one of: " + ", ".join(n for n, _ in NICHE_CHOICES)),
+    "service": (False, 30, re.compile("^(" + "|".join(v for v, _ in SERVICE_CHOICES) + ")?$"), "Use one of: " + ", ".join(v for v, _ in SERVICE_CHOICES)),
 }
 POST_EXTRAS = ("featured", "read_minutes", "image_base64")
 
@@ -374,6 +378,7 @@ def _post_out(p):
             "category": p.category.name if p.category else None, "author": p.author.get_username(),
             "featured": p.featured, "read_minutes": p.read_minutes, "image_url": p.image_url,
             "image": p.image.url if p.image else None, "published_at": p.published_at.isoformat(),
+            "niche": p.niche, "service": p.service,
             "url": p.get_absolute_url(), "created_at": p.created_at.isoformat()}
 
 
