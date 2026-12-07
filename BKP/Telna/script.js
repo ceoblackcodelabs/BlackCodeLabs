@@ -53,4 +53,15 @@ tripForm.addEventListener("submit", (event) => {
   window.open(`https://wa.me/254114137056?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
+const bar = document.querySelector(".progress i");
+const toTop = document.querySelector(".to-top");
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+  toTop.classList.toggle("is-shown", window.scrollY > 900);
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
 document.querySelector("#year").textContent = new Date().getFullYear();
