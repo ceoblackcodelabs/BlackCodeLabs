@@ -50,6 +50,33 @@ CONTENT_CACHE_TTL = 60 * 15  # 15 minutes
 PAGE_CACHE_SECONDS = 60 * 5  # 5 minutes
 
 
+def _generated_cover_slugs():
+    from Blogs.content import ALL_POSTS, FEATURE_POSTS, GENERAL_POSTS
+    return {p["slug"] for p in ALL_POSTS[40:] + FEATURE_POSTS + GENERAL_POSTS}
+
+
+def _home_sections(counter, tech_services):
+    """Static copy and icons for the scroll-driven home page sections (see Home/home_content.py)."""
+    from . import home_content as hc
+    from .niches import ICON_PATHS, NICHES, SERVICES, icon_svg
+
+    def svg(name):
+        return icon_svg(name if name in ICON_PATHS else "grid")
+
+    capabilities = [(t.name, t.description) for t in tech_services] or [(sv["name"], sv["short"]) for sv in SERVICES]
+    return {
+        "hc": hc,
+        "hero_board": hc.HERO_BOARD,
+        "metrics": [(a, b.format(projects=counter.projects_delivered), c, [svg(i) for i in icons])
+                    for a, b, c, icons in hc.METRICS],
+        "deck_icons": [svg(i) for i in hc.DECK_ICONS],
+        "capabilities": capabilities,
+        "coverage": SERVICES,
+        "sectors": [{**n, "svg": svg(n["icon"])} for n in NICHES],
+        "stack": hc.STACK,
+    }
+
+
 @method_decorator(cache_page(PAGE_CACHE_SECONDS), name='dispatch')
 class HomePageView(TemplateView):
     template_name = "Home/index.html"
@@ -69,14 +96,19 @@ class HomePageView(TemplateView):
                     returning_clients=423,
                     is_active=True
                 )
+            from Blogs.models import Post
             cached = {
                 "tech_services": list(TechServices.objects.all()),
                 "data_counters": data_counter,
                 "client_reviews": list(ClientReview.objects.all()[:6]),
+                # Cards show the cover photo, so skip the in-house generated covers (they carry their own title text).
+                "latest_posts": list(Post.objects.filter(status="published").exclude(slug__in=_generated_cover_slugs())
+                                     .exclude(image="").select_related("category").order_by("-published_at")[:4]),
             }
             cache.set("home_page_context", cached, CONTENT_CACHE_TTL)
 
         context.update(cached)
+        context.update(_home_sections(cached["data_counters"], cached["tech_services"]))
         return context
 
 @method_decorator(cache_page(PAGE_CACHE_SECONDS), name='dispatch')

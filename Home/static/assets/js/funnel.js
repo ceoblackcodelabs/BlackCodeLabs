@@ -69,7 +69,12 @@
     EVENTS.forEach(function (e) { window.removeEventListener(e, arm, { passive: true }); });
     setTimeout(autoOpen, Math.max(0, 3500 - (Date.now() - t0)));
   }
-  function autoOpen() { if (!shown && !root && !pending) { markSeen(); open(); } }
+  // The home page splash screen plays first; the pop-up opens once it has lifted away.
+  function afterSplash(fn) {
+    var tries = 0;
+    (function wait() { if (!document.getElementById('loader') || ++tries > 60) setTimeout(fn, tries > 1 ? 500 : 0); else setTimeout(wait, 150); })();
+  }
+  function autoOpen() { afterSplash(function () { if (!shown && !root && !pending) { markSeen(); open(); } }); }
   if (auto) {
     if (force || always) setTimeout(autoOpen, force ? 300 : 800);
     else EVENTS.forEach(function (e) { window.addEventListener(e, arm, { passive: true }); });

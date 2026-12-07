@@ -15,7 +15,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
-from Blogs.content import ALL_POSTS, FEATURE_POSTS
+from Blogs.content import ALL_POSTS, FEATURE_POSTS, GENERAL_POSTS
 from Blogs.content.kit import reading_minutes
 from Blogs.models import Category, Post
 
@@ -39,7 +39,7 @@ class Command(BaseCommand):
         now = timezone.now()
         created = updated = skipped = 0
         with transaction.atomic():
-            for i, p in enumerate(FEATURE_POSTS + ALL_POSTS):
+            for i, p in enumerate(FEATURE_POSTS + ALL_POSTS + GENERAL_POSTS):
                 existing = Post.objects.filter(slug=p["slug"]).first()
                 if existing and not o["update"]:
                     skipped += 1

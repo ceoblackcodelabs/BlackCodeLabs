@@ -209,6 +209,7 @@
 </footer>
 
 <script src="{% static "assets/js/shared.min.js" %}" defer></script>
+<script src="{% static "assets/js/nav-hide.js" %}" defer></script>
 {% block funnel %}{{ FUNNEL_CONFIG|json_script:"bcl-funnel-data" }}
 <script src="{% static "assets/js/funnel.js" %}" defer data-css="{% static "assets/css/funnel.css" %}" data-endpoint="{% url "funnel_lead" %}" data-go="{% url "industries" %}"></script>{% endblock funnel %}
 {# three.js (~600 KB) only on the pages whose scripts use it, loaded at the end so it never blocks rendering #}

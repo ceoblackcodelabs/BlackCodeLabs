@@ -97,8 +97,10 @@ nav {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.4s var(--ease);
 }
+/* hides while scrolling down, returns on scroll up (Home/static/assets/js/nav-hide.js) */
+nav.nav-hidden { transform: translateY(-101%); }
 .nav-logo {
   font-family: var(--font-d);
   font-size: clamp(1.05rem, 3.5vw, 1.3rem);
