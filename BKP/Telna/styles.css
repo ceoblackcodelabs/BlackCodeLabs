@@ -192,9 +192,8 @@ img { display: block; width: 100%; }
   .footer__social { justify-content: flex-start; }
 }
 @media (max-width: 640px) {
-  .announcement { min-height: 31px; padding-inline: 18px; font-size: 10.5px; letter-spacing: .08em; }
-  .announcement a { font-size: 10.5px; }
-  .header { top: 31px; height: 69px; padding-inline: 18px; }
+  .announcement { display: none; }
+  .header { top: 0; height: 69px; padding-inline: 18px; }
   .header.is-stuck { top: 0; }
   .wordmark__symbol { width: 34px; height: 34px; }
   .wordmark__type { font-size: 15px; }
