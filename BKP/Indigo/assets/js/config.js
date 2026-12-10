@@ -27,7 +27,7 @@ window.INDIGO.config = {
   },
 
   checkInFrom: '14:00',
-  checkOutBy: '10:00',
+  checkOutBy: '11:00',
   lateCheckout: { graceHours: 1, feeUsdPerHour: 20 },
 
   /* Deposit details shown after a booking request. Set mpesa to an object when confirmed, e.g.
@@ -48,21 +48,21 @@ window.INDIGO.config = {
     'oak-classic-residency': {
       name: 'Oak Classic Residency', area: 'Kilimani', bedrooms: 3, sizeSqm: 120, floor: 18,
       maxGuests: 6, nightly: { kes: 12000, usd: 88 },
-      airbnb: 'https://airbnb.com/h/oakclassic-kilimani', booking: 'https://www.booking.com/Share-hVEG9f'
+      airbnb: 'https://airbnb.com/h/oakclassic-kilimani', booking: 'https://www.booking.com/hotel/ke/3br-kilimani-nairobi-oak-classic-china-town-18fl-nairobi.html'
     },
     'neptune-residency': {
       name: 'Neptune Residency', area: 'Lavington', bedrooms: 2, sizeSqm: 95, floor: 16,
-      maxGuests: 6, nightly: { kes: 10000, usd: 75 },
-      airbnb: 'https://airbnb.com/h/neptune-lavington', booking: 'https://www.booking.com/Share-T34Q2TN'
+      maxGuests: 5, nightly: { kes: 8000, usd: 88 },
+      airbnb: 'https://airbnb.com/h/neptune-lavington', booking: 'https://www.booking.com/hotel/ke/2br-lavington-nairobi-neptune-valley-arcade-16f.html'
     },
     'astoria-residency': {
       name: 'Astoria Residency', area: 'Lavington', bedrooms: 2, sizeSqm: 120, floor: 12,
-      maxGuests: null, nightly: null,           // rates not published yet
-      airbnb: 'http://airbnb.com/h/indigo-astoria-2br', booking: 'https://www.booking.com/hotel/ke/2br-lavington-astoria-residency-nairobi-12fl.html'
+      maxGuests: null, nightly: { kes: 12000 },
+      airbnb: 'http://airbnb.com/h/indigo-astoria-2br', booking: 'https://www.booking.com/hotel/ke/2br-lavington-astoria-residency-nairobi-12fl-nairobi.html'
     },
     'city-oasis-residency': {
       name: 'City Oasis Residency', area: 'Lavington', bedrooms: 1, sizeSqm: 55, floor: null,
-      maxGuests: null, nightly: null,           // rates not published yet
+      maxGuests: null, nightly: { kes: 12000 },
       airbnb: null, booking: null
     }
   }

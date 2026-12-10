@@ -1,0 +1,490 @@
+
+<!-- Indigo look for the booking widget (styling only, booking behaviour unchanged) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style id="indigo-booking">
+html,body{margin:0;overflow-x:clip;background:#fff;-webkit-font-smoothing:antialiased}
+#booking-widget{--p:#5d3e98;--pd:#46297a;--n:#070d3a;--t:#2c2a45;--m:#66618a;--l:#e7e1f3;--s:#f7f5fc;color:var(--t)}
+#booking-widget p,#booking-widget span:not(.fa),#booking-widget label,#booking-widget input,#booking-widget select,#booking-widget textarea,#booking-widget button,#booking-widget a,#booking-widget div,#booking-widget td,#booking-widget th,#booking-widget li,#booking-widget strong,#booking-widget small{font-family:Manrope,Arial,sans-serif!important}
+#booking-widget h1,#booking-widget h2,#booking-widget h3,#booking-widget h4,#booking-widget h5{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700!important;color:var(--n)}
+#booking-widget a{color:var(--p)!important}
+#booking-widget input[type=radio],#booking-widget input[type=checkbox]{accent-color:var(--p);width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+
+/* search bar */
+#booking-widget .reserveport-form-wrap{background:var(--s)!important;padding:18px 0!important}
+#booking-widget .reserveport-form-wrap .inner{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(7,13,58,.08)!important;overflow:visible}
+#booking-widget .vue-date-box{box-shadow:none!important}
+#booking-widget .reserveport-form-wrap label{font-size:11.5px;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--m);white-space:nowrap}
+
+/* fields */
+#booking-widget .form-control,#booking-widget .mx-input{border-radius:12px!important;border:1.5px solid var(--l)!important;height:48px;min-height:48px;box-shadow:none!important;color:var(--n)!important;font-size:16px!important;background-color:#fff}
+#booking-widget textarea.form-control{height:auto;min-height:96px}
+#booking-widget .form-control:focus,#booking-widget .mx-input:focus{border-color:var(--p)!important;box-shadow:0 0 0 3px rgba(93,62,152,.16)!important}
+#booking-widget .form-control:disabled{background:#f1eef7}
+
+/* buttons */
+#booking-widget .btn-solid,#booking-widget .btn-orange-solid,#booking-widget .vue-btn-proceed,#booking-widget #vue-toggle_residency .vue-btn{border-radius:999px!important;font-weight:700!important;min-height:46px;padding-left:24px;padding-right:24px;background:var(--p)!important;border:2px solid var(--p)!important;color:#fff!important}
+#booking-widget .btn-solid:hover,#booking-widget .btn-orange-solid:hover,#booking-widget .vue-btn-proceed:hover{background:var(--pd)!important;border-color:var(--pd)!important;color:#fff!important}
+#booking-widget #vue-toggle_residency{display:inline-flex;gap:4px;padding:4px;background:var(--s);border:1px solid var(--l);border-radius:999px}
+#booking-widget #vue-toggle_residency .vue-btn{background:transparent!important;border-color:transparent!important;color:var(--p)!important;min-height:40px;margin:0}
+#booking-widget #vue-toggle_residency .vue-btn.active{background:var(--p)!important;color:#fff!important}
+#booking-widget #proof span{color:#7a6a2e!important;float:none!important;display:inline-block;margin-top:8px;font-size:13px}
+
+/* property cards: one row, all the same height */
+#booking-widget .vue-card-columns.card-columns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:20px;column-count:auto!important;align-items:stretch}
+#booking-widget .vue-card{display:flex!important;flex-direction:column;height:100%;width:100%;margin:0!important;border:1px solid var(--l)!important;border-radius:20px!important;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(7,13,58,.07)!important;transition:transform .25s,box-shadow .25s}
+#booking-widget .vue-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(7,13,58,.13)!important}
+#booking-widget .vue-card img.property_image{width:100%;height:150px!important;flex:none;object-fit:contain;padding:16px;background:#faf8f4}
+#booking-widget .vue-card-body{flex:1;display:flex;flex-direction:column;align-items:stretch;padding:18px 18px 20px!important;text-align:left}
+#booking-widget .vue-card-body h4{font-size:23px!important;line-height:1.2;min-height:2.4em;margin:0 0 8px}
+#booking-widget .vue-card-body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.6;color:var(--m);margin:0}
+#booking-widget .vue-card-body br{display:none}
+#booking-widget .vue-card-body .startingfrom{display:inline-block;margin-top:8px;color:var(--p)!important;font-size:13.5px;font-weight:700;cursor:pointer}
+#booking-widget .vue-card-body>div:last-of-type{margin-top:auto;padding-top:14px}
+#booking-widget .vue-card-body .vue-from{display:block;padding-top:14px;border-top:1px solid var(--l);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+#booking-widget .vue-card-body .rates{font-size:14px;margin-bottom:14px}
+#booking-widget .vue-card-body .rates .vue-prices{font-size:20px;font-weight:800;color:var(--n)}
+#booking-widget .vue-card-body button{width:100%;margin-top:0!important;align-self:stretch!important}
+
+/* room results */
+#booking-widget .vue-card-unit{border:1px solid var(--l)!important;border-radius:20px!important;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(7,13,58,.07)!important;margin-bottom:22px}
+#booking-widget .vue-card-unit-title{background:var(--s)!important;border-bottom:1px solid var(--l);padding:14px 20px!important}
+#booking-widget h1.room-title{font-size:26px!important;margin:0!important;line-height:1.2}
+#booking-widget .room-thumb{border-radius:14px;overflow:hidden;margin:16px 0 16px 16px}
+#booking-widget .room-thumb,#booking-widget .room-thumb-track,#booking-widget .room-thumb-img{height:250px!important}
+#booking-widget .room-thumb-img{object-fit:cover}
+#booking-widget .vue-pad-content{padding:16px 18px!important}
+#booking-widget .vue-border-btm>.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}
+#booking-widget .vue-border-btm>.row>div{flex:0 0 auto;max-width:none;width:auto;padding:0}
+#booking-widget .vue-border-btm>.row>div:first-child{flex:1 1 130px}
+#booking-widget #priceDetail{text-align:right;margin-left:auto;white-space:nowrap;line-height:1.35}
+#booking-widget #priceDetail>div strong{font-size:23px;font-weight:800;color:var(--n);white-space:nowrap}
+#booking-widget #priceDetail br{display:none}
+#booking-widget #priceDetail .small{display:block;color:var(--m);font-size:12.5px;font-weight:500}
+#booking-widget #priceDetail .small strong{font-size:12.5px;font-weight:700;color:var(--t)}
+#booking-widget .vue-card-unit-summary ul{padding-left:0!important;list-style:none}
+#booking-widget .vue-card-unit-summary li{font-size:14px;line-height:1.7;margin-bottom:4px}
+#booking-widget .availablityroomdetail .col-md-12>div>span{float:none!important;display:inline-block;color:#b3261e!important;background:#fdeceb;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+#booking-widget .availablityroomdetail .col-md-12>div>span:empty{display:none}
+#booking-widget .vue-card-unit-footer{background:#fff!important;border-top:1px solid var(--l);padding:12px 18px!important}
+#booking-widget .vue-card-unit-footer .sep{display:none}
+#booking-widget .vue-card-unit-footer .vue-show-details,#booking-widget .vue-card-unit-footer .vue-show-tc{display:inline-block;margin:4px 8px 4px 0;padding:7px 14px;border:1px solid var(--l);border-radius:999px;color:var(--p)!important;font-size:11.5px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+#booking-widget .vue-card-unit-footer .vue-show-details:hover,#booking-widget .vue-card-unit-footer .vue-show-tc:hover{background:var(--s)}
+
+/* price summary */
+#booking-widget .vue-right-side{position:sticky;top:12px;padding-left:0!important}
+#booking-widget .vue-side_top_card,#booking-widget .vue-side_bottom_card{border:1px solid var(--l)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 24px rgba(7,13,58,.07);padding:16px!important;margin-bottom:16px}
+#booking-widget .vue-side_top_card{background:linear-gradient(135deg,var(--n),#2b1a6b)!important;border:0!important;text-align:center}
+#booking-widget .vue-side_top_card h3{color:#fff!important;font-size:23px!important;line-height:1.25;margin:0;text-align:center}
+#booking-widget .vue-side_bottom_card>h3{font:800 12px Manrope,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--p)!important;text-align:center;margin-bottom:12px}
+#booking-widget .vue-side_bottom_card .row{margin-left:0;margin-right:0}
+#booking-widget .vue-side_bottom_card .row>div{padding:0}
+#booking-widget .vue-side_bottom_card .row:has(#bedimg){display:flex;flex-wrap:nowrap;align-items:center;gap:14px;background:var(--s);border-radius:12px;padding:12px}
+#booking-widget .vue-side_bottom_card .row>div:has(#bedimg){flex:0 0 40px;max-width:40px}
+#booking-widget #bedimg{width:40px;height:auto}
+#booking-widget .header-content{flex:1;max-width:none;font-size:13.5px;line-height:1.7}
+#booking-widget .vue-side_bottom_card table{display:table!important;width:100%;margin:10px 0 0!important}
+#booking-widget .vue-side_bottom_card th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);border-bottom:1px solid var(--l)!important;padding:8px 0}
+#booking-widget .vue-side_bottom_card th:last-child{text-align:right}
+#booking-widget .vue-side_bottom_card td{padding:10px 0;border-color:var(--l)!important;vertical-align:top;font-size:13px}
+#booking-widget .vue-side_bottom_card td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:700}
+#booking-widget .vue-side_bottom_card td:last-child *{white-space:nowrap}
+#booking-widget .vue-side_bottom_card tr.pricetotal td{font-size:15px;font-weight:800;color:var(--n);border-top:2px solid var(--n)!important}
+#booking-widget .vue-side_bottom_card tr.pricetotal td:last-child{font-size:20px}
+
+/* booking details */
+#booking-widget #alert-msg.ui-pnotify.ui-pnotify-inline{background:linear-gradient(135deg,var(--n),var(--p))!important;border-radius:18px;overflow:hidden;width:100%!important;box-shadow:0 12px 28px rgba(7,13,58,.18)}
+#booking-widget #alert-msg .notify-container{background:transparent!important;border:0!important;padding:18px 20px!important}
+#booking-widget #alert-msg h4.notify-title{font-size:24px!important;color:#fff!important;margin:0 0 4px}
+#booking-widget #alert-msg .notify-text{color:#e8e2f7;font-size:14px;line-height:1.6}
+#booking-widget .vue-booking-form{background:#fff!important;border:1px solid var(--l)!important;border-radius:20px;padding:24px!important;box-shadow:0 10px 30px rgba(7,13,58,.07)}
+#booking-widget .vue-booking-form br{display:none}
+#booking-widget .vue-booking-form .form-group{margin-bottom:16px}
+#booking-widget .vue-booking-form .form-group>label{display:block;font-size:13.5px;font-weight:700;color:var(--n);margin-bottom:6px}
+#booking-widget .vue-booking-form label.radio-inline{display:inline-flex;align-items:center;margin-right:16px;min-height:32px}
+#booking-widget .footer-frm{margin:8px 0 0!important;background:transparent!important;display:block}
+#booking-widget .footer-frm>div{max-width:100%;flex:none;width:100%;padding:0!important;background:transparent!important;border:0!important}
+#booking-widget .footer-frm>.radio_inline{background:var(--s)!important;border:1.5px solid var(--p)!important;border-radius:14px;padding:14px 16px!important;margin-bottom:14px}
+#booking-widget .footer-frm>.radio_inline strong{color:var(--n);line-height:1.5}
+#booking-widget .footer-frm>.check-border{margin-bottom:14px}
+#booking-widget .footer-frm>.check-border label{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0;font-size:14px}
+#booking-widget .footer-frm .btn_confirm{width:100%;min-height:56px;font-size:16px!important;letter-spacing:.06em;box-shadow:0 12px 26px rgba(93,62,152,.32)!important}
+#booking-widget #importantNotes .panel{border:1px solid var(--l)!important;border-radius:14px!important;overflow:hidden;margin-top:12px;box-shadow:none}
+#booking-widget #importantNotes .panel-heading{background:var(--s)!important;border:0;padding:15px 18px;cursor:pointer}
+#booking-widget #importantNotes .panel-title{font-size:19px!important;margin:0}
+
+/* compact summary the widget shows on small screens */
+#booking-widget .booking-summary-bar{border:1px solid var(--l)!important;border-radius:18px!important;background:var(--s)!important;padding:16px!important;box-shadow:0 8px 22px rgba(7,13,58,.07)}
+#booking-widget .booking-summary-bar-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+#booking-widget .booking-summary-bar-value{font-weight:700;color:var(--n)}
+#booking-widget .booking-summary-bar-total .booking-summary-bar-value,#booking-widget .booking-summary-bar-total .booking-summary-bar-value span{color:var(--n)!important;font-size:22px;font-weight:800}
+#booking-widget .booking-summary-bar-actions button{border:1.5px solid var(--p)!important;border-radius:999px!important;background:#fff!important;color:var(--p)!important;min-height:44px;font-weight:700}
+#booking-widget .vue-side_bottom_card td.prclabel{width:100%;word-break:normal;overflow-wrap:normal}
+
+/* pop-ups (room details, terms, cancellation) */
+#booking-widget .modal-content{border:0;border-radius:18px;overflow:hidden}
+#booking-widget .modal-body{font-size:14px;line-height:1.7}
+
+/* phone date bar and filter sheet */
+#booking-widget .mobile_booking_wrapper,#booking-widget #mobile_booking_triger{background:var(--p)!important;border:0!important;color:#fff!important}
+#booking-widget #mobile_booking_triger span,#booking-widget #mobile_booking_triger i{color:#fff!important}
+#modalbookingForm .modal-header{background:var(--p)!important;border:0;padding:1.1rem 1.25rem}
+#booking-widget #modalbookingForm .modal-title h4{color:#e9dcc0!important;font:700 .75rem Manrope,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .2rem}
+#booking-widget #modalbookingForm .modal-title h1{color:#fff!important;font-size:1.9rem!important;text-transform:capitalize;margin:0}
+#modalbookingForm button.close{background:rgba(255,255,255,.18)!important;color:#fff!important;border-radius:50%;width:38px;height:38px;opacity:1;text-shadow:none}
+#modalbookingForm .modal-body{padding:.5rem}
+html body #booking-widget #modalbookingForm div.modal-body div.bookingsm{background:#fff!important}
+html body #booking-widget #modalbookingForm .bookingsm :not(button):not(select):not(input):not(option){color:#070d3a!important}
+html body #booking-widget #modalbookingForm .bookingsm button,html body #booking-widget #modalbookingForm .bookingsm button *{color:#fff!important}
+#booking-widget #modalbookingForm .form-control{text-transform:none!important;background-color:#fbfaff}
+#booking-widget #modalbookingForm button:not(.close){background:var(--p)!important;border:0!important;border-radius:999px!important;min-height:50px;font-weight:700}
+
+@media (max-width:991px){
+  #booking-widget .vue-border-btm #priceDetail{margin-left:0;text-align:left}
+}
+@media (max-width:767px){
+  #booking-widget .reserveport-form-wrap{padding:10px 0!important}
+  #booking-widget .container{padding-left:12px;padding-right:12px;max-width:100%}
+  #booking-widget .row>[class*=col-md]{padding-left:10px;padding-right:10px}
+  #booking-widget .vue-card-columns.card-columns{grid-template-columns:1fr;grid-auto-rows:auto;gap:16px}
+  #booking-widget .vue-card img.property_image{height:108px!important;padding:10px}
+  #booking-widget .vue-card-body h4{min-height:0;font-size:22px!important}
+  #booking-widget #vue-toggle_residency{display:flex;float:none!important;width:100%}
+  #booking-widget #vue-toggle_residency .vue-btn{flex:1}
+  #booking-widget .row>[class*=col-md]:has(>.room-thumb){padding:0 10px}
+  #booking-widget .room-thumb{margin:0 -10px;border-radius:0}
+  #booking-widget .room-thumb,#booking-widget .room-thumb-track,#booking-widget .room-thumb-img{height:220px!important}
+  #booking-widget .vue-pad-content{padding:14px 8px!important}
+  #booking-widget .vue-border-btm>.row>div:nth-child(2){display:none}
+  #booking-widget h1.room-title{font-size:22px!important}
+  #booking-widget .vue-border-btm>.row>div:first-child{flex:1 1 100%}
+  #booking-widget .vue-border-btm #priceDetail{margin-left:auto;text-align:right}
+  #booking-widget .vue-border-btm>.row>div:last-child{flex:1 1 100%}
+  #booking-widget .vue-border-btm>.row>div:last-child button{width:100%;min-height:52px}
+  #booking-widget .vue-card-unit-footer .vue-show-details,#booking-widget .vue-card-unit-footer .vue-show-tc{margin-right:4px}
+  #booking-widget .vue-right-side{position:static;margin-top:16px}
+  #booking-widget .vue-side_bottom_card:has(#no_room_selected){display:none}
+  #booking-widget .vue-booking-form{padding:16px 10px!important}
+  #booking-widget .row:has(form) form .row{margin-left:-6px;margin-right:-6px}
+}
+/* search bar: fields wrap instead of squeezing */
+@media (min-width:768px){
+#booking-widget .vue-date-box{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;row-gap:12px}
+#booking-widget .vue-date-box>div{flex:1 1 160px!important;max-width:none!important;width:auto!important}
+#booking-widget .vue-date-box>div:first-child{flex:1.5 1 220px!important}
+#booking-widget .vue-date-box>div:nth-child(4){flex-basis:190px!important}
+#booking-widget .vue-date-box .mx-datepicker{width:100%!important}
+#booking-widget .vue-date-box input.form-control{width:100%!important;padding-left:10px!important;padding-right:24px!important;font-size:14px!important}
+#booking-widget .vue-date-box button{white-space:nowrap!important}
+}
+/* price summary rows never spill out of the card */
+#booking-widget .vue-side_bottom_card table,#booking-widget .vue-side_bottom_card thead,#booking-widget .vue-side_bottom_card tbody,#booking-widget .vue-side_bottom_card tfoot{display:block!important;width:100%!important;min-width:0!important}
+#booking-widget .vue-side_bottom_card tr{display:flex!important;justify-content:space-between;align-items:baseline;width:100%!important}
+#booking-widget .vue-side_bottom_card tr>*{display:block!important;width:auto!important;min-width:0!important}
+#booking-widget .vue-side_bottom_card tr>:first-child{flex:1 1 0;white-space:normal!important;text-align:left}
+#booking-widget .vue-side_bottom_card tr>:last-child:not(:first-child){flex:0 0 auto;white-space:nowrap!important;text-align:right;padding-left:10px}
+#booking-widget .vue-side_bottom_card tr.pricetotal{border-top:2px solid var(--n);margin-top:6px}
+#booking-widget .vue-side_bottom_card tr.pricetotal td{border-top:0!important}
+#booking-widget .d-md-none>button.btn.w-100{background:#fff!important;color:var(--p)!important;border:1.5px solid var(--p)!important;border-radius:999px!important;font-weight:700!important}
+/* search as a sidebar, results beside it */
+#booking-widget.ix-side{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:24px;align-items:start}
+#booking-widget.ix-side>.reserveport-form-wrap{grid-column:1;grid-row:1;background:transparent!important;padding:0!important}
+#booking-widget.ix-side>.reserveport-form-wrap~*{grid-column:2;min-width:0}
+#booking-widget.ix-side>.reserveport-form-wrap .container,#booking-widget.ix-side>.reserveport-form-wrap .hbf{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important}
+#booking-widget.ix-side .reserveport-form-wrap .inner{border:1px solid var(--l);padding:18px 16px!important}
+#booking-widget.ix-side .vue-search-box{padding:0!important;margin:0!important;background:transparent!important}
+#booking-widget.ix-side .vue-date-box{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 10px;margin:0!important;padding:0!important}
+#booking-widget.ix-side .vue-date-box>*{padding:0!important;margin:0!important;grid-column:1/-1;width:auto!important;max-width:none!important;min-width:0}
+#booking-widget.ix-side .vue-date-box>div:nth-child(1){order:1}
+#booking-widget.ix-side .vue-date-box>.ix-cal{order:2!important;padding:10px!important}
+#booking-widget:not(.ix-side) .reserveport-form-wrap .ix-cal{display:none}
+#booking-widget.ix-side .vue-date-box>div:nth-child(2){order:3;grid-column:1}
+#booking-widget.ix-side .vue-date-box>div:nth-child(3){order:4;grid-column:2}
+#booking-widget.ix-side .vue-date-box>div:nth-child(4){order:5}
+#booking-widget.ix-side .vue-date-box>div:nth-child(n+5){order:6}
+#booking-widget.ix-side .vue-date-box .form-group{margin:0!important}
+#booking-widget.ix-side .vue-date-box .mx-icon-calendar{display:none}
+#booking-widget.ix-side .vue-date-box input.form-control{padding:0 8px!important;font-size:14px!important}
+#booking-widget.ix-side .vue-date-box button:not([data-day]):not([data-move]){width:100%!important;margin:0!important}
+#booking-widget.ix-side .container.vue-content-body{width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}
+#booking-widget.ix-side .vue-card-columns.card-columns{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+
+#booking-widget.ix-side .reserveport-form-wrap .inner>.d-flex{display:block!important;margin-bottom:12px}
+#booking-widget.ix-side .reserveport-form-wrap .inner>.d-flex *{font-size:13px!important;line-height:1.5;margin:0;padding:0;text-align:left}
+#booking-widget.ix-side .reserveport-form-wrap .inner>.d-flex h3{font-size:23px!important;line-height:1.25}
+#booking-widget.ix-side .reserveport-form-wrap .inner>.d-flex h3 *{display:block;font-family:Manrope,Arial,sans-serif!important;font-size:13px!important;font-weight:600!important;color:var(--m)}
+#booking-widget.ix-side .reserveport-form-wrap .inner>.d-flex button{margin-top:8px!important;padding:7px 14px!important;border:1.5px solid var(--l)!important;border-radius:999px!important;background:#fff!important;color:var(--p)!important;font-weight:700}
+#booking-widget .vue-card-unit-title,#booking-widget .vue-card-unit-title *{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:24px!important;font-weight:700!important;line-height:1.25;color:var(--n)}
+
+/* calendar */
+#booking-widget .ix-cal{border:1px solid var(--l);border-radius:14px;padding:10px;background:#fff;user-select:none}
+#booking-widget .ix-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:800;font-size:14px;color:var(--n)}
+#booking-widget .ix-cal button{appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;width:auto!important;margin:0!important;padding:0!important;cursor:pointer;color:var(--n)!important}
+#booking-widget .ix-cal-head button{width:32px!important;height:32px;border-radius:50%!important;background:var(--s)!important;font-size:18px;line-height:1}
+#booking-widget .ix-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+#booking-widget .ix-cal-grid span{font-size:11px;font-weight:800;color:var(--m);padding:4px 0}
+#booking-widget .ix-cal-grid button{height:34px;font-size:13px;font-weight:600;border-radius:0!important}
+#booking-widget .ix-cal-grid button:disabled{opacity:.28;cursor:default}
+#booking-widget .ix-cal-grid button.ix-in{background:#ece6f7!important}
+#booking-widget .ix-cal-grid button.ix-a,#booking-widget .ix-cal-grid button.ix-b{background:var(--p)!important;color:#fff!important}
+#booking-widget .ix-cal-grid button.ix-a{border-radius:10px 0 0 10px!important}
+#booking-widget .ix-cal-grid button.ix-b{border-radius:0 10px 10px 0!important}
+#booking-widget .ix-cal-note{margin-top:6px;font-size:12px;color:var(--m);text-align:center}
+#booking-widget #modalbookingForm .ix-cal{margin:8px 0 14px;width:100%;flex:0 0 100%;max-width:100%;box-sizing:border-box}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal .ix-cal-grid button{border-radius:0!important}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal .ix-cal-grid button.ix-a{border-radius:10px 0 0 10px!important}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal .ix-cal-grid button.ix-b{border-radius:0 10px 10px 0!important}
+#booking-widget #modalbookingForm .ix-cal-grid button{height:40px}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal button.ix-a,html body #booking-widget #modalbookingForm .bookingsm .ix-cal button.ix-b{color:#fff!important}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal button:not(.ix-a):not(.ix-b){color:#070d3a!important;background:transparent!important}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal button.ix-in{background:#ece6f7!important}
+html body #booking-widget #modalbookingForm .bookingsm .ix-cal button.ix-a,html body #booking-widget #modalbookingForm .bookingsm .ix-cal button.ix-b{background:#5d3e98!important}
+
+/* phones: the date bar sits at the top and scrolls with the page */
+#booking-widget{position:relative}
+#booking-widget.ix-bar{padding-top:72px}
+#booking-widget.ix-bar>.mobile_booking_wrapper{position:absolute!important;top:0!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto!important;border-radius:14px;overflow:hidden;z-index:5}
+
+/* when the page grows with the content, pop-ups open where the visitor is looking */
+html.ix-fit,html.ix-fit body{overflow:hidden}
+html.ix-fit .modal,html.ix-fit .vld-overlay.is-full-page,html.ix-fit .swal2-container{top:var(--vt,0px)!important;height:var(--vh,100%)!important;bottom:auto!important}
+html.ix-fit .modal{overflow-y:auto!important}
+html.ix-fit .modal-dialog{margin-top:12px!important}
+html.ix-fit .Vue-Toastification__container{top:calc(var(--vt,0px) + 8px)!important;bottom:auto!important;max-height:var(--vh)}
+html.ix-fit .ui-pnotify:not(.ui-pnotify-inline){top:calc(var(--vt,0px) + 12px)!important}
+/* checkout steps */
+.ix-steps{display:flex;align-items:center;justify-content:center;gap:10px;max-width:620px;margin:6px auto 18px;padding:0 10px;font:700 13px Manrope,Arial,sans-serif;color:#8a85a8}
+.ix-steps b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#ece8f6;color:#8a85a8;margin-right:7px;font-size:13px}
+.ix-steps span{display:inline-flex;align-items:center;white-space:nowrap}
+.ix-steps i{flex:1;height:2px;background:#e7e1f3;min-width:12px}
+.ix-steps .done,.ix-steps .now{color:#070d3a}
+.ix-steps .done b{background:#e3f4e8;color:#1e7a3c}
+.ix-steps .now b{background:#5d3e98;color:#fff;box-shadow:0 0 0 4px rgba(93,62,152,.18)}
+@media (max-width:480px){.ix-steps{font-size:12px;gap:7px}.ix-steps b{width:24px;height:24px;margin-right:5px}}
+
+/* payment screen (the form inside the frame is drawn by the payment provider) */
+#booking-widget .reserveport-iframe-wrap{padding:0 0 12px}
+#booking-widget .spinner-cover{display:block!important;margin:0!important;position:relative}
+#booking-widget .reserveport-iframe-wrap .notify-container{position:relative;width:100%!important;margin:0 0 16px!important;padding:16px 20px 16px 74px!important;border:1px solid #efdcab!important;border-radius:18px!important;background:#fff9ea!important;box-shadow:none!important}
+#booking-widget .reserveport-iframe-wrap .notify-icon{position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:50%;background:#f7e7bb;display:flex;align-items:center;justify-content:center;margin:0!important;float:none!important}
+#booking-widget .reserveport-iframe-wrap .notify-icon span{font-size:18px;color:#7a5b0c!important}
+#booking-widget .reserveport-iframe-wrap h4.notify-title{margin:0 0 4px!important;font-size:25px!important;line-height:1.2;color:var(--n)!important}
+#booking-widget .reserveport-iframe-wrap .notify-text{margin:0!important;font-size:14px!important;line-height:1.9;color:#5a4a1c!important}
+#booking-widget .reserveport-iframe-wrap .notify-text br{display:none}
+#booking-widget .reserveport-iframe-wrap .timerspan,#booking-widget .reserveport-iframe-wrap .notify-text span.timerspan{color:var(--n)!important;font-weight:800}
+#booking-widget .reserveport-iframe-wrap #minutes,#booking-widget .reserveport-iframe-wrap #seconds{display:inline-block;min-width:34px;padding:0 8px;border-radius:8px;background:var(--p);color:#fff!important;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+#booking-widget .ix-payhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 20px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,var(--n),var(--p));color:#fff}
+#booking-widget .ix-payhead strong{font:700 22px "Cormorant Garamond",Georgia,serif!important;color:#fff}
+#booking-widget .ix-payhead small{font-size:12px;color:#ddd5f5;font-weight:600}
+#booking-widget .spinner-cover>iframe{display:block;width:100%!important;height:540px!important;box-sizing:border-box;padding:16px 18px 8px;border:1px solid var(--l)!important;border-top:0!important;border-radius:0 0 20px 20px;background:#fff;box-shadow:0 18px 34px rgba(7,13,58,.09);transition:height .25s}
+#booking-widget .spinner-cover.ix-tall>iframe{height:1150px!important}
+#booking-widget .spinner-cover .spinner{position:absolute;left:0;right:0;text-align:center;z-index:2;pointer-events:none}
+#booking-widget .spinner-cover .spinner i{color:var(--p)!important;margin-top:120px}
+#booking-widget .ix-more{display:block;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px dashed #c9bde6;border-radius:12px;background:#fff;color:var(--p);font:700 13.5px Manrope,Arial,sans-serif;cursor:pointer}
+#booking-widget .ix-help{margin:12px 0 0;padding:14px 16px;border:1px solid var(--l);border-radius:14px;background:var(--s);text-align:center;font-size:14px;line-height:1.7;color:var(--t)}
+#booking-widget .ix-help a{font-weight:800;white-space:nowrap}
+#booking-widget .ix-trust{margin:0 0 16px;padding:16px 18px;border:1px solid var(--l);border-radius:18px;background:var(--s);font-size:13.5px;line-height:1.6;list-style:none}
+#booking-widget .ix-trust li{position:relative;padding:3px 0 3px 24px}
+#booking-widget .ix-trust li:before{content:"\2713";position:absolute;left:0;color:#1e7a3c;font-weight:800}
+@media (min-width:768px){
+  #booking-widget .reserveport-iframe-wrap>.row>.col-md-9{flex:0 0 66%;max-width:66%}
+  #booking-widget .reserveport-iframe-wrap>.row>.col-md-3{flex:0 0 34%;max-width:34%}
+}
+#booking-widget .side_top_card,#booking-widget .side_bottom_card{border:1px solid var(--l)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 24px rgba(7,13,58,.07);padding:16px!important;margin:0 0 16px!important}
+#booking-widget .side_top_card{background:linear-gradient(135deg,var(--n),#2b1a6b)!important;border:0!important;text-align:center}
+#booking-widget .side_top_card:not(:has(*)){display:none}
+#booking-widget .side_top_card *{color:#fff!important;text-align:center}
+#booking-widget .side_bottom_card>h3{font:800 12px Manrope,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--p)!important;text-align:center;margin-bottom:12px}
+#booking-widget .side_bottom_card .row{margin-left:0;margin-right:0}
+#booking-widget .side_bottom_card .row>div{padding:0}
+#booking-widget .side_bottom_card .row:has(img){display:flex;flex-wrap:nowrap;align-items:center;gap:14px;background:var(--s);border-radius:12px;padding:12px}
+#booking-widget .side_bottom_card .row>div:has(>img){flex:0 0 40px;max-width:40px}
+#booking-widget .side_bottom_card img{width:40px;height:auto}
+#booking-widget .side_bottom_card .header-content{flex:1;max-width:none;font-size:13.5px;line-height:1.7}
+#booking-widget .side_bottom_card table,#booking-widget .side_bottom_card thead,#booking-widget .side_bottom_card tbody,#booking-widget .side_bottom_card tfoot{display:block!important;width:100%!important;min-width:0!important;margin:8px 0 0!important;background:transparent!important}
+#booking-widget .side_bottom_card tr{display:flex!important;justify-content:space-between;align-items:baseline;width:100%!important;background:transparent!important}
+#booking-widget .side_bottom_card tr>*{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:transparent!important;padding:7px 0!important;font-size:13px}
+#booking-widget .side_bottom_card tr>:first-child{flex:1 1 0;text-align:left}
+#booking-widget .side_bottom_card tr>:last-child:not(:first-child){flex:0 0 auto;white-space:nowrap;text-align:right;padding-left:10px!important;font-weight:700}
+#booking-widget .side_bottom_card thead tr{border-bottom:1px solid var(--l)}
+#booking-widget .side_bottom_card thead tr>*{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+#booking-widget .side_bottom_card tr.pricetotal{border-top:2px solid var(--n);margin-top:6px}
+#booking-widget .side_bottom_card tr.pricetotal>*{font-size:17px;font-weight:800;color:var(--n)}
+#booking-widget #thankyou{max-width:640px;margin:0 auto;font-size:15px;line-height:1.7}
+#booking-widget .side_bottom_card table:has(thead):not(:has(tbody tr)){display:none!important}
+@media (max-width:767px){
+  /* on phones: notice, then what you are paying for, then the payment form */
+  #booking-widget .reserveport-iframe-wrap>.row:last-child{display:flex;flex-direction:column;flex-wrap:nowrap;margin:0;padding:0 8px}
+  #booking-widget .reserveport-iframe-wrap>.row:last-child>.col-md-9,#booking-widget .reserveport-iframe-wrap .spinner-cover{display:contents!important}
+  #booking-widget .reserveport-iframe-wrap .notify-container{order:1;padding:16px!important;box-sizing:border-box}
+  #booking-widget .reserveport-iframe-wrap>.row:last-child>.col-md-3{order:2;width:100%;max-width:100%;flex:none;padding:0}
+  #booking-widget .reserveport-iframe-wrap .ix-payhead{order:3}
+  #booking-widget .reserveport-iframe-wrap .spinner{order:4;position:static!important}
+  #booking-widget .reserveport-iframe-wrap .spinner i{margin:12px 0}
+  #booking-widget .reserveport-iframe-wrap .spinner-cover>iframe{order:5;padding:10px 6px 6px;height:610px!important;flex:none}
+  #booking-widget .reserveport-iframe-wrap .spinner-cover.ix-tall>iframe{height:1300px!important}
+  #booking-widget .reserveport-iframe-wrap .ix-more{order:6}
+  #booking-widget .reserveport-iframe-wrap .ix-help{order:7}
+  #booking-widget .reserveport-iframe-wrap .notify-icon{display:none}
+  #booking-widget .reserveport-iframe-wrap h4.notify-title{font-size:23px!important}
+  #booking-widget .reserveport-iframe-wrap .vue-right-side{margin:0}
+  #booking-widget .reserveport-iframe-wrap .ix-trust{display:none}
+}
+</style>
+<script>
+/* sidebar search, calendar, and fitting the booking screens to the page */
+(function () {
+  var sent = 0, route = null, start = null, month = null, picked = false;
+  var root = document.documentElement;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var parse = function (s) { var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; };
+  var today = function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+
+  // the widget's own date fields stay in charge; the calendar only fills them in
+  function pickers(kind) {
+    return [].slice.call(document.querySelectorAll('#booking-widget .mx-datepicker')).map(function (n) { return n.__vue__; }).filter(function (v) {
+      var o = v && v.$parent && v.$parent.$options;
+      return o && (o.name === kind || o._componentTag === kind);
+    });
+  }
+  function set(kind, value) {
+    pickers(kind).forEach(function (v) { v.$emit('input', value); v.$emit('change', value); });
+  }
+  function value(kind) { var v = pickers(kind)[0]; return v ? String(v.value || '') : ''; }
+
+  function choose(day) {
+    if (start && day > start) {
+      set('CheckoutDate', iso(day));
+      start = null;
+    } else {
+      start = day;
+      set('CheckinDate', iso(day));
+      setTimeout(function () { set('CheckoutDate', iso(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1))); draw(); }, 60);
+    }
+    setTimeout(draw, 150);
+  }
+
+  function draw() {
+    var a = value('CheckinDate'), b = value('CheckoutDate'), now = today();
+    if (!month) { var first = parse(a) || now; month = new Date(first.getFullYear(), first.getMonth(), 1); }
+    var key = [iso(month), a, b, !!start].join('|');
+    [].forEach.call(document.querySelectorAll('#booking-widget .ix-cal'), function (cal) {
+      if (cal.getAttribute('data-key') === key) return;
+      cal.setAttribute('data-key', key);
+      var html = '<div class="ix-cal-head"><button type="button" data-move="-1" aria-label="Previous month">&#8249;</button><div>'
+        + month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+        + '</div><button type="button" data-move="1" aria-label="Next month">&#8250;</button></div><div class="ix-cal-grid">';
+      ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (d) { html += '<span>' + d + '</span>'; });
+      var offset = (month.getDay() + 6) % 7, days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      for (var i = 0; i < offset; i += 1) html += '<span></span>';
+      for (var n = 1; n <= days; n += 1) {
+        var date = new Date(month.getFullYear(), month.getMonth(), n), s = iso(date);
+        var cls = s === a ? 'ix-a' : s === b ? 'ix-b' : (s > a && s < b ? 'ix-in' : '');
+        html += '<button type="button" class="' + cls + '" data-day="' + s + '"' + (date < now ? ' disabled' : '') + '>' + n + '</button>';
+      }
+      cal.innerHTML = html + '</div><div class="ix-cal-note">' + (start ? 'Now tap your departure date' : 'Tap your arrival date, then departure') + '</div>';
+    });
+  }
+
+  function calendar() {
+    var box = document.createElement('div');
+    box.className = 'ix-cal';
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (t.getAttribute('data-move')) {
+        var next = new Date(month.getFullYear(), month.getMonth() + Number(t.getAttribute('data-move')), 1);
+        if (next >= new Date(today().getFullYear(), today().getMonth(), 1)) month = next;
+        draw();
+      } else choose(parse(t.getAttribute('data-day')));
+    });
+    return box;
+  }
+
+  function addCalendars() {
+    var side = document.querySelector('#booking-widget .reserveport-form-wrap .vue-date-box');
+    if (side && !side.querySelector(':scope > .ix-cal')) side.appendChild(calendar());
+    var sheet = document.querySelector('#modalbookingForm .mx-datepicker');
+    var field = sheet && (sheet.closest('[class*="col-"]') || sheet.closest('.form-group') || sheet);
+    if (field && !field.parentNode.querySelector(':scope > .ix-cal')) field.parentNode.insertBefore(calendar(), field);
+  }
+
+  function shown(node) { return !!node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 0; }
+
+  function make(tag, cls, html) {
+    var node = document.createElement(tag);
+    node.className = cls;
+    node.innerHTML = html;
+    return node;
+  }
+
+  // step indicator and the extra parts of the payment screen
+  function checkout(widget) {
+    var pay = widget.querySelector('.spinner-cover');
+    var details = widget.querySelector('.vue-booking-form');
+    var step = pay ? 3 : (details ? 2 : 0);
+    var steps = widget.parentNode.querySelector(':scope > .ix-steps');
+    if (!step) { if (steps) steps.remove(); return; }
+    if (!steps || steps.getAttribute('data-step') !== String(step)) {
+      if (steps) steps.remove();
+      var names = ['Room', 'Your details', 'Payment'], html = '';
+      names.forEach(function (name, i) {
+        var state = i + 1 < step ? 'done' : (i + 1 === step ? 'now' : '');
+        html += (i ? '<i></i>' : '') + '<span class="' + state + '"><b>' + (state === 'done' ? '&#10003;' : i + 1) + '</b>' + name + '</span>';
+      });
+      steps = make('div', 'ix-steps', html);
+      steps.setAttribute('data-step', step);
+      widget.parentNode.insertBefore(steps, widget);
+    }
+    if (!pay) return;
+    var frame = pay.querySelector(':scope > iframe');
+    if (frame && !pay.querySelector(':scope > .ix-payhead')) {
+      pay.insertBefore(make('div', 'ix-payhead', '<strong>&#128274; Secure payment</strong><small>M-Pesa &middot; Airtel Money &middot; Visa &middot; Mastercard &middot; Amex</small>'), frame);
+      var more = make('button', 'ix-more', 'Paying by card? Show the full form');
+      more.type = 'button';
+      more.addEventListener('click', function () {
+        more.textContent = pay.classList.toggle('ix-tall') ? 'Make the payment box smaller' : 'Paying by card? Show the full form';
+      });
+      pay.appendChild(more);
+      pay.appendChild(make('div', 'ix-help', 'Trouble paying? <a href="https://wa.me/254718998888" target="_blank" rel="noopener">WhatsApp us</a> or call <a href="tel:+254718998888">+254 718 998 888</a> and quote your reference number.'));
+    }
+    var side = widget.querySelector('.reserveport-iframe-wrap .vue-right-side');
+    if (side && !side.querySelector(':scope > .ix-trust')) {
+      side.appendChild(make('ul', 'ix-trust', '<li>Payment is processed by Pesapal</li><li>Your booking is held while the timer runs</li><li>You book directly with Indigo Luxury Residences</li>'));
+    }
+  }
+
+  function tick() {
+    var widget = document.getElementById('booking-widget');
+    if (!widget) return;
+    var form = widget.querySelector(':scope > .reserveport-form-wrap');
+    widget.classList.toggle('ix-side', window.innerWidth >= 992 && shown(form) && !!form.querySelector('.vue-date-box'));
+    widget.classList.toggle('ix-bar', shown(widget.querySelector(':scope > .mobile_booking_wrapper')));
+    addCalendars();
+    draw();
+    checkout(widget);
+    var bottom = widget.getBoundingClientRect().bottom;
+    [].forEach.call(document.querySelectorAll('.mx-datepicker-popup,.dropdown-menu.show'), function (p) {
+      if (shown(p)) bottom = Math.max(bottom, p.getBoundingClientRect().bottom);
+    });
+    var height = Math.ceil(bottom + window.scrollY) + 24;
+    if (height > 24 && Math.abs(height - sent) > 4) { sent = height; parent.postMessage({ indigoBookingHeight: height }, '*'); }
+    var now = location.hash.split('?')[0];
+    if (route !== null && now !== route && root.classList.contains('ix-fit')) parent.postMessage({ indigoBookingTop: true }, '*');
+    route = now;
+  }
+
+  window.addEventListener('message', function (e) {
+    var view = e.source === parent && e.data && e.data.indigoViewport;
+    if (!view) return;
+    root.classList.add('ix-fit');
+    root.style.setProperty('--vt', Math.round(view.top) + 'px');
+    root.style.setProperty('--vh', Math.round(view.height) + 'px');
+    if (!picked) { picked = true; sent = 0; }
+  });
+  setInterval(tick, 400);
+}());
+</script>
