@@ -1,0 +1,156 @@
+{
+  "collections": [
+    {
+      "id": "IndigoApartments",
+      "title": "Indigo Apartments",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "slug": "Text",
+        "name": "Text",
+        "area": "Text",
+        "addressHint": "Text",
+        "bedrooms": "Number",
+        "sizeSqm": "Number",
+        "floor": "Number",
+        "maxGuests": "Number",
+        "nightlyKes": "Number",
+        "nightlyUsd": "Number",
+        "description": "Text",
+        "seoTitle": "Text",
+        "seoDescription": "Text",
+        "airbnbUrl": "URL",
+        "bookingUrl": "URL",
+        "heroImage": "Image",
+        "heroImageAlt": "Text",
+        "published": "Boolean",
+        "sortOrder": "Number"
+      }
+    },
+    {
+      "id": "IndigoGuidebookPlaces",
+      "title": "Indigo Guidebook Places",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "apartmentSlug": "Text",
+        "category": "Text",
+        "name": "Text",
+        "distance": "Text",
+        "description": "Text",
+        "sortOrder": "Number",
+        "published": "Boolean"
+      }
+    },
+    {
+      "id": "IndigoGuidebookCategories",
+      "title": "Indigo Guidebook Categories",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "apartmentSlug": "Text",
+        "category": "Text",
+        "sortOrder": "Number",
+        "clientDataPending": "Boolean",
+        "published": "Boolean"
+      }
+    },
+    {
+      "id": "IndigoFaqs",
+      "title": "Indigo FAQs",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "apartmentSlug": "Text",
+        "question": "Text",
+        "answer": "Text",
+        "sortOrder": "Number",
+        "published": "Boolean"
+      }
+    },
+    {
+      "id": "IndigoReviews",
+      "title": "Indigo Approved Reviews",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "quote": "Text",
+        "author": "Text",
+        "apartmentSlug": "Text",
+        "rating": "Number",
+        "source": "Text",
+        "published": "Boolean",
+        "sortOrder": "Number"
+      }
+    },
+    {
+      "id": "IndigoReviewSubmissions",
+      "title": "Indigo Review Submissions — private",
+      "access": {
+        "read": "Admin",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "name": "Text",
+        "apartmentSlug": "Text",
+        "rating": "Number",
+        "stayMonth": "Text",
+        "review": "Text",
+        "moderationStatus": "Text",
+        "submittedAt": "Date"
+      }
+    },
+    {
+      "id": "IndigoSiteSettings",
+      "title": "Indigo Site Settings — one record",
+      "access": {
+        "read": "Anyone",
+        "create": "Admin",
+        "update": "Admin",
+        "delete": "Admin"
+      },
+      "fields": {
+        "recordKey": "Text",
+        "whatsapp": "Text",
+        "phoneOne": "Text",
+        "phoneTwo": "Text",
+        "email": "Text",
+        "fxKesPerUsd": "Number",
+        "weeklyMinNights": "Number",
+        "weeklyDiscountPercent": "Number",
+        "monthlyMinNights": "Number",
+        "monthlyDiscountPercent": "Number",
+        "checkInFrom": "Text",
+        "checkOutBy": "Text",
+        "lateGraceHours": "Number",
+        "lateFeeUsdPerHour": "Number",
+        "googleRating": "Number",
+        "googleReviewCount": "Number",
+        "googleReviewUrl": "URL",
+        "reserveportBookingUrl": "URL"
+      }
+    }
+  ]
+}

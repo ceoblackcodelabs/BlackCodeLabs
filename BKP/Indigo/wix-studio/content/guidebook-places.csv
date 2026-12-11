@@ -1,0 +1,27 @@
+apartmentSlug,category,name,distance,description,sortOrder,published
+oak-classic-residency,Malls,Yaya Centre,5 min,"Shops, restaurants, banks and Carrefour.",1,true
+oak-classic-residency,Malls,Adlife Plaza,3 min,"Artcaffé Market, salons, restaurants and a pharmacy.",2,true
+oak-classic-residency,Malls,Prestige Plaza,7 min,"Carrefour, cinema, fashion and electronics.",3,true
+oak-classic-residency,Supermarkets,Quickmart Kilimani,3 min,"Open 24 hours; groceries, bakery and household essentials.",4,true
+oak-classic-residency,Supermarkets,Chandarana Ngong Road,5 min,"Groceries and wines.",5,true
+oak-classic-residency,Supermarkets,Carrefour Prestige Plaza,7 min,"Supermarket at Prestige Plaza.",6,true
+oak-classic-residency,Health,The Nairobi Hospital,8 min,"Hospital and specialist services.",7,true
+oak-classic-residency,Health,Coptic Hospital,5 min,"Hospital and clinic services.",8,true
+oak-classic-residency,Health,Aga Khan University Clinic Kilimani,6 min,"Nearby clinic.",9,true
+oak-classic-residency,Restaurants,Java House Adlife Plaza,,"Coffee, meals and casual dining.",10,true
+oak-classic-residency,Restaurants,Artcaffé Adlife Plaza,,"Cafe and restaurant at Adlife Plaza.",11,true
+oak-classic-residency,Restaurants,Nyama Mama Delta,10 min,"Modern Kenyan fusion.",12,true
+oak-classic-residency,Restaurants,Fogo Gaucho,10 min,"Brazilian steakhouse.",13,true
+neptune-residency,Malls,Valley Arcade Mall,1 min walk,"Carrefour Express, restaurants, salons and pharmacy.",1,true
+neptune-residency,Malls,Lavington Mall,3 min,"Naivas, retail and cafes.",2,true
+neptune-residency,Malls,Junction Mall,10 min,"Carrefour, restaurants, fashion and entertainment.",3,true
+neptune-residency,Supermarkets,Carrefour Express Valley Arcade,1 min,"Convenience supermarket at Valley Arcade.",4,true
+neptune-residency,Supermarkets,Naivas Lavington Mall,3 min,"Supermarket at Lavington Mall.",5,true
+neptune-residency,Supermarkets,Chandarana Foodplus Lavington Curve,5 min,"Groceries and wines.",6,true
+neptune-residency,Health,Aga Khan University Clinic Lavington,2 min,"Nearby clinic.",7,true
+neptune-residency,Health,Nairobi Women's Hospital Hurlingham,10 min,"24/7 emergency services.",8,true
+neptune-residency,Health,The Nairobi Hospital,12 min,"Hospital and specialist services.",9,true
+neptune-residency,Restaurants,Artcaffé Valley Arcade,,"Cafe and restaurant at Valley Arcade.",10,true
+neptune-residency,Restaurants,Eden Bistro Lavington,,"Restaurant in Lavington.",11,true
+neptune-residency,Restaurants,KFC Lavington Mall,,"Quick-service restaurant at Lavington Mall.",12,true
+neptune-residency,Restaurants,Java House Lavington Curve,,"Coffee, meals and casual dining.",13,true

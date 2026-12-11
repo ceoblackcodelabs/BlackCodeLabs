@@ -1,0 +1,17 @@
+apartmentSlug,category,sortOrder,clientDataPending,published
+oak-classic-residency,Malls,1,false,true
+oak-classic-residency,Supermarkets,2,false,true
+oak-classic-residency,Health,3,false,true
+oak-classic-residency,Restaurants,4,false,true
+neptune-residency,Malls,1,false,true
+neptune-residency,Supermarkets,2,false,true
+neptune-residency,Health,3,false,true
+neptune-residency,Restaurants,4,false,true
+astoria-residency,Malls,1,true,true
+astoria-residency,Supermarkets,2,true,true
+astoria-residency,Health,3,true,true
+astoria-residency,Restaurants,4,true,true
+city-oasis-residency,Malls,1,true,true
+city-oasis-residency,Supermarkets,2,true,true
+city-oasis-residency,Health,3,true,true
+city-oasis-residency,Restaurants,4,true,true

@@ -79,7 +79,7 @@ Every form goes through one function, `submitForm()` in `assets/js/api.js`. Sett
 
 ## Deploy
 
-Upload the `Indigo` folder contents (not `content_export/` or `tools/`) to any static host:
+Upload the `Indigo` folder contents (not `content_export/`, `tools/`, or `wix-studio/`) to any static host:
 
 - **GitHub Pages:** works as is.
 - **Netlify:** `_redirects` handles the old Wix URLs.
@@ -103,6 +103,7 @@ data/         blocked-dates.json · reviews.json · faqs.json
 docs/         OPEN_QUESTIONS.md · BACKEND_CONTRACT.md · ASSISTANT_PLAN.md
 tools/        sync_partials.py · set_base_url.py · partials/
 content_export/  text, links and image list crawled from the old site (original photos kept locally, not in git)
+wix-studio/      Wix Studio/Velo handoff, CMS seed data, and migration checklist (not part of the static deploy)
 ```
 
 ## Notes
@@ -110,3 +111,7 @@ content_export/  text, links and image list crawled from the old site (original 
 - The scripts are small, plain files (not ES modules) because browsers block modules on pages opened straight from disk. They share one `window.INDIGO` namespace in the same order on every page: config → calculator → api → forms → assistant → main.
 - A Content-Security-Policy meta tag on every page only allows scripts from this site. External links use `rel="noopener noreferrer"`, every form has a honeypot field, and personal data never goes into the site's own URLs.
 - Open items for Ruth (prices that don't add up, Astoria and City Oasis details, M-Pesa details, cancellation policy) are listed in `docs/OPEN_QUESTIONS.md`.
+
+## Wix Studio migration
+
+The Wix Studio/Velo handoff, CMS seed data, SEO/redirect checklist, and Reserveport integration gate are in [`wix-studio/README.md`](./wix-studio/README.md). The static preview remains unchanged; publishing the Wix rebuild requires access to the Wix Studio account and Reserveport's supported integration details.

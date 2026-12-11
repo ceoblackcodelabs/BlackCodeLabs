@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realty Boris · How a lead moves</title>
+<style>
+:root{--green:#0e4a36;--soft:#e7f0ec;--bg:#f5f7f6;--card:#fff;--line:#dfe6e2;--ink:#17211d;--muted:#66756e;--red:#b3261e;--amber:#a86400;--blue:#1d5c9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--green);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:21px}
+header p{margin:4px 0 0;opacity:.85}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--green)}
+button.on{background:var(--soft);border-color:var(--green);color:var(--green)}
+button.go{background:var(--green);color:#fff;border-color:var(--green);min-width:130px}
+button:disabled{opacity:.45;cursor:default}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.stages{display:flex;gap:4px;overflow-x:auto}
+.stage{flex:1;min-width:92px;text-align:center;padding:10px 6px;border-radius:8px;background:#eef2f0;color:var(--muted);font-size:13px;font-weight:700;transition:.3s}
+.stage.past{background:var(--soft);color:var(--green)}
+.stage.now{background:var(--green);color:#fff;transform:translateY(-3px);box-shadow:0 6px 14px rgba(14,74,54,.25)}
+.stage.lost.now{background:var(--red)}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.person{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:108px;text-align:center;font-size:13px;color:var(--muted);transition:.3s}
+.person b{display:block;font-size:22px}
+.person.active{border-color:var(--green);background:var(--soft);color:var(--green);transform:scale(1.07);font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.now-title{font-size:19px;font-weight:800;margin:0 0 6px}
+.when{color:var(--muted);font-size:13px;font-weight:700}
+.do{margin-top:10px;background:var(--soft);border-radius:8px;padding:10px 12px}
+.alerts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.alert{border-left:4px solid var(--blue);background:#f0f5fb;border-radius:6px;padding:8px 10px;font-size:14px;animation:in .4s}
+.alert.warn{border-color:var(--amber);background:#fdf5e8}
+.alert.bad{border-color:var(--red);background:#fdeeed}
+.alert.good{border-color:var(--green);background:var(--soft)}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px;color:var(--muted)}
+.rung.lit{border-color:var(--red);background:#fdeeed;color:var(--red);font-weight:700}
+.rung.fixed{border-color:var(--green);background:var(--soft);color:var(--green);font-weight:700}
+ol.log{margin:0;padding:0;list-style:none;max-height:360px;overflow:auto}
+ol.log li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+ol.log span{color:var(--muted);font-size:12px;display:block}
+.bar{height:5px;background:#eef2f0;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <h1>Realty Boris · How a lead moves</h1>
+  <p>Pick a story, press <b>Simulate</b>, and watch who does what from the first WhatsApp message to Closed or Lost. This is a demonstration: it touches no real data.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>1. Pick a story</h2>
+    <div class="scen" id="scen"></div>
+    <div class="controls">
+      <button class="go" id="play">▶ Simulate</button>
+      <button id="prev">‹ Back</button>
+      <button id="next">Next step ›</button>
+      <button id="reset">Restart</button>
+      <label>Speed <select id="speed"><option value="7000">Slow</option><option value="4500" selected>Normal</option><option value="2000">Fast</option></select></label>
+      <span class="when" id="count"></span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="card"><h2>Pipeline stage</h2><div class="stages" id="stages"></div></div>
+  <div class="card"><h2>Who is acting</h2><div class="people" id="people"></div></div>
+
+  <div class="grid">
+    <div>
+      <div class="card" aria-live="polite">
+        <div class="when" id="when"></div>
+        <p class="now-title" id="title"></p>
+        <div id="text"></div>
+        <div class="do" id="do"></div>
+        <div class="alerts" id="alerts"></div>
+      </div>
+      <div class="card"><h2>What happened so far</h2><ol class="log" id="log"></ol></div>
+    </div>
+    <div>
+      <div class="card"><h2>Escalation ladder</h2><div class="ladder" id="ladder"></div>
+        <p class="when" style="margin:10px 0 0">The strike clock counts only while the agent is active on the system, Monday to Friday, 8:00 to 17:00.</p></div>
+      <div class="card"><h2>What closes an escalation</h2>
+        <ul style="margin:0;padding-left:18px"><li>Log a call or message with the client</li><li>Write a note on the lead or client</li><li>Move the lead to its new stage</li><li>Plan a new follow-up date</li></ul>
+        <p class="when" style="margin:8px 0 0">Only tapping Call or WhatsApp does not count. Neither does editing the lead's details.</p></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>What each word means</h2>
+    <table><tbody id="words"></tbody></table>
+  </div>
+</main>
+<script>
+var STAGES=["Enquiry","Warm","Hot lead","Viewed","Offer letter","Agreement","Closed","Lost"];
+var PEOPLE={client:["🙋","Client"],bot:["💬","WhatsApp bot"],system:["⚙️","System"],agent:["🧑‍💼","Sales agent"],desk:["🛎️","Front Desk"],coo:["🧭","COO"],mgr:["📋","Sales Manager"],ceo:["👔","CEO"],fin:["💰","Finance"]};
+var LADDER=[["Reminder to the agent","every 10 active minutes"],["Strike 1","after 3 active hours"],["Strike 2","after 6 active hours"],["Strike 3, COO is told","after 9 active hours"],["COO presses Report, Sales Manager steps in","COO's decision"],["CEO told, also on WhatsApp","4th report in a month"]];
+
+// who, when, stage index, title, text, what to press, alerts [type,text], ladder rungs lit (-1 = resolved)
+function S(who,when,stage,title,text,press,alerts,lit){return {who:who,when:when,stage:stage,title:title,text:text,press:press||"",alerts:alerts||[],lit:lit||0};}
+
+var ARRIVE=[
+ S(["client"],"Monday 9:00",0,"A client sends a WhatsApp message","“Hi, I'm looking for a 3 bedroom in Kilimani.” It arrives on the one company number.","Nothing to press. The system creates the lead in <b>Enquiry</b>."),
+ S(["bot","client"],"Monday 9:01",0,"The bot asks at most two questions","It finds out what they want and their budget. If the client does not answer, the lead is released anyway after 10 minutes, so a real buyer is never left waiting.","Nothing to press.",[["","Screening result: a real buyer"]]),
+ S(["system"],"Monday 9:03",0,"The system picks an agent","<b>1.</b> A client who dealt with an agent in the last month goes back to that agent. <b>2.</b> Specialist routes (for example rentals). <b>3.</b> Otherwise the available agent with the fewest new leads today. Agents on leave, off duty or at their daily limit are skipped.","A manager can also assign by hand: <b>Sales → Assign Leads</b>."),
+ S(["system","agent"],"Monday 9:03",0,"The agent is told","The agent gets a pop-up with sound, a phone alert and a WhatsApp message with the client's name, number, budget and own words.","Agent opens the lead from the alert, or from <b>My Day</b>.",[["warn","New lead assigned: Jane · 3BR Kilimani · KES 12M"]])
+];
+var CALL_WARM=[
+ S(["agent","client"],"Monday 9:10",0,"The agent calls and logs it","Press <b>Call</b>, talk, then <b>Log call</b>. A note is required, plus the next action and the follow-up date.","On the lead or My Day: <b>Log call</b>. Choose the outcome, write what was said, set the follow-up.",[["good","Call logged. Nothing is chasing the agent now."]]),
+ S(["agent"],"Monday 9:15",1,"Enquiry → Warm","The client is real and has a budget. Moving needs: what happened, what happens next, a follow-up date, the location and bedrooms. The price can be added later.","Open the lead and change the stage, or choose “Stage after call” while logging."),
+ S(["system","agent"],"Wednesday 10:00",1,"The follow-up comes due","It appears on <b>My Day → Follow-ups</b> and on the calendar. With nothing recorded the row shows <b>Log call</b>. Once a call, note or stage move is recorded it shows <b>Mark as done</b>.","<b>Log call</b>.",[["warn","Follow up call: Jane, due today"]]),
+ S(["agent","client"],"Wednesday 10:20",2,"Warm → Hot lead","The client is ready to see the property soon. The follow-up clears everywhere the moment the call is logged.","<b>Log call</b> with stage after call = Hot lead.",[["good","Follow-up done. Counts drop on My Day, the menu and notifications."]])
+];
+var VIEWING=[
+ S(["agent"],"Wednesday 10:30",2,"Book the viewing","Pick date, time and property. It goes on the agent's calendar with a reminder one hour before, and Front Desk is told.","<b>Sales → Viewings</b>, or move to Viewed and answer “book it”.",[["","Front Desk: agent goes to see Jane on Saturday 11:00"]]),
+ S(["desk","agent"],"Saturday 10:15",2,"Agent leaves for the viewing","Front Desk records the car, who goes along and the time out.","<b>Front Desk → Viewings &amp; Movement</b>: press <b>Went</b>."),
+ S(["client","agent"],"Saturday 11:00",2,"The client sees the property","If the client changes the date, <b>reschedule</b> the viewing. The lead waits for the new date and is not chased as overdue.","Nothing yet."),
+ S(["desk","agent","system"],"Saturday 13:00",3,"Marked viewed: the lead moves to Viewed","A lead cannot be moved to <b>Viewed</b> without a finished viewing. Checking the agent back in, or marking the viewing done, moves it.","Front Desk checks the agent in, or the agent presses <b>Mark viewed</b> and writes what the client said.",[["good","Viewed. Marked on the lead's history."]])
+];
+var DEAL=[
+ S(["agent"],"Monday 9:00",4,"Issue the offer letter","Enter the offer amount and how long it is valid. The stage becomes <b>Offer letter</b>.","<b>Sales → Offers &amp; Agreements → New offer</b>."),
+ S(["client","agent"],"Tuesday",4,"The client accepts","A deposit becomes due: 10% of the price within 7 days (2 months' rent for a rental).","Press <b>Accept</b> on the offer."),
+ S(["agent","fin"],"Friday",4,"Deposit received","The client's ID checks (KYC) must be verified before money can be recorded. Finance gets it and issues the official receipt.","<b>Record deposit</b>.",[["","Finance: receipt to issue"]]),
+ S(["agent"],"Next week",5,"Draft and sign the agreement","The stage becomes <b>Agreement</b>. Buyer and seller both have to sign.","<b>Draft agreement</b>, then mark each signature."),
+ S(["agent","fin","system"],"Two weeks later",6,"Deal completed: Closed","The property is marked Sold or Let, commission is calculated, and it appears under <b>Closed Deals</b> for Sales and Finance.","<b>Complete deal</b>.",[["good","Deal completed. Commission goes to payroll."]])
+];
+
+var SCEN={
+ "Happy path: WhatsApp to Closed":ARRIVE.concat(CALL_WARM,VIEWING,DEAL),
+ "Agent ignores a new lead (escalation)":ARRIVE.concat([
+  S(["system","agent"],"Monday 9:13",0,"Nobody has contacted the client","An escalation opens. The agent is reminded every 10 minutes they are active on the system. One message covers all their waiting clients.","<b>Log call</b> now and it all stops.",[["warn","Please attend to Jane"]],1),
+  S(["system","agent"],"Monday 12:03",0,"Strike 1","Three active hours have passed with nothing recorded.","<b>Escalations</b> in the menu, or the top card on My Day.",[["bad","Strike 1 of 3: attend to Jane"]],2),
+  S(["system","agent"],"Monday 15:03",0,"Strike 2","Still nothing recorded.","<b>Log call</b>.",[["bad","Strike 2 of 3"]],3),
+  S(["system","coo"],"Tuesday 9:03",0,"Strike 3: the COO is told","The COO reviews it. Nothing is held against the agent's monthly count until the COO presses Report.","COO: <b>Escalations → open → Report</b>.",[["bad","COO: Unattended: Jane (agent)"]],4),
+  S(["coo","mgr"],"Tuesday 9:30",0,"The COO reports it","It goes to the Sales Manager. After 3 reports on one agent in a month, the next goes straight to the CEO.","COO presses <b>Report</b> and may add a note.",[["bad","Sales Manager: COO report on this agent"]],5),
+  S(["mgr","agent"],"Tuesday 10:00",0,"The Sales Manager steps in","They write what they did. The agent receives it. If the lead is still ignored 3 hours later, the reminders and strikes start again.","Open the escalation, write the action, save.",[["warn","Agent: Work on Jane now"]],5),
+  S(["agent","client","system"],"Tuesday 10:15",0,"The agent fixes it","The agent calls and logs the call. The escalation closes by itself and leaves every list. Those who were told hear it is resolved.","<b>Log call</b> (or “I already replied” if they answered from their own phone).",[["good","Resolved: Jane. Contacted by phone."]],-1)
+ ],CALL_WARM.slice(1)),
+ "A promised follow-up is missed":ARRIVE.concat(CALL_WARM.slice(0,2),[
+  S(["system","agent"],"Wednesday 10:00",1,"The follow-up is due","The agent promised to call on Wednesday at 10:00.","<b>My Day → Follow-ups → Log call</b>.",[["warn","Follow up call: Jane"]]),
+  S(["system","agent"],"Wednesday 14:00",1,"4 hours late: escalation opens","Nothing was recorded that day, so it is now a missed follow-up. The same ladder starts.","<b>Log call</b>.",[["bad","Follow-up is 4 h late"]],1),
+  S(["system","agent"],"Thursday 9:00",1,"Strike 1","The agent has been active 3 hours without doing it.","<b>Log call</b>.",[["bad","Strike 1 of 3: attend to Jane"]],2),
+  S(["agent","client"],"Thursday 9:20",1,"Fixed","Logging the call (or planning a new follow-up date) closes the escalation.","<b>Log call</b> and set the next date.",[["good","Escalation resolved"]],-1)
+ ]),
+ "Lead goes cold in Enquiry":ARRIVE.concat([
+  S(["system","agent"],"Wednesday",0,"2 days with nothing: cold","Still in Enquiry with no call, message or note for 2 days. The agent gets a task “Call Jane — cold in Enquiry”. (At most 15 new ones a day across the company, oldest first.)","<b>My Day → Follow-ups → Log call</b>.",[["warn","Call Jane — cold in Enquiry 2d"]]),
+  S(["system","coo"],"Saturday",0,"5 days: very cold","The reminder is high priority and the COO also gets “(agent) hasn't moved Jane”.","COO checks in with the agent.",[["bad","Agent hasn't moved Jane in 5d"]]),
+  S(["agent","client"],"Monday",1,"The agent calls and moves it","Both reminders close by themselves.","<b>Log call</b>, stage after call = Warm.",[["good","Cold reminders closed"]])
+ ]),
+ "Client is lost":ARRIVE.concat(CALL_WARM.slice(0,2),[
+  S(["agent","client"],"Wednesday",1,"The client says no","They bought elsewhere, or have stopped answering for good.","<b>Log call</b>, stage after call = Lost, and give the reason."),
+  S(["system"],"Wednesday",7,"Lost: everything stops","Open tasks and reminders for this lead are cancelled, future viewings are removed and escalations close. Nobody is prompted again. Whoever gave a task is told it was cancelled.","Nothing more to do.",[["good","Nothing left chasing anyone"]],-1),
+  S(["system","agent"],"Wednesday",7,"If the client was entered twice","The system asks about the other open enquiry, so it does not keep coming back.","Open the notice and choose whether to mark that one Lost too.",[["warn","Jane has another open enquiry"]])
+ ]),
+ "Not a buyer":[ARRIVE[0],
+  S(["bot","system"],"Monday 9:02",0,"Screening says: not a buyer","Someone selling land, offering a partnership or asking something else goes to <b>Front Desk → Inquiries</b>. No agent gets it.","Front Desk handles the inquiry.",[["","Front Desk: new inquiry"]]),
+  S(["system"],"Monday",0,"Or it is noise","Spam is flagged, kept on record and never given to an agent. ICT is told and can delete it.","Nothing for sales to do.")
+ ]
+};
+
+var WORDS=[
+ ["Enquiry","New. Not yet qualified."],["Warm","Qualified, has a budget."],["Hot lead","Ready to view soon."],["Viewed","Has seen the property. Needs a finished viewing."],
+ ["Offer letter","An offer has been issued."],["Agreement","The sale or lease agreement is being signed."],["Closed","Deal completed (won)."],["Lost","Not going ahead. Always has a reason."],
+ ["Cold","Only in Enquiry: 2 or more days with no call, message or note."],["Overdue","The time set for it has passed."],
+ ["Strike","A warning for a client left waiting. Three go to the COO."],["Report","The COO's formal step. It is counted per agent per month."],
+ ["Follow-up","The next contact you promised."],["Double allocation","The same client linked to two agents. The Sales Manager picks who keeps them."]
+];
+
+var cur="Happy path: WhatsApp to Closed",i=0,timer=null;
+var $=function(id){return document.getElementById(id);};
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Simulate";}
+function draw(){
+  var steps=SCEN[cur],s=steps[i];
+  var seen=steps.slice(0,i+1).map(function(x){return x.stage;}).filter(function(n){return n<7;});
+  var top=Math.max.apply(null,seen);
+  $("stages").innerHTML=STAGES.map(function(n,k){var c="stage"+(k===7?" lost":"");if(k===s.stage)c+=" now";else if(k<7&&k<=top)c+=" past";return '<div class="'+c+'">'+n+"</div>";}).join("");
+  $("people").innerHTML=Object.keys(PEOPLE).map(function(k){return '<div class="person'+(s.who.indexOf(k)>=0?" active":"")+'"><b>'+PEOPLE[k][0]+"</b>"+PEOPLE[k][1]+"</div>";}).join("");
+  $("when").textContent=s.when;$("title").textContent=s.title;$("text").innerHTML=s.text;
+  $("do").innerHTML="<b>What to press:</b> "+s.press;$("do").style.display=s.press?"block":"none";
+  $("alerts").innerHTML=s.alerts.map(function(a){return '<div class="alert '+a[0]+'">🔔 '+a[1]+"</div>";}).join("");
+  var lit=s.lit,high=Math.max.apply(null,steps.slice(0,i+1).map(function(x){return x.lit;}));
+  $("ladder").innerHTML=LADDER.map(function(r,k){var c="rung";if(lit===-1&&k<high)c+=" fixed";else if(k<lit)c+=" lit";return '<div class="'+c+'"><span>'+r[0]+"</span><span>"+r[1]+"</span></div>";}).join("")+(lit===-1?'<div class="rung fixed"><span>✔ Resolved</span><span></span></div>':"");
+  $("log").innerHTML=steps.slice(0,i+1).map(function(x){return "<li><span>"+x.when+" · "+x.who.map(function(w){return PEOPLE[w][1];}).join(", ")+"</span>"+x.title+"</li>";}).join("");
+  $("log").scrollTop=$("log").scrollHeight;
+  $("count").textContent="Step "+(i+1)+" of "+steps.length;
+  $("bar").style.width=((i+1)/steps.length*100)+"%";
+  $("prev").disabled=i===0;$("next").disabled=i===steps.length-1;
+}
+function forward(){if(i<SCEN[cur].length-1){i++;draw();}if(i===SCEN[cur].length-1)stop();}
+$("play").onclick=function(){if(timer){stop();return;}if(i===SCEN[cur].length-1){i=0;draw();}$("play").textContent="⏸ Pause";timer=setInterval(forward,+$("speed").value);};
+$("speed").onchange=function(){if(timer){clearInterval(timer);timer=setInterval(forward,+$("speed").value);}};
+$("next").onclick=function(){stop();forward();};
+$("prev").onclick=function(){stop();if(i>0){i--;draw();}};
+$("reset").onclick=function(){stop();i=0;draw();};
+Object.keys(SCEN).forEach(function(name){var b=document.createElement("button");b.textContent=name;if(name===cur)b.className="on";b.onclick=function(){stop();cur=name;i=0;[].forEach.call($("scen").children,function(c){c.className="";});b.className="on";draw();};$("scen").appendChild(b);});
+$("words").innerHTML=WORDS.map(function(w){return "<tr><th>"+w[0]+"</th><td>"+w[1]+"</td></tr>";}).join("");
+draw();
+</script>
+</body>
+</html>
