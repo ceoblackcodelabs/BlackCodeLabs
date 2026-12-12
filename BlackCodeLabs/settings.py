@@ -340,7 +340,7 @@ BING_SITE_VERIFICATION = config('BING_SITE_VERIFICATION', default='')
 # environment to hide that icon — set real URLs before launch.
 # Number (with country code, no + or spaces) the floating WhatsApp button
 # opens a chat with.
-WHATSAPP_NUMBER = config('WHATSAPP_NUMBER', default='254731209601')
+WHATSAPP_NUMBER = config('WHATSAPP_NUMBER', default='254799804185')
 
 # Social links shown as icons in the footer. Leave any of these blank in your
 # environment to hide that icon — set real URLs before launch.
@@ -368,7 +368,7 @@ API_TOKEN = config('API_TOKEN', default='')
 # ---------------------------------------------------------------------------
 # STUDIO (staff dashboard + PDF documents). These appear on every generated
 # document; override any of them in .env.
-DOC_PHONE = config('DOC_PHONE', default='0799 804 185')
+DOC_PHONE = config('DOC_PHONE', default='+254 181 405 430')
 DOC_EMAIL = config('DOC_EMAIL', default='info@blackcodelab.com')
 DOC_WEBSITE = config('DOC_WEBSITE', default='blackcodelab.com')
 DOC_CITY = config('DOC_CITY', default='Nairobi, Kenya')

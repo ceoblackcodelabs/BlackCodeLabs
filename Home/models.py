@@ -936,9 +936,9 @@ class SiteSettings(models.Model):
     # Contact
     email = models.EmailField("Main email", default="ceoblackcodelabs@gmail.com")
     sales_email = models.EmailField("Sales email", blank=True, help_text="Optional. Shown on the contact page if set.")
-    phone = models.CharField("Call number", max_length=20, default="+254731209601",
+    phone = models.CharField("Call number", max_length=20, default="+254181405430",
                              help_text="International format, e.g. +254712345678. Used for every “Call us” button.")
-    whatsapp = models.CharField("WhatsApp number", max_length=20, default="254731209601",
+    whatsapp = models.CharField("WhatsApp number", max_length=20, default="254799804185",
                                 help_text="Digits only with country code, no + (e.g. 254712345678). Used for every WhatsApp button.")
     whatsapp_message = models.CharField("Default WhatsApp message", max_length=200,
                                         default="Hi BlackCodeLabs, I'd like to talk about a project")

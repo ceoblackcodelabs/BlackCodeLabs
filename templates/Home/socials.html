@@ -726,6 +726,23 @@ nav.tucked{opacity:0;pointer-events:none}
 .brand-icon{width:18px;height:18px;flex-shrink:0}
 .s-pill{display:inline-flex;align-items:center;gap:10px}
 .c-social-btn .brand-icon,.socials-overlay-abbr .brand-icon{width:20px;height:20px}
+/* ── FLOATING SAVE CONTACT (share button sits above it) ── */
+.fab-save{position:fixed;left:20px;bottom:20px;z-index:1500;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--white);color:var(--bg);font-family:var(--f-cond);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.fab-save svg{width:18px;height:18px}
+.fab-save:hover{background:var(--grey1)}
+.fab-socials{bottom:78px}
+.footer-bottom{padding-bottom:90px}
+
+/* ── SERVICES in grey and black (red stays on the home page) ── */
+.dq.services-hub{--sky:#cfcfcf;--sky2:#9a9a9a}
+.dq.services-hub .cv{background:radial-gradient(75% 65% at 50% 50%,#1c1c1c 0,#050505 100%)}
+.dq.services-hub .cv::before{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(255,255,255,.07) 121px 122px)}
+.dq.services-hub .cv::after{background:radial-gradient(ellipse 290px 240px at var(--light-x,50%) var(--light-y,50%),rgba(255,255,255,.07),transparent 72%),radial-gradient(ellipse 340px 290px at var(--light-x,50%) var(--light-y,50%),rgba(5,5,5,.2) 0%,rgba(5,5,5,.4) 45%,rgba(5,5,5,.9) 100%)}
+.dq.services-hub .cv .hubc.productc:hover{border-color:rgba(255,255,255,.4);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.dq.services-hub .cv .hubc .chip2{background:#e6e6e6;color:#0a0a0a}
+.dq.services-hub .dbtn:hover{box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.dq.services-hub .dbtn.white:hover{background:#cfcfcf;border-color:#cfcfcf}
+@media(max-width:900px){.dq.services-hub .cv .hubc.productc{background:#111}.dq.services-hub .cv::after{background:linear-gradient(180deg,rgba(5,5,5,.9),rgba(5,5,5,.84))}}
 </style>
 </head>
 <body data-funnel="off">
@@ -1055,6 +1072,12 @@ nav.tucked{opacity:0;pointer-events:none}
     <span class="footer-powered">Powered by <strong>BlackCodeLabs</strong></span>
   </div>
 </footer>
+
+<!-- SAVE CONTACT — floating, bottom left -->
+<a class="fab-save" href="{% url 'contact_card' %}" aria-label="Save {{ SITE.contact_name }} to your contacts">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+  <span>Save Contact</span>
+</a>
 
 <!-- FLOATING SOCIALS BUTTON + OVERLAY — dynamic, same `socials` list used everywhere on this page -->
 <button class="fab-socials" id="fabSocials" aria-label="Open our socials" aria-haspopup="dialog" aria-expanded="false">

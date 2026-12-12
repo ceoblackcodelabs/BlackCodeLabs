@@ -619,6 +619,8 @@ def contact_card(request):
     first, _, last = site.contact_name.partition(" ")
     lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{esc(last)};{esc(first)};;;", f"FN:{esc(site.contact_name)}",
              "ORG:BlackCodeLabs", f"TITLE:{esc(site.contact_title)}", f"TEL;TYPE=CELL,VOICE:{site.phone_tel}"]
+    if site.whatsapp_digits and "+" + site.whatsapp_digits != site.phone_tel:
+        lines.append(f"TEL;TYPE=CELL:+{site.whatsapp_digits}")  # WhatsApp number
     lines += [f"EMAIL;TYPE=INTERNET:{esc(e)}" for e in (site.info_email, site.email) if e]
     lines += [f"URL:{settings.SITE_URL}/socials/", f"ADR;TYPE=WORK:;;;{esc(site.city)};;;Kenya", "END:VCARD"]
     response = HttpResponse("\r\n".join(lines) + "\r\n", content_type="text/vcard; charset=utf-8")

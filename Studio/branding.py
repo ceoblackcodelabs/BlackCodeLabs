@@ -7,7 +7,7 @@ def brand():
     return {
         "name": g("DOC_COMPANY_NAME", "Black Code Labs"),
         "tagline": g("DOC_TAGLINE", "Web Development  |  Automation  |  Cybersecurity"),
-        "phone": g("DOC_PHONE", "0799 804 185"),
+        "phone": g("DOC_PHONE", "+254 181 405 430"),
         "email": g("DOC_EMAIL", "info@blackcodelab.com"),
         "website": g("DOC_WEBSITE", "blackcodelab.com"),
         "city": g("DOC_CITY", "Nairobi, Kenya"),
