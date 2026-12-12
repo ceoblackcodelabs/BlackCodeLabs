@@ -681,10 +681,10 @@ nav.tucked{opacity:0;pointer-events:none}
 .dq.services-hub h2,.dq.services-hub h2 b,.dq.services-hub h2 i,.dq.services-hub h3{font-weight:400;font-style:normal;letter-spacing:.02em}
 
 /* ── OUR WORK ─────────────────────────────────────── */
-.what-panel-img{object-position:top center}
+.what-frame{position:relative;width:100%;aspect-ratio:1200/630;overflow:hidden;background:#000;transition:aspect-ratio .4s ease}
+.what-frame .what-panel-img{object-fit:contain;transform:none}
 .what-panel-img:not([src]),.what-panel-img[src=""]{display:none}
-.what-panel-center{justify-content:flex-end;padding-bottom:40px;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,rgba(8,8,8,.55) 30%,transparent 60%)}
-.what-panel-center-num{display:none}
+.what-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:20px 24px}
 .work-link{font-family:var(--f-cond);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.35);padding:9px 20px;text-decoration:none;background:rgba(8,8,8,.6)}
 .work-link:hover{background:var(--white);color:var(--bg)}
 .what-tab-desc small{display:block;margin-top:8px;font-family:var(--f-cond);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--grey2)}
@@ -711,8 +711,9 @@ nav.tucked{opacity:0;pointer-events:none}
 .hp{position:absolute;left:-9999px}
 /* work preview stays on screen beside (or above, on phones) the project list */
 .what-section{overflow:clip}
-.what-panel{align-self:start;position:sticky;top:90px;height:600px}
-@media(max-width:1024px){.what-panel{order:-1;align-self:stretch;height:clamp(230px,56vw,460px);top:62px;z-index:5}.what-interactive{display:flex;flex-direction:column}}
+.what-panel{align-self:start;position:sticky;top:90px;height:auto;min-width:0}
+@media(min-width:1025px){.what-interactive{grid-template-columns:360px 1fr}}
+@media(max-width:1024px){.what-panel{order:-1;align-self:stretch;height:auto;top:62px;z-index:5;border-bottom:1px solid var(--grey3)}.what-interactive{display:flex;flex-direction:column}.what-caption{padding:12px 16px}}
 .contact-inner>*,.footer-grid>*{min-width:0}
 .contact-social,.footer-socials{flex-wrap:wrap}
 /* keep the hero buttons on screen on laptop-height windows */
@@ -871,13 +872,14 @@ nav.tucked{opacity:0;pointer-events:none}
       {% endfor %}
     </div>
     <div class="what-panel" id="whatPanel">
-      {% for w in work %}<img class="what-panel-img{% if forloop.first %} active{% endif %}" src="{{ w.image }}" alt="{{ w.title }}" loading="lazy">{% endfor %}
-      <div class="what-panel-tag">BLACKCODELABS</div>
-      <div class="what-panel-center" id="whatPanelCenter">
+      <div class="what-frame" id="whatFrame">
+        {% for w in work %}<img class="what-panel-img{% if forloop.first %} active{% endif %}" src="{{ w.image }}" alt="{{ w.title }}">{% endfor %}
+        <div class="what-progress" id="whatProgress"></div>
+      </div>
+      <div class="what-caption" id="whatCaption">
         <span class="what-panel-center-title">{{ work.0.title }}</span>
         <a class="work-link" href="{{ work.0.url }}" target="_blank" rel="noopener"{% if not work.0.url %} hidden{% endif %}>Visit site &rarr;</a>
       </div>
-      <div class="what-progress" id="whatProgress"></div>
     </div>
   </div>
 </section>{% endif %}
@@ -1160,15 +1162,20 @@ if(fabBtn){
 }
 
 /* ── OUR WORK — tab switcher ──────────────────────── */
-const tabEls=document.querySelectorAll('.what-tab'),panelImgs=document.querySelectorAll('.what-panel-img'),progressEl=document.getElementById('whatProgress'),centerEl=document.getElementById('whatPanelCenter');
+const tabEls=document.querySelectorAll('.what-tab'),panelImgs=document.querySelectorAll('.what-panel-img'),progressEl=document.getElementById('whatProgress'),centerEl=document.getElementById('whatCaption'),frameEl=document.getElementById('whatFrame');
 let tabTimer,currentTab=0;
 function switchTab(idx){
   currentTab=idx;
   tabEls.forEach((t,i)=>t.classList.toggle('active',i===idx));
   panelImgs.forEach((im,i)=>im.classList.toggle('active',i===idx));
   progressEl.style.width=((idx+1)/tabEls.length*100)+'%';
+  fitFrame(panelImgs[idx]);
   centerEl.querySelector('.what-panel-center-title').textContent=tabEls[idx].dataset.title;
   const link=centerEl.querySelector('.work-link');link.href=tabEls[idx].dataset.url;link.hidden=!tabEls[idx].dataset.url;
+}
+function fitFrame(img){
+  if(img.naturalWidth)frameEl.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;
+  else img.addEventListener('load',()=>{if(img.classList.contains('active'))fitFrame(img);},{once:true});
 }
 function autoTab(){clearInterval(tabTimer);tabTimer=setInterval(()=>switchTab((currentTab+1)%tabEls.length),4000);}
 if(tabEls.length){switchTab(0);autoTab();tabEls.forEach((t,i)=>t.addEventListener('click',()=>{switchTab(i);autoTab();}));}
