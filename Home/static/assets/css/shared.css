@@ -379,7 +379,7 @@ footer {
   display: flex; align-items: center; justify-content: center;
   color: var(--text2); transition: all 0.25s;
 }
-.footer-socials a:hover { border-color: rgba(192,57,43,0.45); color: var(--accent-h); background: var(--accent-g); }
+.footer-socials a:hover { border-color: rgba(255,255,255,0.55); color: #fff; background: rgba(255,255,255,0.06); }
 .footer-col h5 { font-family: var(--font-d); font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
 .footer-col ul a { font-size: 0.8rem; color: var(--text2); text-decoration: none; transition: color 0.3s; }

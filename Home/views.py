@@ -548,7 +548,7 @@ def _site_socials(site):
         links.append(("WhatsApp", f"https://wa.me/{site.whatsapp_digits}"))
     if site.google_reviews:
         links.append(("Google Reviews", site.google_reviews))
-    return [{"name": n, "url": u, "color": SOCIAL_ICONS[n][0], "icon": SOCIAL_ICONS[n][1]} for n, u in links]
+    return [{"name": n, "url": u, "icon": SOCIAL_ICONS[n]} for n, u in links]
 
 
 def _client_logo(slug):
