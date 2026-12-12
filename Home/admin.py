@@ -272,6 +272,9 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Contact", {"fields": ("email", "sales_email", "phone", "whatsapp", "whatsapp_message"),
                      "description": "Used by every Call, WhatsApp and email link on the site, including the blog posts."}),
+        ("Socials page", {"fields": ("contact_name", "contact_title", "info_email"),
+                          "description": "Shown on /socials/ and saved into a visitor's phone by the “Save my contact” button, "
+                                         "with the call number and main email above."}),
         ("Location", {"fields": ("location", "street_address", "city", "country_code", "map_url", "remote_note")}),
         ("Business hours", {"fields": ("hours_weekdays", "hours_saturday", "hours_sunday", "hours_timezone",
                                        "response_time")}),

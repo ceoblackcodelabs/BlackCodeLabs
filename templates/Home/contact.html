@@ -136,11 +136,12 @@
     </div>
 
     <!-- FORM -->
-    <div class="form-card reveal" data-delay="150">
+    <div class="form-card reveal" data-delay="150" id="send">
       <div class="form-head"><h3>Send a message</h3><p>// Required fields marked with *</p></div>
-      <div id="form-state">
+      <div id="form-state"{% if form_submitted %} style="display:none"{% endif %}>
         <form class="form-body" method="POST" action="{% url "contact" %}">
           {% csrf_token %}
+          {% if form.errors %}<p role="alert" style="color:var(--accent);margin-bottom:1rem">Please check: {% for field in form %}{% for e in field.errors %}{{ field.label }} ({{ e }}) {% endfor %}{% endfor %}</p>{% endif %}
           <div class="form-row-2 form-gap">
             <div class="form-group"><label>First Name *</label>{{ form.first_name }}</div>
             <div class="form-group"><label>Last Name *</label>{{ form.last_name }}</div>
@@ -155,11 +156,11 @@
           </div>
         </form>
       </div>
-      <div id="success-state">
+      <div id="success-state"{% if form_submitted %} style="display:block"{% endif %}>
         <div class="suc-ic">✓</div>
         <h3>Message received!</h3>
         <p>Thank you for reaching out. One of our team will review your project and respond within 24 hours with a tailored response.</p>
-        <a href="solutions.html" class="btn btn-outline" style="display:inline-flex;margin-top:1.5rem">Explore Solutions →</a>
+        <a href="{% url 'solutions' %}" class="btn btn-outline" style="display:inline-flex;margin-top:1.5rem">Explore Solutions →</a>
       </div>
     </div>
 

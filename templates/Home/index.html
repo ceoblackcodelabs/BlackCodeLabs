@@ -107,8 +107,7 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 <section id="services" class="sec alt"><div class="wrap"><p class="eb" data-r>What we do</p><h2 data-r><b>Everything to build,</b> <i>in one partner.</i></h2>
  <div class="cap mt"><ul class="capl">{% for t,d in capabilities %}<li><button type="button" class="capb{% if forloop.first %} on{% endif %}"><span>0{{ forloop.counter }}</span>{{ t }}<em class="ar">&#8599;</em></button></li>{% endfor %}</ul>
  <div class="capv">{% for t,d in capabilities %}<article class="cp glass{% if forloop.first %} on{% endif %}"><div class="vis big"><i></i><span class="bn">0{{ forloop.counter }}</span></div><h3>{{ t }}</h3><p>{{ d }}</p><div class="cpf"><a class="chip" href="{% url 'solutions' %}">See solutions &rarr;</a><span class="badge">0{{ forloop.counter }} &middot; {{ t }}</span></div></article>{% endfor %}</div></div></div></section>
-<section id="coverage" class="cv"><div class="cv-mid"><p class="eb">Our services</p><h2><b>{{ coverage|length }} services.</b><br><i>One partner.</i></h2><p class="lead">From your first website to an AI ERP that runs the company, everything a growing business needs to sell online.</p><a class="dbtn white" href="{% url 'contact' %}" data-bcl-quote>Request a quote &rarr;</a></div>
- {% for sv in coverage %}<div class="hubc glass hubc{{ forloop.counter }} productc"><small>Service 0{{ forloop.counter }}</small><h3>{{ sv.name }}</h3><p>{{ sv.short|truncatechars:72 }}</p><span class="chip2">Core service</span></div>{% endfor %}</section>
+{% include "Home/partials/coverage.html" %}
 
 <section id="industry" class="sec dark2"><div class="wrap">
  <h2 data-r>{{ hc.INDUSTRY_TITLE }}</h2>

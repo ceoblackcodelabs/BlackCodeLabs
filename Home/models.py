@@ -943,6 +943,11 @@ class SiteSettings(models.Model):
     whatsapp_message = models.CharField("Default WhatsApp message", max_length=200,
                                         default="Hi BlackCodeLabs, I'd like to talk about a project")
 
+    # The /socials/ page and its "Save my contact" card
+    contact_name = models.CharField("Your name", max_length=80, default="Odhiambo Churchill")
+    contact_title = models.CharField("Your title", max_length=60, default="CEO")
+    info_email = models.EmailField("Info email", blank=True, default="info@blackcodelab.com")
+
     # Location
     location = models.CharField("Location (short)", max_length=120, default="Nairobi, Kenya",
                                 help_text="Shown in the footer and contact page.")

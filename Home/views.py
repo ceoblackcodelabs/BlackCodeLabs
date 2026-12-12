@@ -1,4 +1,11 @@
 from django.views.generic import TemplateView, ListView, DetailView, View
+from django.templatetags.static import static
+from django.contrib.staticfiles import finders
+from django.utils.text import slugify
+from django.http import HttpResponse
+from .models import SiteSettings
+from .niches import SERVICES
+from .niches import NICHES
 from django.urls import reverse_lazy
 from django.contrib import messages
 from django.db.models import Q, Count, Avg
@@ -530,98 +537,93 @@ def error_500(request):
 
 
 # ---------------------------------------------------------------------------
-# /socials/ — Black Sheep (Odhiambo Churchill) personal portfolio page.
-# Everything below is a plain Python list/dict so the page content can be
-# edited in one place without touching the template. Update these as real
-# products, partners, testimonials and numbers become available.
+# /socials/ — Odhiambo Churchill (CEO) and BlackCodeLabs.
+# Phone, emails and social links come from admin → Site settings; the work and
+# client logos come from admin → Portfolio projects.
 # ---------------------------------------------------------------------------
+SOCIAL_ABBR = {"X (Twitter)": "X", "LinkedIn": "LI", "GitHub": "GH", "Instagram": "IG", "YouTube": "YT",
+               "Facebook": "FB", "TikTok": "TT", "WhatsApp": "WA", "Google Reviews": "★"}
+
+
+def _site_socials(site):
+    links = list(site.socials)
+    if site.whatsapp_digits:
+        links.append(("WhatsApp", f"https://wa.me/{site.whatsapp_digits}"))
+    if site.google_reviews:
+        links.append(("Google Reviews", site.google_reviews))
+    return [{"name": n, "abbr": SOCIAL_ABBR[n], "url": u} for n, u in links]
+
+
+def _client_logo(slug):
+    """Static URL of socials/img/clients/<slug>.png, or "" (the client's name is shown instead)."""
+    path = f"socials/img/clients/{slug}.png"
+    if not finders.find(path):
+        return ""
+    try:
+        return static(path)
+    except ValueError:  # added but collectstatic not run yet: show the name instead of failing the page
+        return ""
+
+
 class SocialsPageView(TemplateView):
     template_name = "Home/socials.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        site = SiteSettings.load()
+        projects = list(PortfolioProject.objects.filter(is_active=True))
+        work = [{"num": f"{i:02d}", "title": p.title, "desc": p.summary,
+                 "category": p.get_category_display(), "url": p.project_url,
+                 "image": p.cover_image.url if p.cover_image else p.cover_image_url}
+                for i, p in enumerate(projects, 1)]
+        clients = [{"name": p.client_name or p.title, "title": p.title, "url": p.project_url, "slug": p.slug,
+                    "logo": _client_logo(p.slug)} for p in projects]
+        clients.sort(key=lambda c: not c["logo"])  # logos first
 
-        # Single source of truth for every social link on the page (floating
-        # button overlay, footer, contact section, community pills). Add a
-        # Google Reviews link, a new platform, etc. — it will show up
-        # everywhere automatically.
-        socials = [
-            {"name": "Instagram", "abbr": "IG", "url": "https://instagram.com/b74ck5h33p"},
-            {"name": "TikTok", "abbr": "TT", "url": "https://tiktok.com/@blackcodelab5"},
-            {"name": "YouTube", "abbr": "YT", "url": "https://youtube.com/@Blackcodelab5"},
-            {"name": "Facebook", "abbr": "FB", "url": "https://facebook.com/b74ck5h33p"},
-            {"name": "LinkedIn", "abbr": "LI", "url": "https://linkedin.com/in/odhiambo-churchill"},
-            {"name": "GitHub", "abbr": "GH", "url": "https://github.com/ceoblackcodelabs"},
-            {"name": "WhatsApp", "abbr": "WA", "url": "https://wa.me/254799804185"},
-            {"name": "Google Reviews", "abbr": "★", "url": "https://g.page/r/CVeAWbmwdPZoEBI/review"},
-        ]
-
-        services = [
-            {"num": "01", "title": "Full-Stack Development", "desc": "Building complete web and mobile products end-to-end — Django and React Native backends, polished production-ready interfaces."},
-            {"num": "02", "title": "Penetration Testing", "desc": "Probing systems and applications for vulnerabilities before attackers do, with clear, actionable security reports."},
-            {"num": "03", "title": "Entrepreneurship", "desc": "Spotting opportunity, building ventures from the ground up, and owning the outcome."},
-            {"num": "04", "title": "Events Management", "desc": "Planning and coordinating events end-to-end, from concept to flawless execution on the day."},
-            {"num": "05", "title": "Philanthropy", "desc": "Giving back through community-focused initiatives and support for causes that matter."},
-            {"num": "06", "title": "Brand Building", "desc": "Shaping identity, voice, and presence for people and businesses who want to stand out from the herd."},
-            {"num": "07", "title": "Social Media Management", "desc": "Growing and managing social presence with content, strategy, and consistency."},
-            {"num": "08", "title": "Automation", "desc": "Designing scripts and systems that remove repetitive work and let people and businesses run leaner."},
-            {"num": "09", "title": "CCTV Installation", "desc": "Planning and installing surveillance systems that keep homes and businesses secure."},
-        ]
-
-        # Rotating hero tagline — cycles through these under the "BLACK SHEEP" title.
-        hero_taglines = [
-            "Full-Stack Development.",
-            "Penetration Testing.",
-            "Automation & Systems.",
-            "Brand Building.",
-            "Different, By Design.",
-        ]
-
-        # Stats marquee under the hero. Swap in real figures once you're tracking them.
-        stats = [
-            {"num": "09", "label": "Core Services"},
-            {"num": "01", "label": "One-Person Team"},
-            {"num": "100%", "label": "Hands-On"},
-            {"num": "24/7", "label": "Automation Mindset"},
-            {"num": "Nairobi", "label": "Based In"},
-        ]
-
-        # "My Impact" counters. Kept modest/true by default — replace with
-        # real project/client counts as you start tracking them.
-        impact_numbers = [
-            {"count": 9, "suffix": "", "label": "Core Services", "desc": "From full-stack development to CCTV installation — one person, many disciplines."},
-            {"count": 100, "suffix": "%", "label": "Hands-On", "desc": "Every project built, secured and shipped personally — no outsourcing shortcuts."},
-            {"count": 1, "suffix": "", "label": "Global Team", "desc": "A single point of contact from first call to final delivery."},
-            {"count": 24, "suffix": "/7", "label": "Automation Mindset", "desc": "Always looking for the repetitive task worth scripting away."},
-        ]
-
-        # Leave empty until real products are ready to sell — the merch
-        # section shows a friendly placeholder automatically when this is empty.
-        merch_products = []
-        # Example of how to add one later:
-        # merch_products = [{"name": "Black Sheep Tee", "price": "KSh 1,500", "image": "", "badge": "New"}]
-
-        # Leave empty until you have real partner/collab logos — placeholder
-        # cells are shown automatically when this is empty.
-        collab_partners = []
-
-        # Placeholder testimonials — replace with real client quotes as you collect them.
-        testimonials = [
-            {"text": "Black Sheep rebuilt our platform from the ground up and tightened up security we didn't even know was weak. Fast, thorough, and easy to work with.", "name": "Client Name", "role": "Founder, Company"},
-            {"text": "Automated a process that used to eat half our week. It just runs now — exactly what we needed.", "name": "Client Name", "role": "Operations Lead, Company"},
-            {"text": "Sharp technical work paired with real brand thinking. Rare combination.", "name": "Client Name", "role": "Marketing Lead, Company"},
-        ]
-
+        hero_taglines = ["Full-Stack Development.", "Penetration Testing.", "AI-Powered ERP Systems.",
+                         "Websites, Apps & Automation.", "Outside the herd, inside the code."]
+        counts = {"services": len(SERVICES), "projects": len(projects), "industries": len(NICHES)}
         context.update({
-            "socials": socials,
-            "services": services,
+            "socials": _site_socials(site),
+            "coverage": SERVICES,
+            "work": work,
+            "clients": clients,
             "hero_taglines": hero_taglines,
-            "hero_taglines_json": json.dumps(hero_taglines),
-            "stats": stats,
-            "impact_numbers": impact_numbers,
-            "merch_products": merch_products,
-            "collab_partners": collab_partners,
-            "testimonials": testimonials,
-            "total_reach": 0,
+            "stats": [
+                {"num": f"{counts['services']:02d}", "label": "Services"},
+                {"num": f"{counts['projects']:02d}", "label": "Projects"},
+                {"num": "01", "label": "Partner"},
+                {"num": "24/7", "label": "Automation Mindset"},
+                {"num": "Nairobi", "label": "Based In"},
+            ],
+            "impact_numbers": [
+                {"count": counts["services"], "suffix": "", "label": "Services", "desc": "From websites and apps to AI-powered ERP and cybersecurity."},
+                {"count": counts["projects"], "suffix": "", "label": "Projects", "desc": "Sites and platforms we have built for our clients."},
+                {"count": counts["industries"], "suffix": "", "label": "Industries", "desc": "Sectors we have tailored systems and guides for."},
+                {"count": 24, "suffix": "/7", "label": "Automation", "desc": "Systems that keep working after the office closes."},
+            ],
+            # Sample quotes — replace with real client quotes as you collect them.
+            "testimonials": [
+                {"text": "They rebuilt our platform from the ground up and tightened up security we didn't even know was weak. Fast, thorough, and easy to work with.", "name": "Client Name", "role": "Founder, Company"},
+                {"text": "Automated a process that used to eat half our week. It just runs now — exactly what we needed.", "name": "Client Name", "role": "Operations Lead, Company"},
+                {"text": "Sharp technical work paired with real brand thinking. Rare combination.", "name": "Client Name", "role": "Marketing Lead, Company"},
+            ],
         })
         return context
+
+
+def contact_card(request):
+    """vCard behind the "Save my contact" button: the phone offers to add it to the address book."""
+    site = SiteSettings.load()
+
+    def esc(v):
+        return str(v).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", " ")
+
+    first, _, last = site.contact_name.partition(" ")
+    lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{esc(last)};{esc(first)};;;", f"FN:{esc(site.contact_name)}",
+             "ORG:BlackCodeLabs", f"TITLE:{esc(site.contact_title)}", f"TEL;TYPE=CELL,VOICE:{site.phone_tel}"]
+    lines += [f"EMAIL;TYPE=INTERNET:{esc(e)}" for e in (site.info_email, site.email) if e]
+    lines += [f"URL:{settings.SITE_URL}/socials/", f"ADR;TYPE=WORK:;;;{esc(site.city)};;;Kenya", "END:VCARD"]
+    response = HttpResponse("\r\n".join(lines) + "\r\n", content_type="text/vcard; charset=utf-8")
+    response["Content-Disposition"] = f'inline; filename="{slugify(site.contact_name) or "contact"}.vcf"'
+    return response
