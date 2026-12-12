@@ -444,8 +444,7 @@ nav.scrolled{padding:14px 50px;background:rgba(8,8,8,.95);backdrop-filter:blur(2
 
 /* TESTIMONIALS */
 .testi-section{padding:120px 40px;background:var(--bg)}
-.testi-carousel{max-width:1300px;margin:60px auto 0;position:relative}
-.testi-slide{flex-shrink:0;width:calc(50% - 10px);background:var(--glass);border:1px solid var(--grey3);padding:50px 48px;backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.testi-slide{flex-shrink:0;width:440px;background:var(--glass);border:1px solid var(--grey3);padding:40px 38px;transition:border-color .3s,background .3s}
 .testi-slide:hover{border-color:var(--grey2);background:var(--glass-b)}
 .testi-mark{font-family:Georgia,serif;font-size:60px;color:var(--grey3);line-height:.8;margin-bottom:12px}
 .testi-text{font-size:16px;line-height:1.9;color:var(--grey1);font-style:italic;font-weight:300;margin-bottom:36px}
@@ -471,11 +470,6 @@ nav.scrolled{padding:14px 50px;background:rgba(8,8,8,.95);backdrop-filter:blur(2
 /* COLLABS */
 .collabs-section{padding:100px 40px;background:var(--bg2)}
 .collabs-inner{max-width:1300px;margin:0 auto}
-.collab-logos{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grey3);border:1px solid var(--grey3)}
-.collab-logo-cell{background:var(--bg2);height:120px;display:flex;align-items:center;justify-content:center;transition:background .3s;overflow:hidden;position:relative}
-.collab-logo-cell:hover{background:var(--bg3)}
-.collab-logo-cell img.img-slot{width:100%;height:100%;object-fit:contain;display:block;padding:16px;filter:grayscale(100%) brightness(1.2);transition:filter .3s}
-.collab-logo-cell:hover img.img-slot{filter:grayscale(0%) brightness(1)}
 
 /* BANNER */
 .banner-section{padding:160px 40px;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
@@ -535,14 +529,11 @@ footer{background:var(--bg2);border-top:1px solid var(--grey3)}
   .numbers-grid{grid-template-columns:repeat(2,1fr)}
   .process-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .collab-logos{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:1024px){
   .what-interactive{grid-template-columns:1fr;min-height:auto}
   .what-tabs{border-right:none;border-bottom:1px solid var(--grey3)}
   .what-panel{height:460px}
-  .collab-logos{grid-template-columns:repeat(2,1fr)}
-  .testi-slide{width:100%}
 }
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:40px}
@@ -570,7 +561,6 @@ footer{background:var(--bg2);border-top:1px solid var(--grey3)}
   .footer-bottom{flex-direction:column;text-align:center;padding:20px}
   .testi-section,.contact-section,.collabs-section,.community-section,.banner-section,.perspective-section,.about-section,.process-section,.numbers-section{padding-left:20px;padding-right:20px}
   .what-header{padding:0 20px}
-  .collab-logos{grid-template-columns:repeat(2,1fr)}
   .stats-num{font-size:28px}
   .contact-social{justify-content:center}
   .contact-detail{text-align:center}
@@ -589,9 +579,7 @@ footer{background:var(--bg2);border-top:1px solid var(--grey3)}
   .hero-cta{flex-direction:column;align-items:center}
   .btn-primary,.btn-outline{width:100%;text-align:center}
   .section-title{font-size:clamp(30px,11vw,60px)}
-  .testi-slide{padding:32px 20px}
   .about-stats-row{gap:20px}
-  .collab-logos{grid-template-columns:repeat(2,1fr)}
   .about-cta-row{flex-direction:column}
   .about-cta-row .btn-primary,.about-cta-row .btn-outline{text-align:center}
   .numbers-grid{grid-template-columns:1fr 1fr}
@@ -692,14 +680,26 @@ nav.tucked{opacity:0;pointer-events:none}
 .what-tab.active .what-tab-body{max-height:260px}
 
 /* ── CLIENT LOGOS ─────────────────────────────────── */
-.collab-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;background:none;border:none}
-.collab-logo-cell{width:calc(25% - 9px);height:140px;padding:22px;background:#f6f5f0;text-decoration:none;transition:transform .3s}
-.collab-logo-cell:hover{background:#f6f5f0;transform:translateY(-4px)}
+.collab-logo-cell{flex-shrink:0;width:230px;height:120px;padding:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f6f5f0;text-decoration:none}
 .collab-logo-cell.dark{background:#101010;border:1px solid var(--grey3)}
-.collab-logo-cell img{max-width:100%;max-height:100%;object-fit:contain}
-.collab-logo-cell span{font-family:var(--f-cond);font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:var(--bg)}
-@media(max-width:1024px){.collab-logo-cell{width:calc(33.333% - 8px)}}
-@media(max-width:600px){.collab-logo-cell{width:calc(50% - 6px);height:112px;padding:16px}.collab-logo-cell span{font-size:14px}}
+.collab-logo-cell img{width:100%;height:100%;object-fit:contain}
+.collab-logo-cell span{font-family:var(--f-cond);font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:var(--bg)}
+
+/* ── AUTO-SCROLLING ROWS (reviews, client logos) ──── */
+.marquee{overflow:hidden;margin-top:60px}
+.marquee-track{display:flex;width:max-content;align-items:stretch}
+.marquee-track>*{margin-right:14px}
+.marquee.running .marquee-track{animation:marquee var(--time,30s) linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.marquee.held .marquee-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}}
+@media(max-width:768px){
+  .marquee{margin-top:34px}.marquee-track>*{margin-right:10px}
+  .testi-slide{width:270px;padding:22px 20px}.testi-mark{font-size:40px;margin-bottom:4px}
+  .testi-text{font-size:13px;line-height:1.7;margin-bottom:18px}
+  .testi-avatar{width:38px;height:38px}.testi-avatar svg{width:20px;height:20px}.testi-name{font-size:13px}.testi-role{font-size:11px}
+  .collab-logo-cell{width:132px;height:74px;padding:11px}.collab-logo-cell span{font-size:11px;letter-spacing:1px}
+  .collabs-section,.testi-section{padding-top:64px;padding-bottom:64px}
+}
 
 /* ── SAVE CONTACT / FORM ──────────────────────────── */
 .hero-cta .btn-outline.quote,.about-cta-row .btn-outline{cursor:pointer}
@@ -834,7 +834,7 @@ nav.tucked{opacity:0;pointer-events:none}
       </p>
       <div class="about-stats-row" id="aboutStats">
         <div class="about-stat"><span class="about-stat-num">{{ coverage|length }}</span><span class="about-stat-lbl">Services</span></div>
-        <div class="about-stat"><span class="about-stat-num">{{ work|length }}</span><span class="about-stat-lbl">Projects</span></div>
+        <div class="about-stat"><span class="about-stat-num">{{ SITE.projects_delivered }}+</span><span class="about-stat-lbl">Projects</span></div>
         <div class="about-stat"><span class="about-stat-num">Nairobi</span><span class="about-stat-lbl">Based In</span></div>
       </div>
       <div class="about-cta-row" id="aboutCta">
@@ -951,17 +951,10 @@ nav.tucked{opacity:0;pointer-events:none}
     <h2 class="section-title reveal">WHAT <span class="outline">CLIENTS SAY</span></h2>
   </div>
   <!-- Sample quotes: replace `testimonials` in SocialsPageView with real client quotes -->
-  <div class="testi-carousel">
-    <div class="carousel-viewport">
-      <div class="carousel-track" id="testiTrack">
+  <div class="marquee" data-marquee>
+    <div class="marquee-track">
         {% for t in testimonials %}<div class="testi-slide"><div class="testi-mark">&ldquo;</div><p class="testi-text">{{ t.text }}</p><div class="testi-author"><div class="testi-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.4 4.1-6.8 8.500-6.8s7.9 2.4 8.500 6.8z"/></svg></div><div><div class="testi-name">{{ t.name }}</div><div class="testi-role">{{ t.role }}</div></div></div></div>
         {% endfor %}
-      </div>
-    </div>
-    <div class="carousel-nav">
-      <button class="c-btn" onclick="moveC('testi',-1)" aria-label="Previous">&#8592;</button>
-      <div class="c-dots" id="testiDots"></div>
-      <button class="c-btn" onclick="moveC('testi',1)" aria-label="Next">&#8594;</button>
     </div>
   </div>
 </section>
@@ -984,7 +977,9 @@ nav.tucked{opacity:0;pointer-events:none}
   <div class="collabs-inner">
     <span class="section-label reveal">Clients</span>
     <h2 class="section-title reveal">OUR <span class="outline">COLLABS</span></h2>
-    <div class="collab-logos reveal delay-2">
+    </div>
+  <div class="marquee" data-marquee>
+    <div class="marquee-track">
       {% for c in clients %}<a class="collab-logo-cell{% if c.slug == 'realty-boris' or c.slug == 'montaire-collection-property-management' %} dark{% endif %}" href="{{ c.url|default:'#work' }}"{% if c.url %} target="_blank" rel="noopener"{% endif %} title="{{ c.title }}">{% if c.logo %}<img src="{{ c.logo }}" alt="{{ c.title }}" loading="lazy">{% else %}<span{% if c.slug == 'realty-boris' %} style="color:#fff"{% endif %}>{{ c.title }}</span>{% endif %}</a>
       {% endfor %}
     </div>
@@ -1126,17 +1121,19 @@ mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.c
 const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
 
-/* ── CAROUSELS ───────────────────────────────────── */
-const carousels={};
-if(document.getElementById('testiTrack'))carousels.testi={trackId:'testiTrack',dotsId:'testiDots',cur:0,isTesti:true};
-function getPerView(){return window.innerWidth<=1024?1:2;}
-function initC(k){const c=carousels[k],track=document.getElementById(c.trackId),dots=document.getElementById(c.dotsId),total=track.children.length;c.perView=getPerView(k);const max=Math.max(0,total-c.perView);c.cur=Math.min(c.cur,max);dots.innerHTML='';for(let i=0;i<=max;i++){const d=document.createElement('button');d.className='c-dot'+(i===c.cur?' active':'');d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>goTo(k,i);dots.appendChild(d);}updateC(k);}
-function updateC(k){const c=carousels[k],track=document.getElementById(c.trackId),dots=document.getElementById(c.dotsId),gap=20,vw=track.parentElement.offsetWidth,sw=(vw-gap*(c.perView-1))/c.perView;track.style.transform=`translateX(-${c.cur*(sw+gap)}px)`;dots.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===c.cur));}
-function moveC(k,dir){if(!carousels[k])return;const c=carousels[k],max=document.getElementById(c.trackId).children.length-c.perView;c.cur=Math.max(0,Math.min(c.cur+dir,max));updateC(k);}
-function goTo(k,idx){if(!carousels[k])return;const c=carousels[k],max=document.getElementById(c.trackId).children.length-c.perView;c.cur=Math.max(0,Math.min(idx,max));updateC(k);}
-Object.keys(carousels).forEach(k=>initC(k));
-let rTimer;window.addEventListener('resize',()=>{clearTimeout(rTimer);rTimer=setTimeout(()=>Object.keys(carousels).forEach(k=>initC(k)),200);});
-setInterval(()=>{Object.keys(carousels).forEach(k=>{const c=carousels[k],max=document.getElementById(c.trackId).children.length-c.perView;c.cur=c.cur<max?c.cur+1:0;updateC(k);});},5500);
+/* ── AUTO-SCROLLING ROWS ─────────────────────────── */
+/* fill the screen with the cards, then repeat them once so the loop has no gap */
+document.querySelectorAll('[data-marquee]').forEach(box=>{
+  const track=box.firstElementChild,items=[...track.children];
+  if(!items.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const add=()=>items.forEach(el=>{const c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;track.appendChild(c);});
+  let sets=1;while(track.scrollWidth<Math.max(screen.width,innerWidth)&&sets<12){add();sets++;}
+  [...track.children].forEach(el=>{const c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;track.appendChild(c);});
+  box.style.setProperty('--time',(track.scrollWidth/2/(innerWidth<=768?35:55))+'s');
+  box.classList.add('running');
+  box.addEventListener('touchstart',()=>box.classList.add('held'),{passive:true});
+  ['touchend','touchcancel'].forEach(e=>box.addEventListener(e,()=>box.classList.remove('held')));
+});
 
 /* ── HERO TAGLINE ROTATOR — dynamic, from `hero_taglines` in the view ── */
 const heroTaglines=JSON.parse(document.getElementById('taglines').textContent);

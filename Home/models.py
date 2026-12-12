@@ -947,6 +947,8 @@ class SiteSettings(models.Model):
     contact_name = models.CharField("Your name", max_length=80, default="Odhiambo Churchill")
     contact_title = models.CharField("Your title", max_length=60, default="CEO")
     info_email = models.EmailField("Info email", blank=True, default="info@blackcodelab.com")
+    projects_delivered = models.PositiveIntegerField("Projects delivered", default=100,
+                                                     help_text="Shown with a “+”, e.g. 100+.")
 
     # Location
     location = models.CharField("Location (short)", max_length=120, default="Nairobi, Kenya",

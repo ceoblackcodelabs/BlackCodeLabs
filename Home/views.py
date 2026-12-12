@@ -582,7 +582,7 @@ class SocialsPageView(TemplateView):
 
         hero_taglines = ["Full-Stack Development.", "Penetration Testing.", "AI-Powered ERP Systems.",
                          "Websites, Apps & Automation.", "Outside the herd, inside the code."]
-        counts = {"services": len(SERVICES), "projects": len(projects), "industries": len(NICHES)}
+        counts = {"services": len(SERVICES), "projects": site.projects_delivered, "industries": len(NICHES)}
         context.update({
             "socials": _site_socials(site),
             "coverage": SERVICES,
@@ -591,14 +591,14 @@ class SocialsPageView(TemplateView):
             "hero_taglines": hero_taglines,
             "stats": [
                 {"num": f"{counts['services']:02d}", "label": "Services"},
-                {"num": f"{counts['projects']:02d}", "label": "Projects"},
+                {"num": f"{counts['projects']}+", "label": "Projects"},
                 {"num": "01", "label": "Partner"},
                 {"num": "24/7", "label": "Automation Mindset"},
                 {"num": "Nairobi", "label": "Based In"},
             ],
             "impact_numbers": [
                 {"count": counts["services"], "suffix": "", "label": "Services", "desc": "From websites and apps to AI-powered ERP and cybersecurity."},
-                {"count": counts["projects"], "suffix": "", "label": "Projects", "desc": "Sites and platforms we have built for our clients."},
+                {"count": counts["projects"], "suffix": "+", "label": "Projects", "desc": "Sites and platforms we have built for our clients."},
                 {"count": counts["industries"], "suffix": "", "label": "Industries", "desc": "Sectors we have tailored systems and guides for."},
                 {"count": 24, "suffix": "/7", "label": "Automation", "desc": "Systems that keep working after the office closes."},
             ],
