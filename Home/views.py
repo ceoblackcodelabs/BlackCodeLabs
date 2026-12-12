@@ -5,6 +5,7 @@ from django.utils.text import slugify
 from django.http import HttpResponse
 from .models import SiteSettings
 from .niches import SERVICES
+from .social_icons import SOCIAL_ICONS
 from .niches import NICHES
 from django.urls import reverse_lazy
 from django.contrib import messages
@@ -541,17 +542,13 @@ def error_500(request):
 # Phone, emails and social links come from admin → Site settings; the work and
 # client logos come from admin → Portfolio projects.
 # ---------------------------------------------------------------------------
-SOCIAL_ABBR = {"X (Twitter)": "X", "LinkedIn": "LI", "GitHub": "GH", "Instagram": "IG", "YouTube": "YT",
-               "Facebook": "FB", "TikTok": "TT", "WhatsApp": "WA", "Google Reviews": "★"}
-
-
 def _site_socials(site):
     links = list(site.socials)
     if site.whatsapp_digits:
         links.append(("WhatsApp", f"https://wa.me/{site.whatsapp_digits}"))
     if site.google_reviews:
         links.append(("Google Reviews", site.google_reviews))
-    return [{"name": n, "abbr": SOCIAL_ABBR[n], "url": u} for n, u in links]
+    return [{"name": n, "url": u, "color": SOCIAL_ICONS[n][0], "icon": SOCIAL_ICONS[n][1]} for n, u in links]
 
 
 def _client_logo(slug):

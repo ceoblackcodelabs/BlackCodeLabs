@@ -651,9 +651,7 @@ footer{background:var(--bg2);border-top:1px solid var(--grey3)}
 .socials-overlay-abbr{
   width:28px;height:28px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  background:var(--white);color:var(--bg);
-  font-family:var(--f-cond);font-weight:700;font-size:11px;
-}
+  }
 @media(max-width:480px){
   .socials-overlay-grid{grid-template-columns:1fr}
   .socials-overlay-panel{padding:32px 20px}
@@ -724,6 +722,10 @@ nav.tucked{opacity:0;pointer-events:none}
   .hero-title{font-size:clamp(42px,min(11vw,16vh),170px)}
   .hero-scroll{display:none}
 }
+/* ── BRAND LOGOS ──────────────────────────────────── */
+.brand-icon{width:18px;height:18px;flex-shrink:0}
+.s-pill{display:inline-flex;align-items:center;gap:10px}
+.c-social-btn .brand-icon,.socials-overlay-abbr .brand-icon{width:20px;height:20px}
 </style>
 </head>
 <body data-funnel="off">
@@ -966,7 +968,7 @@ nav.tucked{opacity:0;pointer-events:none}
     <h2 class="section-title reveal">OUR <span class="outline">SOCIALS</span></h2>
     <p class="community-sub reveal delay-1">Follow what we are building</p>
     <div class="social-pills reveal delay-2">
-      {% for s in socials %}<a href="{{ s.url }}" class="s-pill" target="_blank" rel="noopener">{{ s.name }}</a>
+      {% for s in socials %}<a href="{{ s.url }}" class="s-pill" target="_blank" rel="noopener">{% include "Home/partials/social_icon.html" %}{{ s.name }}</a>
       {% endfor %}
     </div>
   </div>
@@ -1011,7 +1013,7 @@ nav.tucked{opacity:0;pointer-events:none}
       <div class="contact-detail"><div class="contact-detail-label">Address</div><div class="contact-detail-val">{{ SITE.location }}</div></div>
       <div class="hero-cta" style="justify-content:flex-start;animation:none"><a href="{% url 'contact_card' %}" class="btn-primary save-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save My Contact</a></div>
       <div class="contact-social">
-        {% for s in socials %}<a href="{{ s.url }}" class="c-social-btn" target="_blank" rel="noopener" title="{{ s.name }}" aria-label="{{ s.name }}">{{ s.abbr }}</a>
+        {% for s in socials %}<a href="{{ s.url }}" class="c-social-btn" target="_blank" rel="noopener" title="{{ s.name }}" aria-label="{{ s.name }}">{% include "Home/partials/social_icon.html" %}</a>
         {% endfor %}
       </div>
     </div>
@@ -1040,7 +1042,7 @@ nav.tucked{opacity:0;pointer-events:none}
       <p class="footer-about">BlackCodeLabs, led by CEO Odhiambo Churchill, builds websites, apps, business systems and security from Nairobi, Kenya.</p>
       <!-- Dynamic — same `socials` list as everywhere else on the page -->
       <div class="footer-socials">
-        {% for s in socials %}<a href="{{ s.url }}" class="f-social" target="_blank" rel="noopener" title="{{ s.name }}">{{ s.abbr }}</a>
+        {% for s in socials %}<a href="{{ s.url }}" class="f-social" target="_blank" rel="noopener" title="{{ s.name }}" aria-label="{{ s.name }}">{% include "Home/partials/social_icon.html" %}</a>
         {% endfor %}
       </div>
     </div>
@@ -1065,11 +1067,11 @@ nav.tucked{opacity:0;pointer-events:none}
 <div class="socials-overlay" id="socialsOverlay" role="dialog" aria-modal="true" aria-label="Our socials">
   <div class="socials-overlay-panel">
     <button class="socials-overlay-close" id="socialsOverlayClose" aria-label="Close">&times;</button>
-    <span class="section-label">Find Me</span>
+    <span class="section-label">Find Us</span>
     <h3 class="socials-overlay-title">OUR <span class="outline">SOCIALS</span></h3>
     <div class="socials-overlay-grid">
       {% for s in socials %}<a href="{{ s.url }}" class="socials-overlay-item" target="_blank" rel="noopener">
-        <span class="socials-overlay-abbr">{{ s.abbr }}</span>
+        <span class="socials-overlay-abbr">{% include "Home/partials/social_icon.html" %}</span>
         <span class="socials-overlay-name">{{ s.name }}</span>
       </a>
       {% endfor %}
