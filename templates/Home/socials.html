@@ -727,10 +727,10 @@ nav.tucked{opacity:0;pointer-events:none}
 .s-pill{display:inline-flex;align-items:center;gap:10px}
 .c-social-btn .brand-icon,.socials-overlay-abbr .brand-icon{width:20px;height:20px}
 /* ── FLOATING SAVE CONTACT (share button sits above it) ── */
-.fab-save{position:fixed;left:20px;bottom:20px;z-index:1500;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--white);color:var(--bg);font-family:var(--f-cond);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.fab-save svg{width:18px;height:18px}
-.fab-save:hover{background:var(--grey1)}
-.fab-socials{bottom:78px}
+.fab-save{position:fixed;left:20px;bottom:20px;z-index:1500;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--white);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .25s ease}
+.fab-save svg{width:19px;height:19px}
+.fab-save:hover{transform:scale(1.08)}
+.fab-socials{bottom:74px}
 .footer-bottom{padding-bottom:90px}
 
 /* ── SERVICES in grey and black (red stays on the home page) ── */
@@ -1074,9 +1074,8 @@ nav.tucked{opacity:0;pointer-events:none}
 </footer>
 
 <!-- SAVE CONTACT — floating, bottom left -->
-<a class="fab-save" href="{% url 'contact_card' %}" aria-label="Save {{ SITE.contact_name }} to your contacts">
+<a class="fab-save" href="{% url 'contact_card' %}" aria-label="Save {{ SITE.contact_name }} to your contacts" title="Save contact">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-  <span>Save Contact</span>
 </a>
 
 <!-- FLOATING SOCIALS BUTTON + OVERLAY — dynamic, same `socials` list used everywhere on this page -->
