@@ -171,13 +171,10 @@
     gsap.from(".dq .fade", { opacity: 0, y: 20, duration: .9, delay: .5, stagger: .12 });
     ready();
   };
-  // splash: ring and counter fill together, then the panel lifts away on a wave
-  var seen = document.documentElement.classList.contains("seen"), pct = $(".sp-pct")[0], load = { v: 0 };
+  // splash: the logo mark shows briefly (CSS fades it in), then the screen fades into the page
+  var seen = document.documentElement.classList.contains("seen");
   if (seen || !L) { if (L) L.remove(); hero(); }
-  else gsap.timeline()
-    .to(load, { v: 100, duration: 1, ease: "power2.inOut", onUpdate: function () { L.style.setProperty("--p", load.v / 100); pct.textContent = Math.round(load.v); } })
-    .to(".sp-in", { y: -40, opacity: 0, duration: .3, ease: "power2.in" }, "+=.05")
-    .to(L, { yPercent: -115, duration: .7, ease: "power4.inOut", onStart: hero, onComplete: function () { L.remove(); } }, "-=.1");
+  else gsap.to(L, { opacity: 0, duration: .45, delay: .7, ease: "power2.inOut", onStart: hero, onComplete: function () { L.remove(); } });
 
   $(".px").forEach(function (el) { gsap.to(el, { yPercent: +el.dataset.speed, ease: "none", scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: .7 } }); });
   if (PIN) ["#how", ".value", "#services", "#industry", "#sectors", "#insights", "#partnerships"].forEach(function (q) { var s = $(q)[0]; if (s) $("[data-r]", s).forEach(function (e) { e.removeAttribute("data-r"); }); });

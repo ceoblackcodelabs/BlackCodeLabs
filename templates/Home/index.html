@@ -50,16 +50,7 @@
 setTimeout(function(){document.documentElement.classList.add("dq-ready")},6000);
 try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("seen");else sessionStorage.setItem("splash","1")}catch(e){}</script>
 <div id="loader" role="status" aria-label="Loading BlackCodeLabs">
- <div class="sp-in">
-  <div class="sp-emblem">
-   <svg class="sp-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="sp-orbit" cx="60" cy="60" r="58"/><circle class="sp-track" cx="60" cy="60" r="52"/><circle class="sp-fill" cx="60" cy="60" r="52" pathLength="1"/></svg>
-   <span class="sp-disc"><b class="sp-mono">B<em>C</em>L</b></span>
-  </div>
-  <p class="sp-name">Black<em>Code</em>Labs</p>
-  <p class="sp-sub">Software studio, Nairobi</p>
-  <p class="sp-count" aria-hidden="true"><b class="sp-pct">0</b>%</p>
- </div>
- <svg class="sp-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1200 120 960 120 720 70S240 20 0 90Z"/></svg>
+ <img class="sp-logo" src="{% static 'assets/images/logo-mark.png' %}" alt="" width="320" height="320">
 </div>
 <div class="prog" aria-hidden="true"></div>
 

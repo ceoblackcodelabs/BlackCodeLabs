@@ -15,26 +15,9 @@
 .dq .dbtn.dark{background:var(--ink);color:var(--bone);border-color:var(--ink)}
 .dq .dbtn.sm{padding:.6em 1.3em;font-size:.9rem}
 html.seen #loader{display:none}
-.dq #loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;background:radial-gradient(80% 60% at 50% 42%,#2a0f0c 0,var(--ink) 75%)}
-.dq .sp-in{display:grid;justify-items:center;text-align:center;padding:0 24px}
-.dq .sp-emblem{position:relative;width:clamp(200px,32vmin,264px);aspect-ratio:1;margin-bottom:30px;animation:dq-sp-pop .8s cubic-bezier(.22,1,.36,1) both}
-.dq .sp-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
-.dq .sp-orbit{stroke:rgba(255,148,132,.35);stroke-width:.6;stroke-dasharray:1 7;transform-origin:center;animation:dq-sp-spin 18s linear infinite}
-.dq .sp-track{stroke:rgba(255,255,255,.1);stroke-width:2}
-.dq .sp-fill{stroke:#e7a53a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));transform:rotate(-90deg);transform-origin:center;filter:drop-shadow(0 0 4px rgba(224,180,76,.7))}
-.dq .sp-disc{position:absolute;inset:11%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff 0,#eef7fc 60%,#cfe6f3 100%);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 70px rgba(231,76,60,.28)}
-.dq .sp-disc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-100%);animation:dq-sp-shine 1.9s .45s ease-in-out infinite}
-.dq #loader .splash-mark{position:absolute;left:50%;top:50%;height:70%;width:auto;max-width:none;transform:translate(-54.2%,-50%)}
-.dq .sp-name{font:700 clamp(1.7rem,6vw,2.5rem)/1.1 var(--font-d);letter-spacing:-.02em;animation:dq-sp-rise .7s .2s cubic-bezier(.22,1,.36,1) both}
-.dq .sp-sub{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e7a53a;animation:dq-sp-rise .7s .32s cubic-bezier(.22,1,.36,1) both}
-.dq .sp-sub::before,.dq .sp-sub::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
-.dq .sp-count{margin-top:26px;font:300 .95rem var(--font-d);color:var(--sky2);font-variant-numeric:tabular-nums}
-.dq .sp-count b{font-weight:600}
-.dq .sp-wave{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:12vh;fill:var(--ink);pointer-events:none}
+.dq #loader{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;background:#050505}
+.dq .sp-logo{width:clamp(88px,18vmin,140px);height:auto;animation:dq-sp-pop .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes dq-sp-pop{from{opacity:0;scale:.82}}
-@keyframes dq-sp-rise{from{opacity:0;translate:0 16px}}
-@keyframes dq-sp-spin{to{rotate:360deg}}
-@keyframes dq-sp-shine{55%,100%{transform:translateX(100%)}}
 .dq .hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:flex-end;padding-bottom:18vh;background:radial-gradient(120% 80% at 70% 0%,#1a0c0a 0,var(--ink) 60%)}
 @keyframes dq-breathe{50%{opacity:.55;transform:scale(1.08)}}
 .dq .hero-in{position:relative;z-index:3}
@@ -770,10 +753,6 @@ html,body{overflow-x:clip}
 .dq .dbtn.white{color:#050505}.dq .dbtn.white:hover{background:var(--sky2);border-color:var(--sky2)}
 .dq .dbtn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(231,76,60,.35)}
 /* loader */
-.dq .sp-disc{background:radial-gradient(circle at 50% 35%,#fff 0,#f4eeea 60%,#e1d3cd 100%);display:grid;place-items:center}
-.dq .sp-mono{font:900 clamp(2.4rem,9vmin,3.4rem) var(--font-d);letter-spacing:-.04em;color:#1a0907;position:relative;z-index:1}.dq .sp-mono em{color:#c0392b;font-style:italic}
-.dq .sp-name{color:#fff}.dq .sp-name em{color:var(--sky);font-style:italic}
-.dq .sp-fill{stroke:#e74c3c;filter:drop-shadow(0 0 4px rgba(231,76,60,.7))}.dq .sp-sub{color:var(--sky2)}.dq .sp-wave{fill:var(--ink)}
 /* hero card + deck badges */
 .dq .av{color:#fff}.dq .dsum{color:#1a0907}
 .dq .fp,.dq .orbs span{display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#c0392b,#2a0f0c)}
