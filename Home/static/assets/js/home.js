@@ -22,14 +22,14 @@
       var N = innerWidth < 700 ? 1200 : 2400, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
       for (var i = 0; i < N; i++) {
         pos[i * 3] = (Math.random() - .5) * 130; pos[i * 3 + 1] = (Math.random() - .5) * 130; pos[i * 3 + 2] = (Math.random() - .5) * 130;
-        var t = Math.random(); col[i * 3] = t > .6 ? .75 : .12; col[i * 3 + 1] = .07; col[i * 3 + 2] = .07;
+        var t = Math.random(); col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = t > .6 ? .75 : .3;
       }
       var g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
       S.add(new THREE.Points(g, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .6 })));
-      var ico = new THREE.Mesh(new THREE.IcosahedronGeometry(8, 1), new THREE.MeshBasicMaterial({ color: 0xe74c3c, wireframe: true, transparent: true, opacity: .42 }));
+      var ico = new THREE.Mesh(new THREE.IcosahedronGeometry(8, 1), new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: .42 }));
       S.add(ico);
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(13, .35, 8, 70), new THREE.MeshBasicMaterial({ color: 0xc0392b, wireframe: true, transparent: true, opacity: .38 }));
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(13, .35, 8, 70), new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: .38 }));
       ring.rotation.x = Math.PI / 2.5; S.add(ring);
       var mx = 0, my = 0, t = 0, live = true;
       function size() { var w = hero.clientWidth, h = hero.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); }

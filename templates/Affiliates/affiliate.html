@@ -136,7 +136,7 @@
   transition: all .4s var(--ease);
 }
 .step-card:hover {
-  border-color: rgba(192,57,43,.25);
+  border-color: rgba(255,255,255,.25);
   transform: translateY(-4px);
   box-shadow: 0 20px 40px rgba(0,0,0,.3);
 }
@@ -156,9 +156,9 @@
 }
 .step-card:hover .step-num {
   background: var(--accent);
-  color: #fff;
+  color:#050505;
   border-color: transparent;
-  box-shadow: 0 0 18px rgba(192,57,43,.4);
+  box-shadow: 0 0 18px rgba(255,255,255,.4);
 }
 .step-card h3 { font-family: var(--font-d); font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
 .step-card p { font-size: .83rem; color: var(--text2); line-height: 1.7; }
@@ -199,11 +199,11 @@
   border-radius: var(--r);
   transition: border-color .3s;
 }
-.earn-row:hover { border-color: rgba(192,57,43,.2); }
+.earn-row:hover { border-color: rgba(255,255,255,.2); }
 .earn-icon {
   width: 36px; height: 36px;
   background: var(--accent-g);
-  border: 1px solid rgba(192,57,43,.15);
+  border: 1px solid rgba(255,255,255,.15);
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -236,7 +236,7 @@
   border-radius: var(--r);
   transition: border-color .3s;
 }
-.redeem-row:hover { border-color: rgba(192,57,43,.2); }
+.redeem-row:hover { border-color: rgba(255,255,255,.2); }
 .redeem-top {
   display: flex;
   justify-content: space-between;
@@ -251,7 +251,7 @@
   letter-spacing: .06em;
   padding: .2rem .65rem;
   background: var(--accent-g);
-  border: 1px solid rgba(192,57,43,.2);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 20px;
   color: var(--accent);
   white-space: nowrap;
@@ -378,7 +378,7 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(to right, var(--accent), rgba(192,57,43,.2));
+  background: linear-gradient(to right, var(--accent), rgba(255,255,255,.2));
 }
 .reg-card-head {
   padding: 1.8rem 2.5rem;
@@ -437,8 +437,8 @@
 }
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: rgba(192,57,43,.5);
-  box-shadow: 0 0 0 3px rgba(192,57,43,.06);
+  border-color: rgba(255,255,255,.5);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.06);
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder { color: var(--text3); }
@@ -471,10 +471,10 @@
   transition: all .25s;
   user-select: none;
 }
-.ch-pill:hover { border-color: rgba(192,57,43,.3); color: var(--text2); }
+.ch-pill:hover { border-color: rgba(255,255,255,.3); color: var(--text2); }
 .ch-pill.on {
   background: var(--accent-g);
-  border-color: rgba(192,57,43,.4);
+  border-color: rgba(255,255,255,.4);
   color: var(--accent);
 }
 
@@ -503,7 +503,7 @@
 .custom-check.checked {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color:#050505;
 }
 .terms-row p { font-size: .78rem; color: var(--text2); line-height: 1.6; }
 .terms-row a { color: var(--accent); text-decoration: none; }
@@ -513,7 +513,7 @@
   width: 100%;
   padding: 1.05rem;
   background: var(--accent);
-  color: #fff;
+  color:#050505;
   border: none;
   border-radius: var(--r);
   font-family: var(--font-b);
@@ -529,7 +529,7 @@
 }
 .reg-submit:hover {
   background: var(--accent-h);
-  box-shadow: 0 0 24px rgba(192,57,43,.4);
+  box-shadow: 0 0 24px rgba(255,255,255,.4);
   transform: translateY(-1px);
 }
 .reg-submit .arrow { transition: transform .3s; }
@@ -957,9 +957,9 @@ footer {
     pos[i*3+2] = (Math.random() - .5) * 130;
     const t = Math.random();
     /* warm red / deep red mix */
-    col[i*3]   = t > .55 ? .75 : .18;
-    col[i*3+1] = t > .55 ? .22 : .04;
-    col[i*3+2] = t > .55 ? .17 : .04;
+    col[i*3]   = t > .55 ? .75 : .3;
+    col[i*3+1] = t > .55 ? .75 : .3;
+    col[i*3+2] = t > .55 ? .75 : .3;
   }
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -971,7 +971,7 @@ footer {
   /* Rotating wire ring */
   const rGeo  = new THREE.TorusGeometry(16, .45, 10, 100);
   const rMesh = new THREE.Mesh(rGeo,
-    new THREE.MeshBasicMaterial({ color: 0xc0392b, wireframe: true, transparent: true, opacity: .4 })
+    new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: .4 })
   );
   rMesh.rotation.x = 1.15;
   scene.add(rMesh);
@@ -979,7 +979,7 @@ footer {
   /* Floating icosahedron */
   const iGeo  = new THREE.IcosahedronGeometry(7, 1);
   const iMesh = new THREE.Mesh(iGeo,
-    new THREE.MeshBasicMaterial({ color: 0xe74c3c, wireframe: true, transparent: true, opacity: .45 })
+    new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: .45 })
   );
   iMesh.position.set(-18, 5, -6);
   scene.add(iMesh);
@@ -987,7 +987,7 @@ footer {
   /* Second smaller one */
   const i2Geo  = new THREE.OctahedronGeometry(4, 0);
   const i2Mesh = new THREE.Mesh(i2Geo,
-    new THREE.MeshBasicMaterial({ color: 0xe74c3c, wireframe: true, transparent: true, opacity: .5 })
+    new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: .5 })
   );
   i2Mesh.position.set(20, -6, -3);
   scene.add(i2Mesh);
@@ -1053,7 +1053,7 @@ function registerAffiliate() {
   if (!agreed) {
     const check = document.getElementById('termsCheck');
     check.style.borderColor = 'var(--accent)';
-    check.style.boxShadow   = '0 0 0 3px rgba(192,57,43,.15)';
+    check.style.boxShadow   = '0 0 0 3px rgba(255,255,255,.15)';
     setTimeout(() => { check.style.borderColor = ''; check.style.boxShadow = ''; }, 2000);
     errorEl.textContent = 'Please agree to the Affiliate Terms & Conditions.';
     errorEl.style.display = 'block';

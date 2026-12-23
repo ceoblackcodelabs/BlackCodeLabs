@@ -29,8 +29,8 @@
 .info-body{font-size:.87rem;color:var(--text2);line-height:1.85;margin-bottom:2rem}
 .info-cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.8rem}
 .info-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem;display:flex;align-items:flex-start;gap:.8rem;transition:border-color .3s}
-.info-card:hover{border-color:rgba(192,57,43,.25)}
-.info-ic{width:36px;height:36px;background:var(--accent-g);border:1px solid rgba(192,57,43,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.info-card:hover{border-color:rgba(255,255,255,.25)}
+.info-ic{width:36px;height:36px;background:var(--accent-g);border:1px solid rgba(255,255,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
 .info-card h4{font-family:var(--font-d);font-size:.82rem;font-weight:700;margin-bottom:.15rem}
 .info-card p,.info-card a{font-size:.75rem;color:var(--text2);font-family:var(--font-m);text-decoration:none;transition:color .3s;display:block;word-break:break-all}
 .info-card a:hover{color:var(--accent)}
@@ -56,12 +56,12 @@
 .form-gap{margin-bottom:.9rem}
 .budget-wrap{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
 .b-pill{font-family:var(--font-m);font-size:.65rem;letter-spacing:.06em;padding:.35rem .8rem;border:1px solid var(--border);border-radius:20px;color:var(--text3);cursor:pointer;transition:all .22s;user-select:none}
-.b-pill:hover{border-color:rgba(192,57,43,.3);color:var(--text2)}
-.b-pill.on{background:var(--accent-g);border-color:rgba(192,57,43,.4);color:var(--accent)}
+.b-pill:hover{border-color:rgba(255,255,255,.3);color:var(--text2)}
+.b-pill.on{background:var(--accent-g);border-color:rgba(255,255,255,.4);color:var(--accent)}
 .form-footer{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid var(--border)}
 .form-note{font-size:.7rem;color:var(--text3);font-family:var(--font-m);line-height:1.5}
-.submit-btn{width:100%;padding:.95rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-family:var(--font-b);font-size:.87rem;font-weight:500;cursor:pointer;transition:all .3s var(--ease);display:flex;align-items:center;justify-content:center;gap:.5rem}
-.submit-btn:hover{background:var(--accent-h);box-shadow:0 0 20px rgba(192,57,43,.35);transform:translateY(-1px)}
+.submit-btn{width:100%;padding:.95rem;background:var(--accent);color:#050505;border:none;border-radius:var(--r);font-family:var(--font-b);font-size:.87rem;font-weight:500;cursor:pointer;transition:all .3s var(--ease);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.submit-btn:hover{background:var(--accent-h);box-shadow:0 0 20px rgba(255,255,255,.35);transform:translateY(-1px)}
 .btn-arr{transition:transform .3s}
 .submit-btn:hover .btn-arr{transform:translateX(4px)}
 #success-state{display:none;padding:3rem 1.5rem;text-align:center}
@@ -93,8 +93,8 @@
 .map-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;height:240px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #map-canvas{position:absolute;inset:0}
 .map-pin{position:relative;z-index:2;text-align:center}
-.map-pin .pin{width:14px;height:14px;background:var(--accent);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 auto .8rem;box-shadow:0 0 14px rgba(192,57,43,.6);animation:pp 2s ease infinite}
-@keyframes pp{0%,100%{box-shadow:0 0 8px rgba(192,57,43,.4)}50%{box-shadow:0 0 20px rgba(192,57,43,.8)}}
+.map-pin .pin{width:14px;height:14px;background:var(--accent);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 auto .8rem;box-shadow:0 0 14px rgba(255,255,255,.6);animation:pp 2s ease infinite}
+@keyframes pp{0%,100%{box-shadow:0 0 8px rgba(255,255,255,.4)}50%{box-shadow:0 0 20px rgba(255,255,255,.8)}}
 .map-pin p{font-family:var(--font-m);font-size:.68rem;color:var(--text2);letter-spacing:.06em;line-height:1.5}
 
 @media(min-width:640px){.form-row-2{grid-template-columns:1fr 1fr}.info-cards{grid-template-columns:1fr 1fr}.form-footer{flex-direction:row;align-items:center}}
@@ -210,11 +210,11 @@
   R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(c.parentElement.offsetWidth,c.parentElement.offsetHeight);
   const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,c.parentElement.offsetWidth/c.parentElement.offsetHeight,.1,200);C.position.z=36;
   const N=2000,pos=new Float32Array(N*3),col=new Float32Array(N*3);
-  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*130;pos[i*3+1]=(Math.random()-.5)*110;pos[i*3+2]=(Math.random()-.5)*120;const t=Math.random();col[i*3]=t>.6?.75:.1;col[i*3+1]=.07;col[i*3+2]=.07;}
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*130;pos[i*3+1]=(Math.random()-.5)*110;pos[i*3+2]=(Math.random()-.5)*120;const t=Math.random();col[i*3]=col[i*3+1]=col[i*3+2]=t>.6?.75:.3;}
   const pG=new THREE.BufferGeometry();pG.setAttribute('position',new THREE.BufferAttribute(pos,3));pG.setAttribute('color',new THREE.BufferAttribute(col,3));
   S.add(new THREE.Points(pG,new THREE.PointsMaterial({size:.2,vertexColors:true,transparent:true,opacity:.55})));
-  const rG=new THREE.TorusGeometry(11,.38,8,65);const rM=new THREE.Mesh(rG,new THREE.MeshBasicMaterial({color:0x8a1010,wireframe:true,transparent:true,opacity:.05}));rM.rotation.x=1.1;S.add(rM);
-  const bG=new THREE.IcosahedronGeometry(5,1);const bM=new THREE.Mesh(bG,new THREE.MeshBasicMaterial({color:0xc0392b,wireframe:true,transparent:true,opacity:.07}));bM.position.set(16,2,-4);S.add(bM);
+  const rG=new THREE.TorusGeometry(11,.38,8,65);const rM=new THREE.Mesh(rG,new THREE.MeshBasicMaterial({color:0x666666,wireframe:true,transparent:true,opacity:.05}));rM.rotation.x=1.1;S.add(rM);
+  const bG=new THREE.IcosahedronGeometry(5,1);const bM=new THREE.Mesh(bG,new THREE.MeshBasicMaterial({color:0xcccccc,wireframe:true,transparent:true,opacity:.07}));bM.position.set(16,2,-4);S.add(bM);
   let mx=0,my=0;document.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;},{passive:true});
   (function a(){requestAnimationFrame(a);rM.rotation.z+=.003;bM.rotation.y+=.005;C.position.x+=(mx*3-C.position.x)*.02;C.position.y+=(-my*2-C.position.y)*.02;R.render(S,C);})();
   addEventListener('resize',()=>{C.aspect=c.parentElement.offsetWidth/c.parentElement.offsetHeight;C.updateProjectionMatrix();R.setSize(c.parentElement.offsetWidth,c.parentElement.offsetHeight);});
@@ -227,13 +227,13 @@
   const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,c.parentElement.offsetWidth/c.parentElement.offsetHeight,.1,200);cam.position.z=24;
   const N=700,pts=[];for(let i=0;i<N;i++)pts.push((Math.random()-.5)*80,(Math.random()-.5)*50,(Math.random()-.5)*60);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-  s.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xc0392b,size:.16,transparent:true,opacity:.22})));
-  const gG=new THREE.SphereGeometry(7,14,10);const gM=new THREE.Mesh(gG,new THREE.MeshBasicMaterial({color:0x8a1010,wireframe:true,transparent:true,opacity:.07}));s.add(gM);
+  s.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xcccccc,size:.16,transparent:true,opacity:.22})));
+  const gG=new THREE.SphereGeometry(7,14,10);const gM=new THREE.Mesh(gG,new THREE.MeshBasicMaterial({color:0x666666,wireframe:true,transparent:true,opacity:.07}));s.add(gM);
   (function a(){requestAnimationFrame(a);gM.rotation.y+=.004;r.render(s,cam);})();
 })();
 document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
 document.querySelectorAll('input,textarea,select').forEach(el=>{
-  el.addEventListener('focus',()=>{const lb=el.closest('.form-group')?.querySelector('label');if(lb)lb.style.color='rgba(192,57,43,.7)';});
+  el.addEventListener('focus',()=>{const lb=el.closest('.form-group')?.querySelector('label');if(lb)lb.style.color='rgba(255,255,255,.7)';});
   el.addEventListener('blur',()=>{const lb=el.closest('.form-group')?.querySelector('label');if(lb)lb.style.color='';});
 });
 </script>

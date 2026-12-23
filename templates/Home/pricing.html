@@ -62,10 +62,10 @@
 .price-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:clamp(1.5rem,4vw,2.5rem);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
 .price-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:transparent;transition:background .4s}
 .price-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.price-card.featured{border-color:rgba(192,57,43,.22);background:var(--bg3)}
+.price-card.featured{border-color:rgba(255,255,255,.22);background:var(--bg3)}
 .price-card.featured::after{background:var(--accent)}
 .card-top{height:28px;margin-bottom:1rem;display:flex;align-items:center}
-.feat-badge{display:inline-block;font-family:var(--font-m);font-size:.6rem;padding:.22rem .65rem;background:var(--accent-g);color:var(--accent);border:1px solid rgba(192,57,43,.28);border-radius:20px;letter-spacing:.09em}
+.feat-badge{display:inline-block;font-family:var(--font-m);font-size:.6rem;padding:.22rem .65rem;background:var(--accent-g);color:var(--accent);border:1px solid rgba(255,255,255,.28);border-radius:20px;letter-spacing:.09em}
 .eyebrow{font-family:var(--font-m);font-size:.6rem;padding:.22rem .65rem;border:1px solid var(--border);border-radius:20px;color:var(--text3)}
 .custom-price{font-family:var(--font-d);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:900;line-height:1;margin-bottom:.3rem}
 .plan-name{font-family:var(--font-d);font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
@@ -99,10 +99,10 @@
 .feat-list li.dim{opacity:.35}
 .plan-btn{display:block;width:100%;padding:.9rem;text-align:center;font-family:var(--font-b);font-size:.84rem;font-weight:500;border-radius:var(--r);text-decoration:none;cursor:pointer;border:none;transition:all .3s var(--ease)}
 .pb-border{border:1px solid var(--border);background:transparent;color:var(--text)}
-.pb-border:hover{border-color:rgba(192,57,43,.4);color:var(--accent)}
-.pb-red{background:var(--accent);color:#fff}
-.pb-red:hover{background:var(--accent-h);box-shadow:0 0 20px rgba(192,57,43,.35)}
-.pb-ghost{border:1px solid rgba(192,57,43,.28);background:transparent;color:var(--accent)}
+.pb-border:hover{border-color:rgba(255,255,255,.4);color:var(--accent)}
+.pb-red{background:var(--accent);color:#050505}
+.pb-red:hover{background:var(--accent-h);box-shadow:0 0 20px rgba(255,255,255,.35)}
+.pb-ghost{border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--accent)}
 .pb-ghost:hover{background:var(--accent-g)}
 
 /* FAQ */
@@ -222,8 +222,8 @@
   const N=1600,pos=new Float32Array(N*3);
   for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*130;pos[i*3+1]=(Math.random()-.5)*90;pos[i*3+2]=(Math.random()-.5)*110;}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xe74c3c,size:.22,transparent:true,opacity:.65})));
-  const oG=new THREE.OctahedronGeometry(9,0);const oM=new THREE.Mesh(oG,new THREE.MeshBasicMaterial({color:0xe74c3c,wireframe:true,transparent:true,opacity:.4}));S.add(oM);
+  S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcccccc,size:.22,transparent:true,opacity:.65})));
+  const oG=new THREE.OctahedronGeometry(9,0);const oM=new THREE.Mesh(oG,new THREE.MeshBasicMaterial({color:0xcccccc,wireframe:true,transparent:true,opacity:.4}));S.add(oM);
   (function a(){requestAnimationFrame(a);oM.rotation.y+=.003;oM.rotation.x+=.002;R.render(S,C);})();
 })();
 
