@@ -902,3 +902,4 @@ html.dq-ready .dq .hero-scroll{animation:dq-fUp 1s var(--ease) 1s forwards}
 .dq .fp1{left:6%;top:12%}.dq .fp2{left:14%;top:72%}.dq .fp3{left:4%;top:44%}
 .dq .fp4{right:6%;top:14%}.dq .fp5{right:12%;top:72%}.dq .fp6{right:3%;top:44%}
 .dq .fp7{left:40%;top:6%}.dq .fp8{left:38%;top:84%}.dq .fp9,.dq .fp10{display:none}}
+.dq .fp.fpe{background:#047857;border-color:#34d399}

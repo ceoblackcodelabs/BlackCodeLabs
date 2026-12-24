@@ -16,3 +16,4 @@
 .cl .collab-logo-cell span{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:#050505}
 @media(max-width:768px){.cl .marquee-track>*{margin-right:10px}.cl .collab-logo-cell{width:132px;height:74px;padding:11px}.cl .collab-logo-cell span{font-size:11px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.cl .marquee{overflow-x:auto}}
+.cl .collab-logo-cell.emerald{background:#047857;border:1px solid #34d399}

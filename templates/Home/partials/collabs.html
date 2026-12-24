@@ -5,7 +5,7 @@
   </div>
   <div class="marquee" data-marquee>
     <div class="marquee-track">
-      {% for c in clients %}<a class="collab-logo-cell{% if c.slug == 'realty-boris' or c.slug == 'montaire-collection-property-management' %} dark{% endif %}" href="{{ c.url|default:'#' }}"{% if c.url %} target="_blank" rel="noopener"{% endif %} title="{{ c.title }}">{% if c.logo %}<img src="{{ c.logo }}" alt="{{ c.title }}" loading="lazy">{% else %}<span{% if c.slug == 'realty-boris' %} style="color:#fff"{% endif %}>{{ c.title }}</span>{% endif %}</a>
+      {% for c in clients %}<a class="collab-logo-cell{% if c.slug == 'realty-boris' %} emerald{% elif c.slug == 'montaire-collection-property-management' %} dark{% endif %}" href="{{ c.url|default:'#' }}"{% if c.url %} target="_blank" rel="noopener"{% endif %} title="{{ c.title }}">{% if c.logo %}<img src="{{ c.logo }}" alt="{{ c.title }}" loading="lazy">{% else %}<span{% if c.slug == 'realty-boris' %} style="color:#fff"{% endif %}>{{ c.title }}</span>{% endif %}</a>
       {% endfor %}
     </div>
   </div>
