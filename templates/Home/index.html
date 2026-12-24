@@ -109,12 +109,6 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
  <div class="capv">{% for t,d in capabilities %}<article class="cp glass{% if forloop.first %} on{% endif %}"><div class="vis big"><i></i><span class="bn">0{{ forloop.counter }}</span></div><h3>{{ t }}</h3><p>{{ d }}</p><div class="cpf"><a class="chip" href="{% url 'solutions' %}">See solutions &rarr;</a><span class="badge">0{{ forloop.counter }} &middot; {{ t }}</span></div></article>{% endfor %}</div></div></div></section>
 {% include "Home/partials/coverage.html" %}
 
-<section id="industry" class="sec dark2"><div class="wrap">
- <h2 data-r>{{ hc.INDUSTRY_TITLE }}</h2>
- <div class="grid2 mt lead"><p data-r>{{ hc.INDUSTRY_P1 }}</p><p data-r>{{ hc.INDUSTRY_P2 }}</p></div>
- <div class="band mt" data-r><i class="px" data-speed="-25"></i><span class="bandtxt" aria-hidden="true">Leads &rarr; Pipeline &rarr; Autopilot &rarr; Paid</span></div>
- <div class="grid3 mt">{% for t,d in hc.PILLARS %}<div class="val" data-r><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div></div></section>
-
 <section id="sectors" class="sec"><div class="wrap"><p class="eb" data-r>Industries</p><h2 data-r><b>Built for how you</b> <i>do business in Kenya.</i></h2>
  <div class="fan mt">{% for n in sectors %}<article class="fc"><div class="tile"><i class="orb"></i><div class="nt"><span class="ni">{{ n.svg }}</span><div><b>{{ n.name }}</b><small>{{ n.label|truncatechars:34 }}</small></div><p class="np"><span>&#10003;</span>AI ERP, pipeline and Autopilot</p></div></div>
   <div class="fh"><span class="ico">{{ n.svg }}</span><span class="num">{{ forloop.counter }}</span></div><div class="fb"><h3>{{ n.name }}</h3><p>{{ n.headline }}</p><a href="{% url 'industry_detail' n.slug %}" class="ex">Explore &rarr;</a></div></article>{% endfor %}</div>
