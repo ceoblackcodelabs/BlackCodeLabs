@@ -42,7 +42,7 @@
 </script>
 {% endblock structured_data %}
 
-{% block injectcss %}<link rel="stylesheet" href="{% static 'assets/css/home.css' %}"><link rel="stylesheet" href="{% static 'assets/css/collabs.css' %}">{% endblock injectcss %}
+{% block injectcss %}<link rel="stylesheet" href="{% static 'assets/css/home.css' %}">{% endblock injectcss %}
 
 {% block content %}
 <div class="dq">
@@ -114,7 +114,6 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
  <div class="ptl"><p class="eb" data-r>Work with us</p><h2 data-r><b>Partners who</b> <i>share your goals.</i></h2><p class="lead" data-r>Whether you need one website or a system that runs the whole company, there is a way to work together that fits your stage and budget.</p><a href="{% url 'contact' %}" class="dbtn white" data-r>Start a conversation &rarr;</a></div>
  <ol class="ptr">{% for t,d,url in hc.TRACKS %}<li><a href="{% url url %}" class="pt-row" data-r><span class="pn">0{{ forloop.counter }}</span><div><h3>{{ t }}</h3><p>{{ d }}</p></div><span class="pa">&#8599;</span></a></li>{% endfor %}</ol></div></section>
 
-{% include "Home/partials/collabs.html" %}
 
 {% if client_reviews %}<section id="stories" class="sec"><div class="wrap"><div class="hh"><div data-r><p class="eb">Client stories</p><h2><b>Trusted by</b> <i>builders.</i></h2></div></div>
  <div class="grid3 mt">{% for r in client_reviews|slice:":3" %}<figure class="card glass story" data-r><blockquote>&ldquo;{{ r.review_text|truncatechars:220 }}&rdquo;</blockquote><figcaption><b>{{ r.client_name }}</b><small>{{ r.client_position }}</small></figcaption></figure>{% endfor %}</div></div></section>{% endif %}
@@ -138,4 +137,4 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 {% endblock content %}
 
 {% block threejs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>{% endblock threejs %}
-{% block extra_js %}<script src="{% static 'assets/js/vendor/gsap.min.js' %}"></script><script src="{% static 'assets/js/vendor/ScrollTrigger.min.js' %}"></script><script src="{% static 'assets/js/home.js' %}"></script><script src="{% static 'assets/js/collabs.js' %}" defer></script>{% endblock extra_js %}
+{% block extra_js %}<script src="{% static 'assets/js/vendor/gsap.min.js' %}"></script><script src="{% static 'assets/js/vendor/ScrollTrigger.min.js' %}"></script><script src="{% static 'assets/js/home.js' %}"></script>{% endblock extra_js %}
