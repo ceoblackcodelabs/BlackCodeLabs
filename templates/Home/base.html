@@ -109,7 +109,7 @@
 </div>
 
 <nav>
-  <a href="{% url "home" %}" class="nav-logo">Black<em>Code</em>Labs</a>
+  <a href="{% url "home" %}" class="nav-logo"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
   <ul class="nav-links">
     <li><a href="{% url "home" %}" class="{% block nav_home_active %}{% endblock %}">Home</a></li>
     <li><a href="{% url "solutions" %}" class="{% block nav_solutions_active %}{% endblock %}">Solutions</a></li>
@@ -141,7 +141,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="{% url "home" %}" class="nav-logo">Black<em>Code</em>Labs</a>
+        <a href="{% url "home" %}" class="nav-logo"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
         <p>{{ SITE.footer_text }}</p>
         <div class="footer-socials">
           {# Edit in admin → Site settings. Empty boxes are hidden. #}
