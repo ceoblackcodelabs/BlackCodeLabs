@@ -117,6 +117,7 @@ class HomePageView(TemplateView):
 
         context.update(cached)
         context.update(_home_sections(cached["data_counters"], cached["tech_services"]))
+        context["clients"] = _clients()
         return context
 
 @method_decorator(cache_page(PAGE_CACHE_SECONDS), name='dispatch')
@@ -562,6 +563,15 @@ def _client_logo(slug):
         return ""
 
 
+def _clients(projects=None):
+    """Client logo tiles for the auto-scrolling strip (logos first, then plain names)."""
+    projects = projects if projects is not None else PortfolioProject.objects.filter(is_active=True)
+    clients = [{"name": p.client_name or p.title, "title": p.title, "url": p.project_url, "slug": p.slug,
+                "logo": _client_logo(p.slug)} for p in projects]
+    clients.sort(key=lambda c: not c["logo"])
+    return clients
+
+
 class SocialsPageView(TemplateView):
     template_name = "Home/socials.html"
 
@@ -573,9 +583,7 @@ class SocialsPageView(TemplateView):
                  "category": p.get_category_display(), "url": p.project_url,
                  "image": p.cover_image.url if p.cover_image else p.cover_image_url}
                 for i, p in enumerate(projects, 1)]
-        clients = [{"name": p.client_name or p.title, "title": p.title, "url": p.project_url, "slug": p.slug,
-                    "logo": _client_logo(p.slug)} for p in projects]
-        clients.sort(key=lambda c: not c["logo"])  # logos first
+        clients = _clients(projects)
 
         hero_taglines = ["Full-Stack Development.", "Penetration Testing.", "AI-Powered ERP Systems.",
                          "Websites, Apps & Automation.", "Outside the herd, inside the code."]

@@ -1,0 +1,18 @@
+/* "Our collabs": auto-scrolling client logos (home page). Same look as /socials/. */
+.cl{padding:clamp(56px,8vw,110px) 0;background:#111;overflow:clip}
+.cl-head{width:min(1192px,calc(100% - 40px));margin:0 auto}
+.cl-label{display:block;margin-bottom:16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:#6a6a6a}
+.cl-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(44px,8vw,110px);line-height:.9;letter-spacing:3px;color:#fff}
+.cl-title span{-webkit-text-stroke:1px rgba(255,255,255,.25);color:transparent}
+.cl .marquee{overflow:hidden;margin-top:clamp(32px,5vw,60px)}
+.cl .marquee-track{display:flex;width:max-content;align-items:stretch}
+.cl .marquee-track>*{margin-right:14px}
+.cl .marquee.running .marquee-track{animation:cl-marquee var(--time,30s) linear infinite}
+.cl .marquee:hover .marquee-track,.cl .marquee.held .marquee-track{animation-play-state:paused}
+@keyframes cl-marquee{to{transform:translateX(-50%)}}
+.cl .collab-logo-cell{flex-shrink:0;width:230px;height:120px;padding:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f6f5f0;text-decoration:none}
+.cl .collab-logo-cell.dark{background:#101010;border:1px solid #2a2a2a}
+.cl .collab-logo-cell img{width:100%;height:100%;object-fit:contain}
+.cl .collab-logo-cell span{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:#050505}
+@media(max-width:768px){.cl .marquee-track>*{margin-right:10px}.cl .collab-logo-cell{width:132px;height:74px;padding:11px}.cl .collab-logo-cell span{font-size:11px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.cl .marquee{overflow-x:auto}}
