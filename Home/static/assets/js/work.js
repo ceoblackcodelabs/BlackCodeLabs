@@ -23,3 +23,14 @@
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); auto(); }); });
   show(0); auto();
 })();
+
+/* the card row: repeat the cards so the loop never shows a gap, then let CSS slide it */
+(function () {
+  var reel = document.querySelector('[data-reel]'); if (!reel || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var track = reel.firstElementChild, items = [].slice.call(track.children);
+  function copy() { items.forEach(function (c) { var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.tabIndex = -1; track.appendChild(n); }); }
+  var guard = 0; copy(); while (track.scrollWidth < innerWidth * 2.2 && guard++ < 8) copy();
+  // keep the two halves identical: an even number of full sets
+  var sets = Math.round(track.children.length / items.length); if (sets % 2) copy();
+  reel.style.setProperty('--time', (track.scrollWidth / 2 / 45) + 's'); reel.classList.add('running');
+})();

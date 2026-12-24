@@ -95,6 +95,18 @@
       </div>
     </div>
   </div>
+  <div class="wk-reel" data-reel aria-label="All projects">
+    <div class="wk-reel-track">
+      {% for project in projects %}
+      <a href="{{ project.get_absolute_url }}" class="wk-card">
+        <span class="wk-card-img"><img src="{{ project.cover }}" alt="{{ project.title }}" loading="lazy"></span>
+        <span class="wk-card-cat">{{ project.get_category_display }}</span>
+        <b>{{ project.title }}</b>
+        <span class="wk-card-sum">{{ project.summary }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 {% else %}
 <p style="text-align:center;color:var(--text2);padding:4rem 5vw">No projects in this category yet — check back soon.</p>
