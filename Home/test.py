@@ -37,7 +37,7 @@ def test_email_config(request):
         send_mail(
             subject='Test Email from BlackCodeLabs',
             message='This is a test email to check configuration.',
-            from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'test@blackcodelabs.com'),
+            from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'test@blackcodelab.com'),
             recipient_list=['test@example.com'],
             fail_silently=True,
         )

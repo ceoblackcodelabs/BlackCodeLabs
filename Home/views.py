@@ -336,7 +336,7 @@ def send_contact_notification(inquiry):
             return
 
         # Determine sender
-        sender_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@blackcodelabs.com')
+        sender_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@blackcodelab.com')
 
         logger.info(f"Attempting to send notification email to: {recipient_email}")
 
@@ -381,7 +381,7 @@ def send_auto_response(inquiry):
 
     try:
         # Determine sender
-        sender_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@blackcodelabs.com')
+        sender_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@blackcodelab.com')
 
         logger.info(f"Attempting to send auto-response to user: {inquiry.email}")
 

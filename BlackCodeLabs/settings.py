@@ -295,11 +295,11 @@ from decouple import config
 
 # EMAIL CONFIGURATION FOR TESTING PURPOSES
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # For development - emails print to console
-DEFAULT_FROM_EMAIL = 'noreply@blackcodelabs.com'
-CONTACT_NOTIFICATION_EMAIL = 'sales@blackcodelabs.com'
+DEFAULT_FROM_EMAIL = 'noreply@blackcodelab.com'
+CONTACT_NOTIFICATION_EMAIL = 'sales@blackcodelab.com'
 
 
-CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'https://blackcodelabs.com', 'https://www.blackcodelabs.com']
+CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'https://blackcodelab.com', 'https://www.blackcodelab.com']
 
 # ---------------------------------------------------------------------------
 # TELEGRAM NOTIFICATIONS
@@ -323,7 +323,7 @@ TELEGRAM_CHAT_ID = config('TELEGRAM_CHAT_ID', default='')
 # ---------------------------------------------------------------------------
 # SEO / SITE IDENTITY
 # NOTE: ALLOWED_HOSTS above lists "blackcodelab.com" (no "s") in a few entries
-# while emails/CSRF use "blackcodelabs.com". Confirm the real domain and make
+# (domain is blackcodelab.com everywhere now). Confirm the real domain and make
 # ALLOWED_HOSTS consistent before going live — canonical URLs, the sitemap and
 # structured data below all use SITE_DOMAIN.
 SITE_DOMAIN = config('SITE_DOMAIN', default='blackcodelab.com')
