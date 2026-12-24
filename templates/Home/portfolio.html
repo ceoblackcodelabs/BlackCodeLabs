@@ -7,6 +7,7 @@
 {% block nav_portfolio_active %}active{% endblock %}
 
 {% block injectcss %}
+<link rel="stylesheet" href="{% static "assets/css/work.css" %}">
 <style>
 .page-hero{position:relative;padding:calc(var(--nav-h) + 3.5rem) 5vw 3rem;text-align:center;overflow:hidden;min-height:40svh;display:flex;align-items:center;justify-content:center}
 #pf-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -68,24 +69,36 @@
   </div>
 </div>
 
-<div class="pf-grid">
-  {% for project in projects %}
-  <a href="{{ project.get_absolute_url }}" class="pf-card reveal" data-delay="{{ forloop.counter0 }}0">
-    <div class="pf-thumb"><img src="{{ project.cover }}" alt="{{ project.title }}" loading="lazy"/></div>
-    <div class="pf-body">
-      <span class="pf-cat">{{ project.get_category_display }}</span>
-      <div class="pf-title">{{ project.title }}</div>
-      <p class="pf-summary">{{ project.summary }}</p>
-      <div class="pf-meta">
-        <span>{{ project.client_name|default:"BlackCodeLabs" }}</span>
-        {% if project.completed_year %}<span>{{ project.completed_year }}</span>{% endif %}
+{% if projects %}
+<section class="wk" id="work">
+  <div class="wk-head">
+    <span class="wk-label">Portfolio</span>
+    <h2 class="wk-title">OUR <span>WORK</span></h2>
+  </div>
+  <div class="wk-grid">
+    <div class="wk-tabs" role="tablist" aria-label="Projects">
+      {% for project in projects %}
+      <button type="button" class="wk-tab{% if forloop.first %} active{% endif %}" role="tab" data-title="{{ project.title }}" data-url="{{ project.project_url }}" data-more="{{ project.get_absolute_url }}">
+        <span class="wk-row"><span class="wk-num">{{ forloop.counter|stringformat:"02d" }}</span><span class="wk-name">{{ project.title }}</span><span class="wk-arrow">›</span></span>
+        <span class="wk-body"><span class="wk-desc" style="display:block">{{ project.summary }}<small>{{ project.get_category_display }}{% if project.completed_year %} · {{ project.completed_year }}{% endif %}</small></span></span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="wk-panel">
+      <div class="wk-frame">
+        {% for project in projects %}<img src="{{ project.cover }}" alt="{{ project.title }}" {% if not forloop.first %}loading="lazy"{% endif %}{% if forloop.first %} class="active"{% endif %}>{% endfor %}
+        <div class="wk-bar"></div>
+      </div>
+      <div class="wk-caption">
+        <b>{{ projects.0.title }}</b>
+        <span class="wk-links"><a data-more href="{{ projects.0.get_absolute_url }}">Case study</a><a data-site href="{{ projects.0.project_url }}" target="_blank" rel="noopener">Visit site &rarr;</a></span>
       </div>
     </div>
-  </a>
-  {% empty %}
-  <p style="grid-column:1/-1;text-align:center;color:var(--text2)">No projects in this category yet — check back soon.</p>
-  {% endfor %}
-</div>
+  </div>
+</section>
+{% else %}
+<p style="text-align:center;color:var(--text2);padding:4rem 5vw">No projects in this category yet — check back soon.</p>
+{% endif %}
 
 {% if is_paginated %}
 <div class="pagination-row">
@@ -105,6 +118,7 @@
 {% block threejs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>{% endblock threejs %}
 {% block extra_js %}
 <script src="{% static "assets/js/filter-sheet.js" %}" defer></script>
+<script src="{% static "assets/js/work.js" %}" defer></script>
 <script>
 (function(){
   const c=document.getElementById('pf-canvas');

@@ -1,0 +1,49 @@
+/* "Our work" viewer: project list on the left, full screenshot on the right. Used on /portfolio/. */
+.wk{padding:clamp(56px,8vw,110px) 0 clamp(48px,7vw,90px);background:#0e0e0e;overflow:clip}
+.wk-head{width:min(1400px,calc(100% - 80px));margin:0 auto 56px}
+.wk-label{display:block;margin-bottom:16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:#555}
+.wk-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(44px,8vw,110px);line-height:.9;letter-spacing:3px;color:#fff}
+.wk-title span{-webkit-text-stroke:1px rgba(255,255,255,.25);color:transparent}
+.wk-grid{width:min(1400px,calc(100% - 80px));margin:0 auto;display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid #2a2a2a;align-items:start}
+.wk-tabs{border-right:1px solid #2a2a2a;display:flex;flex-direction:column;max-height:640px;overflow-y:auto;scrollbar-width:thin}
+.wk-tab{position:relative;padding:22px 32px;border-bottom:1px solid #2a2a2a;cursor:pointer;transition:background .3s;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font-family:"Barlow",sans-serif;width:100%}
+.wk-tab:last-child{border-bottom:0}
+.wk-tab::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:#fff;transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.wk-tab.active{background:#141414}
+.wk-tab.active::before{transform:scaleY(1)}
+.wk-row{display:flex;width:100%;align-items:center;gap:18px}
+.wk-num{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;color:#2a2a2a;width:46px;flex-shrink:0;transition:color .3s}
+.wk-tab.active .wk-num{color:#fff}
+.wk-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#aaa;transition:color .3s}
+.wk-tab.active .wk-name{color:#fff}
+.wk-arrow{margin-left:auto;font-size:18px;color:#2a2a2a;transition:all .4s}
+.wk-tab.active .wk-arrow{color:#fff;transform:rotate(90deg)}
+.wk-body{display:block;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.wk-tab.active .wk-body{max-height:280px}
+.wk-desc{display:block;padding:14px 0 4px 64px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:300;line-height:1.8;color:#aaa}
+.wk-desc small{display:block;margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#6a6a6a}
+.wk-panel{position:sticky;top:90px;min-width:0;background:#141414}
+.wk-frame{position:relative;width:100%;aspect-ratio:1200/630;overflow:hidden;background:#000;transition:aspect-ratio .4s ease}
+.wk-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease}
+.wk-frame img.active{opacity:1}
+.wk-bar{position:absolute;left:0;bottom:0;height:2px;background:#fff;width:0;transition:width .5s ease}
+.wk-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:20px 24px}
+.wk-caption b{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.4vw,28px);font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.wk-links{display:flex;gap:10px;flex-wrap:wrap}
+.wk-links a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);padding:9px 18px;text-decoration:none;background:rgba(8,8,8,.6);transition:all .25s}
+.wk-links a:hover{background:#fff;color:#050505}
+.wk-links a[hidden]{display:none}
+@media(max-width:1024px){
+  .wk-grid{display:flex;flex-direction:column}
+  .wk-panel{order:-1;top:62px;z-index:5;border-bottom:1px solid #2a2a2a}
+  .wk-tabs{border-right:0;max-height:none}
+  .wk-caption{padding:12px 16px}
+}
+@media(max-width:768px){
+  .wk-head,.wk-grid{width:calc(100% - 32px)}
+  .wk-head{margin-bottom:32px}
+  .wk-tab{padding:18px 18px}
+  .wk-name{font-size:16px;letter-spacing:2px}
+  .wk-desc{padding-left:0}
+  .wk-num{font-size:30px;width:38px}
+}
