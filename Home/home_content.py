@@ -30,7 +30,7 @@ METRICS = [  # (label, headline, description, icons for the three orbs)
     ("AI-powered", "ERP with Autopilot", "Lead pipeline, Competitor Watch and an Autopilot that follows up, sends proposals and prompts payment.",
      ("grid", "zap", "trending")),
 ]
-DECK_WORD = "BUILT FOR AFRICA"
+DECK_WORD = "OUR COLLABS"
 DECK_ICONS = ["layout", "smartphone", "lock", "zap", "search", "link", "trending"]
 
 POSITIONING = ("We pair senior engineering with the way Kenyan businesses actually sell and operate: WhatsApp, M-Pesa and a "
