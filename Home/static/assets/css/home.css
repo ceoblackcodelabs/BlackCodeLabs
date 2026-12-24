@@ -876,3 +876,29 @@ html.dq-ready .dq .hero-scroll{animation:dq-fUp 1s var(--ease) 1s forwards}
 .dq .btn-red,.dq .btn-red:hover{color:#050505}
 .dq .hero-h1{font-weight:400;letter-spacing:.02em;line-height:.95;font-size:clamp(3.4rem,11vw,8rem)}
 .dq .hero-h1 em{font-style:normal;color:#8f8f8f}
+
+/* collabs popup: logo bubbles replace the card deck */
+.dq .deck,.dq section.deck{height:100vh}
+.dq .fpop{z-index:3;pointer-events:none}
+.dq .fp{pointer-events:auto;background:#fff;border-color:rgba(255,255,255,.55);padding:0;aspect-ratio:1;text-decoration:none}
+.dq .fp.fpd{background:#101010;border-color:#3a3a3a}
+.dq .fp img{display:block;width:66%;height:66%;object-fit:contain}
+.dq .fp1{left:11%;top:16%;width:clamp(78px,9vw,140px)}
+.dq .fp2{left:24%;top:68%;width:clamp(70px,8vw,124px)}
+.dq .fp3{left:6%;top:46%;width:clamp(64px,7vw,110px)}
+.dq .fp4{right:11%;top:18%;width:clamp(74px,8.6vw,132px)}
+.dq .fp5{right:22%;top:68%;width:clamp(70px,8vw,120px)}
+.dq .fp6{right:5%;top:46%;width:clamp(62px,6.6vw,104px)}
+.dq .fp7{left:44%;top:10%;width:clamp(58px,6vw,92px)}
+.dq .fp8{left:42%;top:78%;width:clamp(56px,5.6vw,88px);animation-delay:-3.6s}
+.dq .fp9{left:20%;top:30%;width:clamp(50px,5vw,80px);animation-delay:-1.8s}
+.dq .fp10{right:20%;top:32%;width:clamp(50px,5vw,80px);animation-delay:-4.4s}
+.dq .fp11,.dq .fp12{display:none}
+.dq .deck-mid{position:relative;z-index:2;text-align:center;pointer-events:none}
+.dq .deck-mid .cl-label{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin:0 0 .6rem}
+.dq .deck-mid h2{font-size:clamp(2.6rem,8vw,6rem);margin:0;line-height:.95}
+.dq .deck-mid h2 span{color:transparent;-webkit-text-stroke:1.5px #fff}
+@media(max-width:700px){.dq .fp4,.dq .fp5,.dq .fp6,.dq .fp7,.dq .fp8{display:grid}
+.dq .fp1{left:6%;top:12%}.dq .fp2{left:14%;top:72%}.dq .fp3{left:4%;top:44%}
+.dq .fp4{right:6%;top:14%}.dq .fp5{right:12%;top:72%}.dq .fp6{right:3%;top:44%}
+.dq .fp7{left:40%;top:6%}.dq .fp8{left:38%;top:84%}.dq .fp9,.dq .fp10{display:none}}

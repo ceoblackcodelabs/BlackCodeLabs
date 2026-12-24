@@ -81,11 +81,8 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
  <ol class="tl mt" style="--n:{{ hc.STEPS|length }}">{% for t,d in hc.STEPS %}<li data-r><span class="dot">0{{ forloop.counter }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}<i class="fill"></i></ol></div></section>
 
 <section class="deck" id="deck"><div class="stick"><svg class="deck-shade" aria-hidden="true" focusable="false"><defs><mask id="deck-window-mask" class="deck-window-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><text class="mega" x="0" y="50%" dominant-baseline="middle" fill="#000">{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;</text></mask></defs><rect width="100%" height="100%" fill="#050505" fill-opacity="1" mask="url(#deck-window-mask)"/></svg>
- <div class="fpop" aria-hidden="true">{% for s in deck_icons %}<div class="fp fp{{ forloop.counter }}">{{ s }}</div>{% endfor %}</div>
- <div class="stack" tabindex="0" aria-label="Studio highlights. Click to cycle.">{% for t,v,d,icons in metrics %}<div class="mc"><span class="mn">0{{ forloop.counter }}</span><div class="mt2"><small>{{ t }}</small><b>{{ v }}</b><p>{{ d }}</p></div>
-  <div class="orbs" aria-hidden="true">{% for i in icons %}<span>{{ i }}</span>{% endfor %}</div></div>{% endfor %}</div>
- <div class="sdots" aria-hidden="true">{% for m in metrics %}<span></span>{% endfor %}</div>
- <p class="hint">Scroll or click the cards</p></div></section>
+ <div class="fpop">{% for c in clients %}{% if c.logo and forloop.counter0 < 12 %}<a class="fp fp{{ forloop.counter }}{% if c.slug == 'realty-boris' or c.slug == 'montaire-collection-property-management' %} fpd{% endif %}" href="{{ c.url|default:'#' }}"{% if c.url %} target="_blank" rel="noopener"{% endif %} title="{{ c.title }}"><img src="{{ c.logo }}" alt="{{ c.title }}" loading="lazy"></a>{% endif %}{% endfor %}</div>
+ <div class="deck-mid"><p class="cl-label">Clients</p><h2>OUR <span>COLLABS</span></h2></div></div></section>
 <section class="position"><p class="wrap big" id="pos">{{ hc.POSITIONING }}</p></section>
 
 <section id="about" class="sec"><div class="wrap">

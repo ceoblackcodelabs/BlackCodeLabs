@@ -207,6 +207,12 @@
       .to(o, { f: n - 1, duration: K, ease: "none", onUpdate: function () { render(o.f); } }).to({}, { duration: 1 - K });
     stackEl.onclick = function () { var st = dtl.scrollTrigger, nx = Math.round(o.f) + 1, idx = nx > n - 1 ? 0 : nx, y = st.start + (idx / (n - 1)) * K * (st.end - st.start); scrollTo({ top: y, behavior: "smooth" }); };
   }
+  // collabs popup: logo bubbles pop in when the section arrives
+  if ($(".deck .fp")[0]) {
+    gsap.set(".dq .fp", { scale: 0, opacity: 0 });
+    var fpop = function (v) { gsap.to(".dq .fp", { scale: v, opacity: v, duration: v ? .8 : .35, ease: v ? "back.out(1.9)" : "power2.in", stagger: { each: .09, from: v ? "start" : "end" }, overwrite: true }); };
+    ScrollTrigger.create({ trigger: ".deck", start: "top 60%", end: "bottom 20%", onEnter: function () { fpop(1); }, onEnterBack: function () { fpop(1); }, onLeaveBack: function () { fpop(0); } });
+  }
   gsap.fromTo(".dq .mega", { xPercent: 0 }, { xPercent: -50, duration: 45, ease: "none", repeat: -1 });
 
   // ===== hero motion and scroll polish =====
