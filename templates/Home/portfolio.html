@@ -17,9 +17,10 @@
 .ph-inner p{margin-top:1rem;color:var(--text2);font-size:clamp(.85rem,2.2vw,.98rem);max-width:520px;margin-left:auto;margin-right:auto;line-height:1.75;opacity:0;animation:fUp 1s var(--ease) .4s forwards}
 @keyframes fUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
-.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:0 5vw 2.5rem;max-width:1200px;margin:0 auto}
-.filter-pill{font-family:var(--font-m);font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;padding:.45rem 1rem;border:1px solid var(--border);border-radius:20px;color:var(--text3);text-decoration:none;transition:all .25s}
-.filter-pill:hover,.filter-pill.active{border-color:rgba(255,255,255,.4);color:var(--accent);background:var(--accent-g)}
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;padding:0 5vw 2.5rem;max-width:1200px;margin:0 auto}
+.filter-pill{font-family:"Barlow Condensed",sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.65rem 1.35rem;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:#fff;background:rgba(255,255,255,.07);text-decoration:none;transition:all .25s}
+.filter-pill:hover{border-color:#fff;background:rgba(255,255,255,.18)}
+.filter-pill.active{background:#fff;color:#050505;border-color:#fff}
 
 .pf-grid{max-width:1200px;margin:0 auto;padding:0 5vw clamp(3rem,7vw,6rem);display:grid;grid-template-columns:1fr;gap:1.4rem}
 @media(min-width:680px){.pf-grid{grid-template-columns:1fr 1fr}}
