@@ -17,9 +17,9 @@
     name.textContent = tabs[i].dataset.title; fit(imgs[i]);
     site.href = tabs[i].dataset.url || '#'; site.hidden = !tabs[i].dataset.url;
     more.href = tabs[i].dataset.more;
+    var box = tabs[i].parentNode; box.scrollTo({ top: tabs[i].offsetTop - box.clientHeight / 2 + tabs[i].offsetHeight / 2, behavior: 'smooth' });
   }
-  function auto() { clearInterval(timer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { show((cur + 1) % tabs.length); }, 4500); }
+  function auto() { clearInterval(timer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { if (!document.hidden) show((cur + 1) % tabs.length); }, 4000); }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); auto(); }); });
-  root.addEventListener('mouseenter', function () { clearInterval(timer); }); root.addEventListener('mouseleave', auto);
   show(0); auto();
 })();

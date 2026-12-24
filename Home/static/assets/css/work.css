@@ -5,7 +5,7 @@
 .wk-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(44px,8vw,110px);line-height:.9;letter-spacing:3px;color:#fff}
 .wk-title span{-webkit-text-stroke:1px rgba(255,255,255,.25);color:transparent}
 .wk-grid{width:min(1400px,calc(100% - 80px));margin:0 auto;display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid #2a2a2a;align-items:start}
-.wk-tabs{border-right:1px solid #2a2a2a;display:flex;flex-direction:column;max-height:640px;overflow-y:auto;scrollbar-width:thin}
+.wk-tabs{position:relative;border-right:1px solid #2a2a2a;display:flex;flex-direction:column;max-height:640px;overflow-y:auto;scrollbar-width:thin}
 .wk-tab{position:relative;padding:22px 32px;border-bottom:1px solid #2a2a2a;cursor:pointer;transition:background .3s;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font-family:"Barlow",sans-serif;width:100%}
 .wk-tab:last-child{border-bottom:0}
 .wk-tab::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:#fff;transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.4,0,.2,1)}
