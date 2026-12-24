@@ -903,3 +903,14 @@ html.dq-ready .dq .hero-scroll{animation:dq-fUp 1s var(--ease) 1s forwards}
 .dq .fp4{right:6%;top:14%}.dq .fp5{right:12%;top:72%}.dq .fp6{right:3%;top:44%}
 .dq .fp7{left:40%;top:6%}.dq .fp8{left:38%;top:84%}.dq .fp9,.dq .fp10{display:none}}
 .dq .fp.fpe{background:#047857;border-color:#34d399}
+
+/* services: list | detail | list (desktop) */
+@media(min-width:901px){
+.dq .cap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.dq .capb{gap:14px;padding:16px 0;font-size:clamp(1rem,1.45vw,1.3rem)}
+.dq .capb .ar{width:36px;height:36px;font-size:.85rem;flex:none}
+.dq .capb.on,.dq .capb:hover{padding-left:10px}
+.dq .capv{height:470px}
+.dq .cp{padding:20px}
+.dq .cp h3{font-size:1.4rem}
+}

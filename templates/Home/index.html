@@ -102,8 +102,8 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 </div></section>
 
 <section id="services" class="sec alt"><div class="wrap"><p class="eb" data-r>What we do</p><h2 data-r><b>Everything to build,</b> <i>in one partner.</i></h2>
- <div class="cap mt"><ul class="capl">{% for t,d in capabilities %}<li><button type="button" class="capb{% if forloop.first %} on{% endif %}"><span>0{{ forloop.counter }}</span>{{ t }}<em class="ar">&#8599;</em></button></li>{% endfor %}</ul>
- <div class="capv">{% for t,d in capabilities %}<article class="cp glass{% if forloop.first %} on{% endif %}"><div class="vis big"><i></i><span class="bn">0{{ forloop.counter }}</span></div><h3>{{ t }}</h3><p>{{ d }}</p><div class="cpf"><a class="chip" href="{% url 'solutions' %}">See solutions &rarr;</a><span class="badge">0{{ forloop.counter }} &middot; {{ t }}</span></div></article>{% endfor %}</div></div></div></section>
+ <div class="cap mt"><ul class="capl capl-a">{% for t,d in capabilities %}{% if forloop.counter <= cap_half %}<li><button type="button" class="capb{% if forloop.first %} on{% endif %}"><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ t }}<em class="ar">&#8599;</em></button></li>{% endif %}{% endfor %}</ul>
+ <div class="capv">{% for t,d in capabilities %}<article class="cp glass{% if forloop.first %} on{% endif %}"><div class="vis big"><i></i><span class="bn">{{ forloop.counter|stringformat:"02d" }}</span></div><h3>{{ t }}</h3><p>{{ d }}</p><div class="cpf"><a class="chip" href="{% url 'solutions' %}">See solutions &rarr;</a><span class="badge">{{ forloop.counter|stringformat:"02d" }} &middot; {{ t }}</span></div></article>{% endfor %}</div><ul class="capl capl-b">{% for t,d in capabilities %}{% if forloop.counter > cap_half %}<li><button type="button" class="capb"><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ t }}<em class="ar">&#8599;</em></button></li>{% endif %}{% endfor %}</ul></div></div></section>
 {% include "Home/partials/coverage.html" %}
 
 <section id="sectors" class="sec"><div class="wrap"><p class="eb" data-r>Industries</p><h2 data-r><b>Built for how you</b> <i>do business in Kenya.</i></h2>

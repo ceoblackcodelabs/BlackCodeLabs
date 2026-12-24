@@ -236,7 +236,8 @@
   var mqa = $(".marq div")[0] && $(".marq div")[0].getAnimations()[0];
   if (mqa) { var mo = { r: 1 }; ScrollTrigger.create({ start: 0, end: "max", onUpdate: function (s) { var v = Math.min(7, 1 + Math.abs(s.getVelocity()) / 350);
     if (v > mo.r) { mo.r = v; mqa.playbackRate = v; } gsap.to(mo, { r: 1, duration: 1.2, ease: "power2.out", overwrite: true, onUpdate: function () { mqa.playbackRate = mo.r; } }); } }); }
-  if (!PIN) gsap.from(".dq .capl li", { x: -50, opacity: 0, duration: 1, ease: "expo.out", stagger: .09, scrollTrigger: { trigger: ".capl", start: "top 85%", once: true } });
+  if (!PIN) { gsap.from(".dq .capl-a li", { x: -50, opacity: 0, duration: 1, ease: "expo.out", stagger: .09, scrollTrigger: { trigger: ".capl-a", start: "top 85%", once: true } });
+    gsap.from(".dq .capl-b li", { x: 50, opacity: 0, duration: 1, ease: "expo.out", stagger: .09, scrollTrigger: { trigger: ".capl-b", start: "top 85%", once: true } }); }
   if (!PIN) gsap.from(".dq .capv", { x: 70, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".capv", start: "top 88%", once: true } });
   var cv = $(".cv")[0];
   if (cv && !PIN && innerWidth > 900) gsap.from(".dq .hubc", { x: function (i, el) { return cv.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2); }, y: function (i, el) { return cv.offsetHeight / 2 - (el.offsetTop + el.offsetHeight / 2); },
@@ -255,7 +256,7 @@
     }
     seq(".value", 90, function (t) { t.from(".dq .vc", { y: 170, opacity: 0, stagger: .25, duration: 1 }, 0); });
     seq("#how", 140, function (t) { t.from(".dq .tl li", { y: 60, opacity: 0, stagger: .3, duration: .7 }, 0); t.to(".dq .tl .fill", { scaleX: 1, duration: 2, onUpdate: function () { steps(this.progress()); } }, 0); });
-    seq("#services", 120, function (t) { t.from(".dq .capl li", { x: -70, opacity: 0, stagger: .12, duration: .7 }, 0); t.from(".dq .capv", { x: 90, opacity: 0, duration: 1 }, .15); });
+    seq("#services", 120, function (t) { t.from(".dq .capl-a li", { x: -70, opacity: 0, stagger: .12, duration: .7 }, 0); t.from(".dq .capl-b li", { x: 70, opacity: 0, stagger: .12, duration: .7 }, 0); t.from(".dq .capv", { x: 90, opacity: 0, duration: 1 }, .15); });
     seq("#coverage", 170, function (t) { t.from(".dq .hubc", { x: function (i, el) { return cv.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2); }, y: function (i, el) { return cv.offsetHeight / 2 - (el.offsetTop + el.offsetHeight / 2); },
       scale: .25, opacity: 0, filter: "blur(14px)", ease: "power3.out", stagger: .45, duration: 1.1 }, .1); }, true);
     seq("#industry", 130, function (t) {
