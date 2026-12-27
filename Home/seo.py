@@ -88,7 +88,7 @@ def indexnow_submit(urls):
         "urlList": urls[:10000],
     }).encode()
     req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
+                                 headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "BlackCodeLabs-IndexNow/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             return r.status
