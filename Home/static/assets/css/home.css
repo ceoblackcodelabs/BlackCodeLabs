@@ -659,7 +659,7 @@ html.seen #loader{display:none}
 .dq .vc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(5,5,5,.12),rgba(5,5,5,.45))}
 .dq .vc>*:not(img){position:relative;z-index:1}
 .dq .section-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dq .cp .vis.big .section-photo{z-index:0;filter:saturate(.82)}
+.dq .cp .vis.big .section-photo{z-index:0;filter:none}
 .dq .cp .vis.big i{z-index:1}
 .dq .band .section-photo{z-index:0;inset:0 auto auto 0;width:100%;height:auto;min-height:140%;object-fit:cover;will-change:transform}
 .dq .band i{z-index:1}

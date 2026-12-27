@@ -68,8 +68,8 @@ nav { background: rgba(5,5,5,.97); }
   .dq .capv .cp .cpf { margin-top: auto; padding-top: 16px; }
 }
 
-/* service card photos: keep the number legible over the image */
+/* service card photos: full colour, number kept legible */
 .dq .cp .vis.big{background:#0b0b0b!important}
-.dq .cp .vis.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,5,.05) 35%,rgba(5,5,5,.75))}
-.dq .cp .vis.big i{opacity:.35}
-.dq .cp .vis.big .bn{z-index:3}
+.dq .cp .vis.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,rgba(5,5,5,.7))}
+.dq .cp .vis.big::after,.dq .cp .vis.big i{display:none}
+.dq .cp .vis.big .bn{z-index:3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
