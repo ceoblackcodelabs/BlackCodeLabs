@@ -41,7 +41,9 @@ class Command(BaseCommand):
             post.read_minutes = reading_minutes(p["body"])
             post.category = Category.objects.get_or_create(name=p["category"])[0]
             img = IMAGES / f"{p['slug']}.jpg"
-            if img.exists() and not post.image:
+            if img.exists() and (o["update"] or not post.image):
+                if post.image:
+                    post.image.delete(save=False)
                 with img.open("rb") as fh:
                     post.image.save(img.name, File(fh), save=False)
             post.save()

@@ -521,3 +521,13 @@ h3,h4{letter-spacing:.03em}
 .nav-links a,.btn,.s-label,.hero-eyebrow{font-family:var(--font-m);letter-spacing:.16em;text-transform:uppercase}
 .nav-logo{display:inline-flex;align-items:center;gap:.6rem}
 .nav-logo-img{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+
+/* ── LANGUAGE CHANGER (footer, Google Translate) ── */
+.footer-lang { display: flex; align-items: center; gap: .7rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.08); }
+.footer-lang label { font-size: .78rem; color: var(--text2); font-family: var(--font-m); }
+.footer-lang select { background: rgba(255,255,255,.04); color: var(--text1, #fff); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: .45rem .7rem; font-size: .8rem; cursor: pointer; }
+.footer-lang select option { background: #111; color: #fff; }
+/* hide Google's banner and tooltip; keep the page from shifting down */
+.goog-te-banner-frame, .skiptranslate iframe, #goog-gt-tt, .goog-tooltip, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

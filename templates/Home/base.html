@@ -114,7 +114,7 @@
 </div>
 
 <nav>
-  <a href="{% url "home" %}" class="nav-logo"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
+  <a href="{% url "home" %}" class="nav-logo notranslate" translate="no"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
   <ul class="nav-links">
     <li><a href="{% url "home" %}" class="{% block nav_home_active %}{% endblock %}">Home</a></li>
     <li><a href="{% url "solutions" %}" class="{% block nav_solutions_active %}{% endblock %}">Solutions</a></li>
@@ -146,7 +146,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="{% url "home" %}" class="nav-logo"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
+        <a href="{% url "home" %}" class="nav-logo notranslate" translate="no"><img class="nav-logo-img" src="{% static "assets/images/logo-mark.png" %}" alt="" width="34" height="34">Black<em>Code</em>Labs</a>
         <p>{{ SITE.footer_text }}</p>
         <div class="footer-socials">
           {# Edit in admin → Site settings. Empty boxes are hidden. #}
@@ -206,14 +206,36 @@
         </ul>
       </div>
     </div>
+    <div class="footer-lang" translate="no">
+      <label for="lang-select">🌐 Language</label>
+      <select id="lang-select" aria-label="Change website language">
+        <option value="">English</option>
+        <option value="sw">Kiswahili</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="zh-CN">中文</option>
+        <option value="hi">हिन्दी</option>
+        <option value="am">አማርኛ</option>
+        <option value="so">Soomaali</option>
+        <option value="yo">Yorùbá</option>
+        <option value="ha">Hausa</option>
+        <option value="zu">isiZulu</option>
+        <option value="rw">Kinyarwanda</option>
+      </select>
+      <div id="google_translate_element" style="display:none"></div>
+    </div>
     <div class="footer-bottom">
-      <p>© 2026 <em>BlackCodeLabs</em>. All rights reserved.</p>
-      <p>Built with precision by <em>BlackCodeLabs</em> engineers.</p>
+      <p>© 2026 <em class="notranslate" translate="no">BlackCodeLabs</em>. All rights reserved.</p>
+      <p>Built with precision by <em class="notranslate" translate="no">BlackCodeLabs</em> engineers.</p>
     </div>
   </div>
 </footer>
 
 <script src="{% static "assets/js/shared.min.js" %}" defer></script>
+<script src="{% static "assets/js/translate.js" %}" defer></script>
 <script src="{% static "assets/js/nav-hide.js" %}" defer></script>
 {% block funnel %}{{ FUNNEL_CONFIG|json_script:"bcl-funnel-data" }}
 <script src="{% static "assets/js/funnel.js" %}" defer data-css="{% static "assets/css/funnel.css" %}" data-endpoint="{% url "funnel_lead" %}" data-go="{% url "industries" %}"></script>{% endblock funnel %}
