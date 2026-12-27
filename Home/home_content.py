@@ -9,8 +9,8 @@ HERO_BOARD = [  # sample rows for the hero "build board" card; shown as a previe
 HERO_WORDS = ["daily.", "24/7.", "for you.", "online.", "faster."]
 HERO_TRUST = ["Based in Nairobi, Kenya", "Fixed project pricing in KES", "M-Pesa native"]
 
-VALUE_TEXT = ("We are a Nairobi software company. We design and build websites, web and mobile apps, APIs, AI and "
-              "automation for startups and growing businesses across Kenya and beyond, at a fixed price and built to last.")
+VALUE_TEXT = ("Tell us what is slowing you down. The manual work, the scattered tools, the idea that never got built. "
+              "We turn it into software that fits the way you work, and we stay with you until it does.")
 STEPS = [
     ("Discover", "We learn about your business, your users and the problem the software has to solve."),
     ("Design", "Clear flows, a fixed scope and a fixed price in KES before any code is written."),
