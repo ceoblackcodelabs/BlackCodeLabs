@@ -45,7 +45,7 @@ class Command(BaseCommand):
                 if post.image:
                     post.image.delete(save=False)
                 with img.open("rb") as fh:
-                    post.image.save(img.name, File(fh), save=False)
+                    post.image.save(f"{p['slug']}-photo.jpg", File(fh), save=False)  # new name busts the CDN cache
             post.save()
             made += 1
             self.stdout.write(self.style.SUCCESS(f"saved: {p['slug']}"))
