@@ -87,13 +87,16 @@ def indexnow_submit(urls):
         "keyLocation": f"{settings.SITE_URL}/{settings.INDEXNOW_KEY}.txt",
         "urlList": urls[:10000],
     }).encode()
-    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
-                                 headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "BlackCodeLabs-IndexNow/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return r.status
-    except Exception:
-        return None
+    # Some shared-host IPs get 403 from one endpoint; try the next.
+    for endpoint in ("https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"):
+        req = urllib.request.Request(endpoint, data=body, headers={
+            "Content-Type": "application/json; charset=utf-8", "User-Agent": "BlackCodeLabs-IndexNow/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status
+        except Exception:
+            continue
+    return None
 
 
 def indexnow_async(urls):
