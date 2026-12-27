@@ -79,6 +79,7 @@ SOCIALACCOUNT_PROVIDERS = {
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'Home.seo.CanonicalHostMiddleware',             # www -> apex 301
     'whitenoise.middleware.WhiteNoiseMiddleware',   # must sit right after security
     'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -336,6 +337,8 @@ GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
 BING_SITE_VERIFICATION = config('BING_SITE_VERIFICATION', default='FB67A03642BB6A7E28C25C3C010798EF')
 # GA4 measurement ID (G-XXXXXXXXXX); the gtag snippet renders only when set.
 GA_MEASUREMENT_ID = config('GA_MEASUREMENT_ID', default='')
+# IndexNow: instant URL pings to Bing & co. The key is public (served at /<key>.txt).
+INDEXNOW_KEY = config('INDEXNOW_KEY', default='7bd74a5e67ff1a566361fae563318f59')
 
 # Social links shown as icons in the footer. Leave any of these blank in your
 # environment to hide that icon — set real URLs before launch.

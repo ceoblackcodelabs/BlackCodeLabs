@@ -1,0 +1,114 @@
+"""SEO / AI-discovery plumbing: robots.txt, llms.txt, IndexNow, www redirect."""
+import json
+import threading
+import urllib.request
+
+from django.conf import settings
+from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect
+from django.urls import reverse
+
+AI_BOTS = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended",
+    "Bingbot", "Googlebot", "DuckDuckBot", "CCBot", "Amazonbot", "Meta-ExternalAgent",
+]
+PRIVATE = ["/devAdmin/", "/accounts/", "/auth/", "/api/", "/studio/", "/qr-code/image/"]
+
+
+def robots_txt(request):
+    site_url = settings.SITE_URL
+    rules = "\n".join(f"Disallow: {p}" for p in PRIVATE)
+    blocks = [f"User-agent: *\nAllow: /\n{rules}"]
+    # Named blocks so the intent is explicit: search engines and AI assistants may crawl public pages.
+    for bot in AI_BOTS:
+        blocks.append(f"User-agent: {bot}\nAllow: /\n{rules}")
+    blocks.append(f"Sitemap: {site_url}/sitemap.xml\n# AI summary of this site: {site_url}/llms.txt")
+    return HttpResponse("\n\n".join(blocks) + "\n", content_type="text/plain")
+
+
+def llms_txt(request, full=False):
+    """Plain-markdown site summary for AI assistants (llmstxt.org convention)."""
+    from Home.models import Solution
+    from Blogs.models import Post
+    u = settings.SITE_URL
+    L = [
+        "# BlackCodeLabs",
+        "",
+        "> BlackCodeLabs is a software development company in Nairobi, Kenya. We build custom websites, "
+        "web platforms, mobile apps (iOS and Android), APIs, M-Pesa integrations, AI chatbots and business "
+        "automation for businesses in Kenya and across Africa. Fixed project pricing in KES. Free consultation.",
+        "",
+        "## Facts",
+        "- Name: BlackCodeLabs (also written BlackCodeLabs Kenya, domain blackcodelab.com)",
+        "- Location: Nairobi, Kenya. Serves clients across East Africa and internationally.",
+        "- Stack: Django, React, React Native, PostgreSQL, M-Pesa Daraja API, WhatsApp and AI automation.",
+        "- Pricing starts around KES 45,000 for a business website, KES 150,000 for a custom web platform "
+        "or store with M-Pesa, and KES 450,000 for a mobile app with backend. See the pricing page.",
+        f"- Contact: {u}/contact/",
+        "",
+        "## Key pages",
+        f"- [Home]({u}/): overview of services and work",
+        f"- [Solutions]({u}/solutions/): everything we build",
+        f"- [Pricing]({u}/pricing/): fixed project prices in KES",
+        f"- [Portfolio]({u}/portfolio/): client projects",
+        f"- [Industries]({u}/industries/): software for specific industries",
+        f"- [Blog]({u}/Blogs/): guides on software, M-Pesa, SEO and automation in Kenya",
+        f"- [Contact]({u}/contact/): free consultation",
+        "",
+        "## Solutions",
+    ]
+    for s in Solution.objects.filter(is_active=True):
+        L.append(f"- [{s.title}]({u}{reverse('solution_detail', kwargs={'slug': s.slug})}): {s.short_description}")
+    L += ["", "## Recent articles"]
+    posts = Post.objects.filter(status="published").order_by("-published_at")
+    for p in posts[: (200 if full else 25)]:
+        L.append(f"- [{p.title}]({u}{p.get_absolute_url()}): {p.excerpt}")
+    return HttpResponse("\n".join(L) + "\n", content_type="text/plain; charset=utf-8")
+
+
+def llms_full_txt(request):
+    return llms_txt(request, full=True)
+
+
+def indexnow_key_file(request, key):
+    if key != settings.INDEXNOW_KEY:
+        raise Http404
+    return HttpResponse(key, content_type="text/plain")
+
+
+def indexnow_submit(urls):
+    """Tell Bing/Yandex/etc. about new or changed URLs. Returns the HTTP status or None."""
+    urls = [u for u in urls if u]
+    if not urls or not settings.INDEXNOW_KEY:
+        return None
+    host = settings.SITE_DOMAIN
+    body = json.dumps({
+        "host": host, "key": settings.INDEXNOW_KEY,
+        "keyLocation": f"{settings.SITE_URL}/{settings.INDEXNOW_KEY}.txt",
+        "urlList": urls[:10000],
+    }).encode()
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                 headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status
+    except Exception:
+        return None
+
+
+def indexnow_async(urls):
+    if settings.DEBUG or not settings.INDEXNOW_KEY:
+        return
+    threading.Thread(target=indexnow_submit, args=(urls,), daemon=True).start()
+
+
+class CanonicalHostMiddleware:
+    """301 www.blackcodelab.com -> blackcodelab.com so only one version gets indexed."""
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        host = request.get_host().split(":")[0].lower()
+        if host == f"www.{settings.SITE_DOMAIN}":
+            return HttpResponsePermanentRedirect(f"{settings.SITE_URL}{request.get_full_path()}")
+        return self.get_response(request)

@@ -25,6 +25,7 @@ from django.contrib.sitemaps.views import sitemap
 from Home import api as Home_api
 from Home import views as Home_views
 from Home.sitemaps import sitemaps
+from Home import seo as Home_seo
 
 urlpatterns = [
     path('devAdmin/', admin.site.urls),
@@ -41,7 +42,10 @@ urlpatterns = [
     path('api/v1/posts/<slug:slug>/', Home_api.post_item, name='api_post_item'),
     path('api/v1/portfolio/', Home_api.portfolio_collection, name='api_portfolio'),
     path('api/v1/portfolio/<slug:slug>/', Home_api.portfolio_item, name='api_portfolio_item'),
-    path('robots.txt', Home_views.robots_txt, name='robots_txt'),
+    path('robots.txt', Home_seo.robots_txt, name='robots_txt'),
+    path('llms.txt', Home_seo.llms_txt, name='llms_txt'),
+    path('llms-full.txt', Home_seo.llms_full_txt, name='llms_full_txt'),
+    path('<str:key>.txt', Home_seo.indexnow_key_file, name='indexnow_key'),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('', include('Home.urls')),
     path('auth/', include('Users.urls')),

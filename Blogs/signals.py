@@ -26,3 +26,12 @@ def clear_post_caches(sender, **kwargs):
 @receiver([post_save, post_delete], sender=Category)
 def clear_category_caches(sender, **kwargs):
     _clear("blog_categories_with_counts", "blog_list_stats")
+
+
+@receiver(post_save, sender=Post)
+def ping_indexnow(sender, instance, **kwargs):
+    """Tell Bing (and ChatGPT search / Copilot via Bing) about published posts right away."""
+    if instance.status == "published":
+        from django.conf import settings
+        from Home.seo import indexnow_async
+        indexnow_async([f"{settings.SITE_URL}{instance.get_absolute_url()}", f"{settings.SITE_URL}/Blogs/"])
