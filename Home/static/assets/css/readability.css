@@ -1,0 +1,61 @@
+/* =====================================================
+   READABILITY LAYER — loaded last (see base.html).
+   Bigger, heavier, higher-contrast text across the whole site.
+   ===================================================== */
+
+/* 1. Scale every rem-based size up 12% (16px -> 18px base). */
+html { font-size: 112.5%; }
+
+/* 2. Brighter greys: secondary text was #b0b0b0 and tertiary #6a6a6a on near-black. */
+:root {
+  --text:  #f7f5f2;
+  --text2: #e0e0e0;
+  --text3: #b8b8b8;
+}
+
+/* 3. Regular weight instead of Light (300) for body copy. */
+body { font-weight: 400; line-height: 1.7; }
+p, li, dd, dt, td, th, label, figcaption, blockquote, .faq-a, .faq-q { font-weight: 400; }
+strong, b { font-weight: 700; }
+
+/* 4. Small uppercase labels, chips, pills and tags: heavier so thin letters don't vanish. */
+.nav-links a, .btn, .s-label, .hero-eyebrow, .s-tag, .t-chip, .filter-pill, .sol-pill, .sol-num-label,
+.bp-cat-tag, .wk-card-cat, .pd-tag, .badge, .back-link, .pd-author-sub, [class*="eyebrow"], [class*="-label"],
+.footer-col h5 { font-weight: 600; }
+.footer-col ul a, .footer-bottom p, .footer-lang label { font-weight: 500; }
+
+/* 5. Floors for text that was set tiny. Fixed sizes (not em) so chips don't balloon. */
+small, .pricing-foot, .pd-author-sub, .back-link, .hero-eyebrow, .s-label, .sol-num-label, .bp-cat-tag,
+.wk-card-cat { font-size: max(.8rem, 13px) !important; }
+.t-chip { font-size: .86rem !important; padding: .4rem .85rem !important; color: #e4e4e4 !important; font-weight: 600 !important; }
+.s-tag { font-size: .95rem !important; padding: .55rem 1.05rem !important; color: #f0f0f0 !important; font-weight: 600 !important; }
+.filter-pill, .sol-pill { font-size: .82rem !important; color: #e4e4e4 !important; font-weight: 600 !important; }
+.wk-card-sum, .wk-desc, .bp-summary, .pop-meta { font-size: max(.9rem, 15px) !important; }
+.footer-col ul a, .footer-bottom p { font-size: max(.85rem, 14px) !important; }
+option, select, input, textarea { font-size: max(1em, 16px); }
+
+/* 6. Header: clearer links, no light hairline text. */
+.nav-links a { color: #ececec; font-weight: 600; letter-spacing: .08em; text-shadow: none; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a::after { height: 2px; }
+@media (min-width: 1024px) { .nav-links { gap: 1.7rem; } .nav-links a { font-size: .82rem; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: .74rem !important; letter-spacing: .05em; }
+}
+nav { background: rgba(5,5,5,.97); }
+
+/* 7. Blog and long-form reading: bigger, solid, high-contrast, comfortable lines. */
+.pd-body { font-size: 1.08rem; line-height: 1.9; color: #ececec; font-weight: 400; }
+.pd-body p, .pd-body li { font-weight: 400; }
+.pd-body strong { color: #fff; font-weight: 700; }
+.pd-body h2, .pd-body h3 { color: #fff; }
+.pd-body a { font-weight: 600; }
+.bp-title, .bp-summary { color: #f0f0f0; }
+.bp-summary { color: #d8d8d8; }
+
+/* 8. Service/solution pages. */
+.sol-section p { font-size: 1.02rem; color: #e4e4e4; }
+.sol-features li { font-size: 1rem; color: #e4e4e4; }
+.sol-cta-link { font-size: .9rem; font-weight: 600; }
+.faq-a { font-size: 1rem; color: #e0e0e0; }
