@@ -1,0 +1,24 @@
+<style>
+#booking-widget .vue-card img.property_image.ix-photo{object-fit:cover;padding:0;height:180px!important}
+</style>
+<script>
+/* apartment photo on each booking card, in place of the property logo */
+(function () {
+  var M = 'https://static.wixstatic.com/media/1f9eb7_';
+  var photos = {
+    oak: M + 'ba3f3ea95d7d4b9599975c740ab54355~mv2.webp/v1/fit/w_800%2Ch_2400%2Cq_85/img.jpg',
+    neptune: M + 'f7cb74cfbd69430db261c04d23dcff3e~mv2.jpeg/v1/fill/w_800,h_533,al_c,q_80/living-room-1.jpg',
+    astoria: M + 'ec5b5c2c2d6a4d658a7519c8dbbab4c1~mv2.webp/v1/fit/w_800%2Ch_2400%2Cq_85/img.jpg'
+  };
+  setInterval(function () {
+    [].forEach.call(document.querySelectorAll('#booking-widget .vue-card'), function (card) {
+      var img = card.querySelector('img.property_image'), title = card.querySelector('h4');
+      var key = title && (title.textContent.match(/oak|neptune|astoria/i) || [''])[0].toLowerCase();
+      if (!img || !photos[key] || img.getAttribute('src') === photos[key]) return;
+      img.src = photos[key];
+      img.alt = title.textContent.trim();
+      img.classList.add('ix-photo');
+    });
+  }, 400);
+}());
+</script>

@@ -3,7 +3,7 @@ import wixSeoFrontend from 'wix-seo-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
 
 // Earlier pages that now have a newer version. The canonical tag tells Google
-// to list the newer page. The earlier pages stay published.
+// to list the newer page.
 const NEWER = {
     '/home': '/',
     '/residences-overview': '/apartments',
@@ -16,6 +16,12 @@ const NEWER = {
     '/accessibility-statement': '/accessibility',
     '/book-now': '/book'
 };
+
+// Earlier pages that now send visitors to the newer page. /book-now and
+// /testimanials must not be listed: the newer pages load them.
+const MOVED = ['/home', '/residences-overview', '/oak-classic-residency', '/neptune-residency',
+    '/copy-of-oak-classic-residency', '/about-1', '/english-privacy-policy', '/inquiry-services-page', '/accessibility-statement'];
+NEWER['/inquiry-services-page'] = '/contact-us';
 
 // Preview image shown when a page is shared (WhatsApp, Facebook, Google)
 const MEDIA = 'https://static.wixstatic.com/media/';
@@ -50,6 +56,10 @@ $w.onReady(function () {
     const jobs = [];
 
     const newer = NEWER[path];
+    if (newer && MOVED.indexOf(path) !== -1) {
+        wixLocationFrontend.to(newer);
+        return Promise.resolve();
+    }
     if (newer) {
         jobs.push(wixSeoFrontend.setLinks([{ rel: 'canonical', href: base + newer }]));
     }

@@ -391,7 +391,7 @@ const get = async (path) => {
 const parse = (html) => new DOMParser().parseFromString(html, 'text/html');
 
 function mapLink(href, page) {
-  if (!href || /^(#|https?:|mailto:|tel:)/.test(href)) return href;
+  if (!href || /^(#|\/|https?:|mailto:|tel:)/.test(href)) return href;
   const path = new URL(href, BASE + page).href.slice(BASE.length).split(/[?#]/)[0].replace(/index\.html$/, '');
   if (path === '') return '/';
   const hit = ROUTES.find(([from]) => path.startsWith(from));
@@ -652,18 +652,25 @@ class IndigoHome extends HTMLElement {
       // The booking screens grow to their full height and scroll with the page
       const frame = root.querySelector('.ix-widget iframe');
       if (frame) this.fitBooking(frame);
+      // Always give guests another way to book if the online screens are slow
+      const holder = root.querySelector('.ix-booking .container');
+      if (holder) holder.appendChild(el('<p class="ix-help" style="text-align:center;margin:1.2rem 1rem 0;font-size:.95rem;line-height:1.6">Having trouble booking online? Message us on <a href="https://wa.me/254718998888?text=Hello%20Indigo%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener noreferrer"><b>WhatsApp +254 718 998 888</b></a>, call <a href="tel:+254718998888"><b>+254 718 998 888</b></a> or email <a href="mailto:info@indigoluxuryresidence.com"><b>info@indigoluxuryresidence.com</b></a>.</p>'));
     }
     if (page === 'accessibility/index.html') {
-      const text = await fromPage('/accessibility-statement', (doc) => {
-        const body = doc.querySelector('#PAGES_CONTAINER');
-        return body && body.innerText.length > 400 ? body.innerText : '';
-      });
+      const lines = [
+        ['p', 'Indigo Luxury Residences wants this website to be easy to use for everyone, including people with disabilities.'],
+        ['h2', 'What we aim for'],
+        ['p', 'We want the website to be clear to read and easy to use on phones and computers, with headings, text descriptions on images and links that work with a keyboard. It has not had a formal accessibility audit.'],
+        ['h2', 'Content from other companies'],
+        ['p', 'The booking and payment screens, maps and reviews come from other companies and may not be fully accessible.'],
+        ['h2', 'Our apartments'],
+        ['p', 'If you have mobility or other access needs, please contact us before booking and we will tell you what each apartment and building offers.'],
+        ['h2', 'Contact us'],
+        ['p', 'If anything on this website is hard to use, tell us and we will help. Phone or WhatsApp: +254 718 998 888. Email: info@indigoluxuryresidence.com.']
+      ];
       const box = root.querySelector('.ix-text');
       box.innerHTML = '';
-      (text || 'Contact us at info@indigoluxuryresidence.com about accessibility.').split(/\n+/).map((line) => line.trim()).filter(Boolean).forEach((line) => {
-        const heading = line.length < 60 && !/[.:,]$/.test(line);
-        box.appendChild(Object.assign(document.createElement(heading ? 'h2' : 'p'), { textContent: line }));
-      });
+      lines.forEach(([tag, line]) => box.appendChild(Object.assign(document.createElement(tag), { textContent: line })));
     }
   }
 
