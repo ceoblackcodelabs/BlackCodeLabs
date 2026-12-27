@@ -59,3 +59,11 @@ nav { background: rgba(5,5,5,.97); }
 .sol-features li { font-size: 1rem; color: #e4e4e4; }
 .sol-cta-link { font-size: .9rem; font-weight: 600; }
 .faq-a { font-size: 1rem; color: #e0e0e0; }
+
+/* 9. "What we do" card: grow to fit the tallest card instead of clipping the buttons (desktop; mobile already stacks). */
+@media (min-width: 901px) {
+  .dq .capv { display: grid !important; height: auto !important; }
+  .dq .capv .cp { position: relative !important; inset: auto !important; grid-area: 1 / 1; display: flex; flex-direction: column; overflow: visible; }
+  .dq .capv .cp .vis.big { flex: none; height: 180px; }
+  .dq .capv .cp .cpf { margin-top: auto; padding-top: 16px; }
+}
