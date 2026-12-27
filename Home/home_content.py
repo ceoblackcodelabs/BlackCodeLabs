@@ -9,10 +9,10 @@ HERO_BOARD = [  # sample rows for the hero "build board" card; shown as a previe
 HERO_WORDS = ["daily.", "24/7.", "for you.", "online.", "faster."]
 HERO_TRUST = ["Based in Nairobi, Kenya", "Fixed project pricing in KES", "M-Pesa native"]
 
-VALUE_TEXT = ("Most businesses do not lose customers because their product is weak. They lose them because a message "
-              "waited, a quote was never followed up or a payment was never chased. We build the systems that stop that.")
+VALUE_TEXT = ("We are a Nairobi software company. We design and build websites, web and mobile apps, APIs, AI and "
+              "automation for startups and growing businesses across Kenya and beyond, at a fixed price and built to last.")
 STEPS = [
-    ("Discover", "We learn how you sell and operate, and where leads and time are being lost."),
+    ("Discover", "We learn about your business, your users and the problem the software has to solve."),
     ("Design", "Clear flows, a fixed scope and a fixed price in KES before any code is written."),
     ("Build", "Weekly demos on a staging site, so you see real progress and shape it as we go."),
     ("Launch", "Tested, secured and deployed, with your team trained and data imported."),
@@ -27,7 +27,7 @@ METRICS = [  # (label, headline, description, icons for the three orbs)
      ("search", "compass", "trending")),
     ("Made for Kenya", "M-Pesa native", "Daraja STK push, automatic reconciliation and eTIMS invoicing built into what we ship.",
      ("bag", "link", "scale")),
-    ("AI-powered", "ERP with Autopilot", "Lead pipeline, Competitor Watch and an Autopilot that follows up, sends proposals and prompts payment.",
+    ("AI-powered", "AI and automation", "AI assistants, workflow automation and ERPs that take repetitive work off your team.",
      ("grid", "zap", "trending")),
 ]
 DECK_WORD = "OUR COLLABS"
@@ -40,8 +40,8 @@ POSITIONING = ("We pair senior engineering with the way Kenyan businesses actual
 ABOUT = ("BlackCodeLabs is a Nairobi software studio. We design and build custom websites, web apps, mobile apps, APIs and "
          "AI-powered ERPs for startups and growing businesses, with Django and React Native, secure by default and shipped fast.")
 VISION = "Every ambitious business in Africa runs on software that sells, serves and scales for them."
-MISSION = ("Turn the tools you already use, WhatsApp, M-Pesa, spreadsheets and phone calls, into one system that captures "
-           "every lead, follows up automatically and tells you what to do next.")
+MISSION = ("Turn the tools you already use, WhatsApp, M-Pesa, spreadsheets and phone calls, into reliable software "
+           "that saves time, reduces errors and helps your business grow.")
 VALUES = [
     ("Craft", "Clean, tested code and interfaces people enjoy using."),
     ("Secure by default", "Data protection, backups and access control from day one."),
@@ -65,7 +65,7 @@ PILLARS = [
 
 TRACKS = [  # (title, description, link name or URL)
     ("Build a custom system", "A website, web app, mobile app or API, scoped and priced up front.", "contact"),
-    ("AI ERP and Autopilot", "Lead pipeline, Competitor Watch and Autopilot for your industry.", "industries"),
+    ("AI ERP and Autopilot", "AI-powered ERP and automation built around your industry.", "industries"),
     ("Support and retainers", "Monitoring, security, updates and new features after launch.", "contact"),
     ("Affiliate programme", "Introduce businesses that need software and earn when they sign.", "affiliate"),
 ]

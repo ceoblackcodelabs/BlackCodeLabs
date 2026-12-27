@@ -73,8 +73,8 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
    <p class="qn">Sample projects shown.</p></div></div></section>
 
 <section class="value"><div class="wrap vgrid"><div class="vcards">
- <div class="vc c1"><div class="mini"><small>Enquiries captured this week</small><b>1,284 <i>leads</i></b></div></div>
- <div class="vc c2"><div class="list"><p>Follow-ups sent today</p>{% for code,name,loc,vol in hero_board|slice:":3" %}<div><span class="av a{{ forloop.counter }}">{{ code }}</span><span>{{ name }}<small>{{ loc }}</small></span><em>&#10003;</em></div>{% endfor %}</div></div>
+ <div class="vc c1"><div class="mini"><small>Delivered for clients</small><b>{{ data_counters.projects_delivered }}+ <i>projects</i></b></div></div>
+ <div class="vc c2"><div class="list"><p>In build this week</p>{% for code,name,loc,vol in hero_board|slice:":3" %}<div><span class="av a{{ forloop.counter }}">{{ code }}</span><span>{{ name }}<small>{{ loc }}</small></span><em>&#10003;</em></div>{% endfor %}</div></div>
  <div class="vc c3"><svg class="dsv" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8.2L28 12l-6.4 5.6L23.6 26 16 21.4 8.4 26l2-8.4L4 12l8.4-.8z" fill="currentColor"/></svg><span class="pillc">&#10003; Deployed, monitored</span></div></div>
  <div class="vtxt" data-r><p class="lead">{{ hc.VALUE_TEXT }}</p><div class="vstats"><div><b data-n="{{ data_counters.projects_delivered }}">0</b><span>Projects delivered</span></div><div><b data-n="{{ data_counters.happy_clients }}">0</b><span>% satisfaction</span></div><div><b data-n="{{ data_counters.returning_clients }}">0</b><span>Clients</span></div></div><a href="#how" class="dbtn white">How it works &rarr;</a><small class="smp">Cards show an illustrative preview.</small></div></div></section>
 <section id="how" class="sec"><div class="wrap"><div class="hh"><div data-r><p class="eb">How it works</p><h2><b>Brief us simply.</b> <i>Launch with confidence.</i></h2></div><p class="lead" data-r>You tell us what you need. We plan, build and stay on hand for what comes next.</p></div>
@@ -83,7 +83,6 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 <section class="deck" id="deck"><div class="stick"><svg class="deck-shade" aria-hidden="true" focusable="false"><defs><mask id="deck-window-mask" class="deck-window-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><text class="mega" x="0" y="50%" dominant-baseline="middle" fill="#000">{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;{{ hc.DECK_WORD }}&nbsp;&nbsp;&nbsp;&nbsp;</text></mask></defs><rect width="100%" height="100%" fill="#050505" fill-opacity="1" mask="url(#deck-window-mask)"/></svg>
  <div class="fpop">{% for c in clients %}{% if c.logo and forloop.counter0 < 12 %}<a class="fp fp{{ forloop.counter }}{% if c.slug == 'realty-boris' %} fpe{% elif c.slug == 'montaire-collection-property-management' or c.slug == 'topnotch-tints' or c.slug == 'imax-technologies' %} fpd{% endif %}" href="{{ c.url|default:'#' }}"{% if c.url %} target="_blank" rel="noopener"{% endif %} title="{{ c.title }}"><img src="{{ c.logo }}" alt="{{ c.title }}" loading="lazy"></a>{% endif %}{% endfor %}</div>
 </div></section>
-<section class="position"><p class="wrap big" id="pos">{{ hc.POSITIONING }}</p></section>
 
 <section id="about" class="sec"><div class="wrap">
  <div class="split"><h2 data-r>A <b>Nairobi</b> software studio built on trust.</h2><p class="lead" data-r>{{ hc.ABOUT }}</p></div>
