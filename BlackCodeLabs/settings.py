@@ -329,12 +329,13 @@ TELEGRAM_CHAT_ID = config('TELEGRAM_CHAT_ID', default='')
 SITE_DOMAIN = config('SITE_DOMAIN', default='blackcodelab.com')
 SITE_URL = config('SITE_URL', default=f'https://{SITE_DOMAIN}')
 SITE_NAME = 'BlackCodeLabs'
-
 # Paste the verification codes/meta tags Google Search Console and Bing
 # Webmaster Tools give you when you add the property — they render
 # automatically in the <head> once set.
 GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
-BING_SITE_VERIFICATION = config('BING_SITE_VERIFICATION', default='')
+BING_SITE_VERIFICATION = config('BING_SITE_VERIFICATION', default='FB67A03642BB6A7E28C25C3C010798EF')
+# GA4 measurement ID (G-XXXXXXXXXX); the gtag snippet renders only when set.
+GA_MEASUREMENT_ID = config('GA_MEASUREMENT_ID', default='')
 
 # Social links shown as icons in the footer. Leave any of these blank in your
 # environment to hide that icon — set real URLs before launch.

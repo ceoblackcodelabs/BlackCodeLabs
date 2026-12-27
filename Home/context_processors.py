@@ -25,6 +25,7 @@ def site_meta(request):
         "SITE_NAME": settings.SITE_NAME,
         "GOOGLE_SITE_VERIFICATION": settings.GOOGLE_SITE_VERIFICATION,
         "BING_SITE_VERIFICATION": settings.BING_SITE_VERIFICATION,
+        "GA_MEASUREMENT_ID": settings.GA_MEASUREMENT_ID,
         # Editable in admin → Site settings. The old names are kept so existing templates keep working.
         "SITE": site,
         "WHATSAPP_NUMBER": site.whatsapp_digits if site else settings.WHATSAPP_NUMBER,
