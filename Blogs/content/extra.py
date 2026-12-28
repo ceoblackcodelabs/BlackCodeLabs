@@ -168,7 +168,7 @@ TIMELINE = {
 def _build(niche, service, d):
     v, n = VOCAB[niche], NICHE_BY_SLUG[niche]
     title, sub, wa = CTA[service]
-    links = "".join(f'<li><a href="/Blogs/post/{s}/">{t}</a></li>' for s, t in FEATURE_LINKS[service])
+    links = "".join(f'<li><a href="/blogs/post/{s}/">{t}</a></li>' for s, t in FEATURE_LINKS[service])
     return post(
         niche, service, f"{PREFIX[niche]}-{SUFFIX[service]}", d["title"],
         f"{d['hook'].split('. ')[0]}. " + EXCERPT[service].format(aud=n["audience"]),

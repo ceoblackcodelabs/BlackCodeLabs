@@ -117,7 +117,9 @@ class HomePageView(TemplateView):
             cache.set("home_page_context", cached, CONTENT_CACHE_TTL)
 
         context.update(cached)
-        context.update(_home_sections(cached["data_counters"], cached["tech_services"]))
+        counter = cached["data_counters"]
+        counter.projects_delivered = SiteSettings.load().projects_delivered  # one editable, verifiable number
+        context.update(_home_sections(counter, cached["tech_services"]))
         context["clients"] = _clients()
         return context
 
@@ -429,7 +431,10 @@ class SolutionDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['related'] = Solution.objects.filter(is_active=True).exclude(pk=self.object.pk)[:3]
+        physical = {'infrastructure', 'cctv-surveillance', 'access-control', 'it-support'}
+        pool = Solution.objects.filter(is_active=True).exclude(pk=self.object.pk)
+        same = [s for s in pool if (s.slug in physical) == (self.object.slug in physical)]
+        context['related'] = (same + [s for s in pool if s not in same])[:3]
         return context
 
 # ---------------------------------------------------------------------------

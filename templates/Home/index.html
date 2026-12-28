@@ -2,7 +2,7 @@
 {% block body_attrs %} data-funnel="always"{% endblock body_attrs %}
 {% load static %}
 
-{% block title %}Software Development Company in Kenya | Web, Mobile &amp; API | BlackCodeLabs{% endblock title %}
+{% block title %}Software Development Company in Kenya | BlackCodeLabs{% endblock title %}
 {% block title_suffix %}{% endblock title_suffix %}
 {% block meta_description %}BlackCodeLabs is a Nairobi software development company building custom websites, web apps, mobile apps, APIs and M-Pesa integrations with Django and React Native. Transparent KES pricing. Free consultation.{% endblock meta_description %}
 {% block meta_keywords %}software development company Kenya, best software company in Kenya, web development Nairobi, mobile app developers Kenya, custom software development Kenya, M-Pesa integration developers, Django development agency, React Native developers Kenya, tech consultant Kenya, IT consultants Nairobi, BlackCodeLabs{% endblock meta_keywords %}
@@ -58,8 +58,8 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 <section id="hero">
   <canvas id="hero-canvas"></canvas>
   <div class="hero-inner">
-    <div class="hero-eyebrow">Custom Software Development Agency</div>
-    <h1 class="hero-h1">We build<br><em>digital</em><br>empires.</h1>
+    <div class="hero-eyebrow">Custom Software · AI ERPs · M-Pesa Systems</div>
+    <h1 class="hero-h1">Custom software<br><em>for Kenyan</em><br>businesses.</h1>
     <p class="hero-sub">BlackCodeLabs designs and engineers production-grade web platforms, mobile apps, and APIs for startups and growing businesses — built on Django and React Native, secure by default, and shipped fast.</p>
     <div class="hero-btns">
       <a href="{% url 'solutions' %}" class="btn btn-red btn-lg">Explore Solutions</a>
@@ -99,10 +99,10 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
 </div></section>
 
 <section class="value"><div class="wrap vgrid"><div class="vcards">
- <div class="vc c1"><div class="mini"><small>Delivered for clients</small><b>{{ data_counters.projects_delivered }}+ <i>projects</i></b></div></div>
+ <div class="vc c1"><div class="mini"><small>Delivered for clients</small><b>{{ SITE.projects_delivered }}+ <i>projects</i></b></div></div>
  <div class="vc c2"><div class="list"><p>In build this week</p>{% for code,name,loc,vol in hero_board|slice:":3" %}<div><span class="av a{{ forloop.counter }}">{{ code }}</span><span>{{ name }}<small>{{ loc }}</small></span><em>&#10003;</em></div>{% endfor %}</div></div>
  <div class="vc c3"><svg class="dsv" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8.2L28 12l-6.4 5.6L23.6 26 16 21.4 8.4 26l2-8.4L4 12l8.4-.8z" fill="currentColor"/></svg><span class="pillc">&#10003; Deployed, monitored</span></div></div>
- <div class="vtxt" data-r><p class="lead">{{ hc.VALUE_TEXT }}</p><div class="vstats"><div><b data-n="{{ data_counters.projects_delivered }}">0</b><span>Projects delivered</span></div><div><b data-n="{{ data_counters.happy_clients }}">0</b><span>% satisfaction</span></div><div><b data-n="{{ data_counters.returning_clients }}">0</b><span>Clients</span></div></div><a href="#how" class="dbtn white">How it works &rarr;</a><small class="smp">Cards show an illustrative preview.</small></div></div></section>
+ <div class="vtxt" data-r><p class="lead">{{ hc.VALUE_TEXT }}</p><div class="vstats"><div><b data-n="{{ SITE.projects_delivered }}">0</b><span>Projects delivered</span></div><div><b data-n="{{ sectors|length }}">0</b><span>Industries we build for</span></div><div><b data-n="{{ coverage|length }}">0</b><span>Core services</span></div></div><a href="#how" class="dbtn white">How it works &rarr;</a><small class="smp">Cards show an illustrative preview.</small></div></div></section>
 {% include "Home/partials/coverage.html" %}
 
 <section id="sectors" class="sec"><div class="wrap"><p class="eb" data-r>Industries</p><h2 data-r><b>Built for how you</b> <i>do business in Kenya.</i></h2>

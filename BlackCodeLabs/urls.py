@@ -11,7 +11,7 @@ Class-based views
     1. Add an import:  from other_app.views import Home
     2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
 Including another URLconf
-    1. Import the include() function: from django.urls import include, path
+    1. Import the include() function: from django.urls import re_path, include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 import re
@@ -31,7 +31,9 @@ urlpatterns = [
     path('devAdmin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
     path('projects/', include('Pitchs.urls')),
-    path("Blogs/", include("Blogs.urls")),
+    path("blogs/", include("Blogs.urls")),
+    # Old mixed-case URLs keep working: permanent redirect to the lowercase version.
+    re_path(r"^Blogs/(?P<rest>.*)$", Home_seo.legacy_blogs_redirect),
     path("affiliate/", include(("Affiliate.urls", "affiliate"), namespace="affiliate")),
     path('studio/', include('Studio.urls')),
     path('api/v1/services/', Home_api.services_collection, name='api_services'),

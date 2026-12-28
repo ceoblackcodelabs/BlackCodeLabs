@@ -30,7 +30,7 @@ def _render(f):
         "and give you a clear plan and price. Most businesses are live within a few weeks, with their existing data "
         "imported and their team trained.</p>",
         "<h2>Related features</h2>",
-        ul(*(f'<a href="/Blogs/post/{s}/">{_TITLE[s]}</a>' for s in f["related"] if s in _TITLE)),
+        ul(*(f'<a href="/blogs/post/{s}/">{_TITLE[s]}</a>' for s in f["related"] if s in _TITLE)),
         "<h2>Frequently asked questions</h2>",
         "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in f["faq"]),
         cta(t, sub, wa),

@@ -52,7 +52,7 @@ def llms_txt(request, full=False):
         f"- [Pricing]({u}/pricing/): fixed project prices in KES",
         f"- [Portfolio]({u}/portfolio/): client projects",
         f"- [Industries]({u}/industries/): software for specific industries",
-        f"- [Blog]({u}/Blogs/): guides on software, M-Pesa, SEO and automation in Kenya",
+        f"- [Blog]({u}/blogs/): guides on software, M-Pesa, SEO and automation in Kenya",
         f"- [Contact]({u}/contact/): free consultation",
         "",
         "## Solutions",
@@ -105,13 +105,19 @@ def indexnow_async(urls):
     threading.Thread(target=indexnow_submit, args=(urls,), daemon=True).start()
 
 
+def legacy_blogs_redirect(request, rest=""):
+    """/Blogs/... (old mixed-case URLs) -> /blogs/... with a permanent redirect."""
+    qs = request.META.get("QUERY_STRING", "")
+    return HttpResponsePermanentRedirect(f"/blogs/{rest}" + (f"?{qs}" if qs else ""))
+
+
 class CanonicalHostMiddleware:
-    """301 www.blackcodelab.com -> blackcodelab.com so only one version gets indexed."""
+    """301 www.blackcodelab.com and the old blackcodelabs.com domain -> blackcodelab.com (one indexed version)."""
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
         host = request.get_host().split(":")[0].lower()
-        if host == f"www.{settings.SITE_DOMAIN}":
+        if host in (f"www.{settings.SITE_DOMAIN}", "blackcodelabs.com", "www.blackcodelabs.com"):
             return HttpResponsePermanentRedirect(f"{settings.SITE_URL}{request.get_full_path()}")
         return self.get_response(request)

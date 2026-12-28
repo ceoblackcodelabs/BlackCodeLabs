@@ -1039,7 +1039,7 @@ nav.tucked{opacity:0;pointer-events:none}
   <div class="contact-inner">
     <div class="contact-info-block reveal-left">
       {% if SITE.info_email %}<div class="contact-detail"><div class="contact-detail-label">General</div><div class="contact-detail-val"><a href="mailto:{{ SITE.info_email }}">{{ SITE.info_email }}</a></div></div>{% endif %}
-      <div class="contact-detail"><div class="contact-detail-label">CEO</div><div class="contact-detail-val"><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></div></div>
+      {% if SITE.email != SITE.info_email %}<div class="contact-detail"><div class="contact-detail-label">CEO</div><div class="contact-detail-val"><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></div></div>{% endif %}
       <div class="contact-detail"><div class="contact-detail-label">Phone</div><div class="contact-detail-val"><a href="tel:{{ SITE.phone_tel }}">{{ SITE.phone_display }}</a></div></div>
       <div class="contact-detail"><div class="contact-detail-label">Address</div><div class="contact-detail-val">{{ SITE.location }}</div></div>
       <div class="hero-cta" style="justify-content:flex-start;animation:none"><a href="{% url 'contact_card' %}" class="btn-primary save-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save My Contact</a></div>

@@ -142,7 +142,7 @@ class FunnelTests(TestCase):
     def test_feature_guide_renders_with_faq_and_industry_links(self):
         self.seed()
         slug = FEATURE_POSTS[0]["slug"]
-        r = self.client.get(f"/Blogs/post/{slug}/")
+        r = self.client.get(f"/blogs/post/{slug}/")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, '"FAQPage"')
         for n in NICHES:
@@ -153,7 +153,7 @@ class FunnelTests(TestCase):
         self.seed()
         slugs = set(Post.objects.values_list("slug", flat=True))
         for p in ALL_POSTS + FEATURE_POSTS:
-            for target in re.findall(r'href="/Blogs/post/([^/"]+)/"', p["body"]):
+            for target in re.findall(r'href="/blogs/post/([^/"]+)/"', p["body"]):
                 self.assertIn(target, slugs, f"{p['slug']} links to missing post {target}")
 
     def test_nav_has_quote_button_and_no_registration(self):
@@ -181,7 +181,7 @@ class FunnelTests(TestCase):
         self.assertContains(r, "hello@example.com")
         self.assertContains(r, "https://instagram.com/bcl-test")
         self.assertNotContains(r, "on YouTube")  # empty profile is hidden
-        r = self.client.get(f"/Blogs/post/{ALL_POSTS[0]['slug']}/")
+        r = self.client.get(f"/blogs/post/{ALL_POSTS[0]['slug']}/")
         self.assertContains(r, "https://wa.me/254733444555?text=")
         self.assertContains(r, 'href="tel:+254700111222"')
         self.assertNotContains(r, "[[")

@@ -85,7 +85,7 @@
   <h2>Related solutions</h2>
   <div class="sd-rel-grid">
     {% for r in related %}
-    <a class="sd-rel" href="{{ r.get_absolute_url }}">{{ r.icon_emoji }}<b>{{ r.title }}</b><span>{{ r.short_description }}</span></a>
+    <a class="sd-rel" href="{{ r.get_absolute_url }}">{{ r.icon_emoji }}<b>{{ r.title }}</b><span>{{ r.short_description|truncatechars:85 }}</span></a>
     {% endfor %}
   </div>
 </div>

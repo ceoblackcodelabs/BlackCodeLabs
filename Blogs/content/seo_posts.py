@@ -27,7 +27,7 @@ POSTS = [
             "<p>The contract should say that you own the source code, the design files, the domain and the hosting account. Avoid arrangements where the developer registers your domain in their name or keeps the only copy of the code. If the relationship ends, you should be able to take the project elsewhere in a day.</p>",
             fig("photo-developer-code", "A good development partner can show you the code, the process and the live result"),
             "<h2>4. Check for real local integration experience</h2>",
-            "<p>Kenyan businesses run on M-Pesa, SMS, WhatsApp and KRA-compliant invoicing. Ask who on the team has actually shipped a Daraja STK Push integration, handled callbacks that arrive twice, and reconciled payments. Our <a href=\"/Blogs/post/mpesa-daraja-stk-push-integration-guide/\">M-Pesa STK Push guide</a> shows the level of detail you should expect.</p>",
+            "<p>Kenyan businesses run on M-Pesa, SMS, WhatsApp and KRA-compliant invoicing. Ask who on the team has actually shipped a Daraja STK Push integration, handled callbacks that arrive twice, and reconciled payments. Our <a href=\"/blogs/post/mpesa-daraja-stk-push-integration-guide/\">M-Pesa STK Push guide</a> shows the level of detail you should expect.</p>",
             "<h2>5. Ask what happens after launch</h2>",
             "<p>Software needs hosting care, backups, security updates and small changes every month. Ask what support is included, how quickly they respond, and what a maintenance plan costs. A company that disappears after the final invoice has not built you a system; it has built you a liability.</p>",
             "<h2>6. Talk to past clients</h2>",

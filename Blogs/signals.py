@@ -34,4 +34,4 @@ def ping_indexnow(sender, instance, **kwargs):
     if instance.status == "published":
         from django.conf import settings
         from Home.seo import indexnow_async
-        indexnow_async([f"{settings.SITE_URL}{instance.get_absolute_url()}", f"{settings.SITE_URL}/Blogs/"])
+        indexnow_async([f"{settings.SITE_URL}{instance.get_absolute_url()}", f"{settings.SITE_URL}/blogs/"])

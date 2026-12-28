@@ -934,7 +934,7 @@ class SiteSettings(models.Model):
     CACHE_KEY = "site_settings_v1"
 
     # Contact
-    email = models.EmailField("Main email", default="ceoblackcodelabs@gmail.com")
+    email = models.EmailField("Main email", default="info@blackcodelab.com")
     sales_email = models.EmailField("Sales email", blank=True, help_text="Optional. Shown on the contact page if set.")
     phone = models.CharField("Call number", max_length=20, default="+254181405430",
                              help_text="International format, e.g. +254712345678. Used for every “Call us” button.")
@@ -957,7 +957,7 @@ class SiteSettings(models.Model):
     city = models.CharField(max_length=80, default="Nairobi")
     country_code = models.CharField(max_length=2, default="KE")
     map_url = models.URLField("Google Maps link", blank=True)
-    remote_note = models.CharField("Location note", max_length=120, default="Remote-first · Serving clients across Kenya and beyond",
+    remote_note = models.CharField("Location note", max_length=120, default="Based in Nairobi · Serving East Africa and clients worldwide",
                                    blank=True)
 
     # Hours

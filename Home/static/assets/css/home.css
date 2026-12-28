@@ -789,7 +789,7 @@ html,body{overflow-x:clip}
 .dq .hero-inner{position:relative;z-index:2;max-width:820px}
 .dq .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-m);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
 .dq .hero-eyebrow::before{content:'';width:18px;height:1px;background:var(--accent)}
-.dq .hero-h1{font-family:var(--font-d);font-size:clamp(2.8rem,10vw,7rem);font-weight:900;line-height:1.02;letter-spacing:-.025em;max-width:none}
+.dq .hero-h1{font-family:var(--font-d);font-size:clamp(2.3rem,6.4vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-.025em;max-width:none}
 .dq .hero-h1 em{font-style:italic;color:var(--accent)}
 .dq .hero-sub{margin-top:1.4rem;font-size:clamp(.9rem,2.5vw,1.05rem);color:var(--text2);max-width:480px;line-height:1.75}
 .dq .hero-btns{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.8rem}
@@ -874,7 +874,7 @@ html.dq-ready .dq .hero-scroll{animation:dq-fUp 1s var(--ease) 1s forwards}
 .dq h1 i,.dq h2 i,.dq h1 .ac{color:#8f8f8f}
 .dq .eb,.dq .dbtn{font-family:var(--font-m);letter-spacing:.16em;text-transform:uppercase;font-weight:600}
 .dq .btn-red,.dq .btn-red:hover{color:#050505}
-.dq .hero-h1{font-weight:400;letter-spacing:.02em;line-height:.95;font-size:clamp(3.4rem,11vw,8rem)}
+.dq .hero-h1{font-weight:400;letter-spacing:.02em;line-height:.95;font-size:clamp(2.8rem,7.6vw,6rem)}
 .dq .hero-h1 em{font-style:normal;color:#8f8f8f}
 
 /* collabs popup: logo bubbles replace the card deck */
