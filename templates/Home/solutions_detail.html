@@ -1,9 +1,9 @@
 {% extends 'Home/base.html' %}
-{% load static %}
+{% load static seo_tags %}
 
 {% block title %}{{ solution.title }} in Kenya | BlackCodeLabs{% endblock %}
 {% block title_suffix %}{% endblock title_suffix %}
-{% block meta_description %}{{ solution.short_description|truncatechars:158 }}{% endblock meta_description %}
+{% block meta_description %}{{ solution.short_description|seo_desc:155 }}{% endblock meta_description %}
 {% block canonical_url %}{{ SITE_URL }}{{ solution.get_absolute_url }}{% endblock canonical_url %}
 {% block og_title %}{{ solution.title }} | BlackCodeLabs{% endblock og_title %}
 {% block og_description_inner %}{{ solution.short_description }}{% endblock og_description_inner %}
@@ -20,9 +20,20 @@
   "description": "{{ solution.short_description|escapejs }}",
   "url": "{{ SITE_URL }}{{ solution.get_absolute_url }}",
   "provider": {"@id": "{{ SITE_URL }}/#organization"},
-  "areaServed": {"@type": "Country", "name": "Kenya"}
+  "areaServed": {"@type": "Country", "name": "Kenya"},
+  "serviceType": "{{ solution.title|escapejs }}",
+  "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL }}/contact/"}
 }
 </script>
+{% if extras %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for q,a in extras.faq %}
+    {"@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ a|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>{% endif %}
 {% endblock structured_data %}
 
 {% block injectcss %}
@@ -40,6 +51,13 @@
 .sd-feat{list-style:none;display:flex;flex-direction:column;gap:.75rem}
 .sd-feat li{display:flex;gap:.7rem;font-size:.88rem;color:var(--text2);line-height:1.5}
 .sd-feat li::before{content:'✓';color:var(--accent);flex-shrink:0}
+.sd-steps{list-style:none;counter-reset:s;display:grid;gap:.9rem}
+.sd-steps li{counter-increment:s;display:flex;gap:.9rem;font-size:.9rem;color:var(--text2);line-height:1.6}
+.sd-steps li::before{content:counter(s);flex-shrink:0;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-family:var(--font-m);font-size:.75rem;color:var(--text)}
+.sd-steps b{display:block;color:var(--text)}
+.sd-faq details{border-bottom:1px solid var(--border);padding:.9rem 0}
+.sd-faq summary{cursor:pointer;font-weight:600;color:var(--text)}
+.sd-faq p{margin-top:.6rem}
 .sd-actions{display:flex;flex-direction:column;gap:.8rem;margin-top:1.8rem}
 .btn-wa{background:#25d366;color:#04210f;border:1px solid #25d366}
 .btn-wa:hover{background:#1ebe5b;color:#04210f}
@@ -78,6 +96,20 @@
       {% for f in solution.get_features_list %}<li>{{ f }}</li>{% endfor %}
     </ul>
   </div>
+  {% if extras %}
+  <div class="sd-card reveal">
+    <h2>Who this is for</h2>
+    <p>{{ extras.who }}</p>
+  </div>
+  <div class="sd-card reveal">
+    <h2>How we work</h2>
+    <ol class="sd-steps">{% for name, text in extras.steps %}<li><div><b>{{ name }}</b>{{ text }}</div></li>{% endfor %}</ol>
+  </div>
+  <div class="sd-card reveal sd-faq">
+    <h2>Common questions</h2>
+    {% for q, a in extras.faq %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+  </div>
+  {% endif %}
 </div>
 
 {% if related %}
@@ -85,7 +117,7 @@
   <h2>Related solutions</h2>
   <div class="sd-rel-grid">
     {% for r in related %}
-    <a class="sd-rel" href="{{ r.get_absolute_url }}">{{ r.icon_emoji }}<b>{{ r.title }}</b><span>{{ r.short_description|truncatechars:85 }}</span></a>
+    <a class="sd-rel" href="{{ r.get_absolute_url }}">{{ r.icon_emoji }}<b>{{ r.title }}</b><span>{{ r.short_description|clip_words:85 }}</span></a>
     {% endfor %}
   </div>
 </div>

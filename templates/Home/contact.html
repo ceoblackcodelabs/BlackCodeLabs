@@ -3,8 +3,38 @@
 {% block body_attrs %} data-funnel="off"{% endblock body_attrs %}
 {% load static %}
 
-{% block title %}Contact BlackCodeLabs | Get a Free Software Quote in Kenya{% endblock %}
-{% block meta_description %}Talk to BlackCodeLabs about your website, app or software project. Call {{ SITE.phone_display }} or WhatsApp {{ SITE.whatsapp_display }} for a free consultation and a fixed-price quote in KES.{% endblock meta_description %}
+{% block title %}Contact BlackCodeLabs | Free Software Quote in Kenya{% endblock %}
+{% block title_suffix %}{% endblock title_suffix %}
+{% block meta_description %}Talk to BlackCodeLabs about your website, app or software project. Call {{ SITE.phone_display }} or WhatsApp {{ SITE.whatsapp_display }} for a free quote in KES.{% endblock meta_description %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "{{ SITE_URL }}/contact/#page",
+      "url": "{{ SITE_URL }}/contact/",
+      "name": "Contact BlackCodeLabs",
+      "about": {"@id": "{{ SITE_URL }}/#organization"},
+      "isPartOf": {"@id": "{{ SITE_URL }}/#website"},
+      "inLanguage": "en-KE"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ SITE_URL }}/contact/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "How quickly will you respond?", "acceptedAnswer": {"@type": "Answer", "text": "We respond to all enquiries within 4–8 business hours. For urgent matters, email us directly and mark your subject line URGENT."}},
+        {"@type": "Question", "name": "Do you work with clients outside Kenya?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. We are based in Nairobi and work with clients across East Africa, Europe, North America and beyond. Calls and video meetings happen in Nairobi time (EAT, UTC+3), and we can arrange a time that suits your time zone."}},
+        {"@type": "Question", "name": "Is the initial consultation free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free and carries no obligation. We'll give you honest advice even if we turn out not to be the right fit."}},
+        {"@type": "Question", "name": "What happens after I submit this form?", "acceptedAnswer": {"@type": "Answer", "text": "Your message goes to our project intake team. Within 24 hours you'll receive a personalised response — not a template — addressing your specific needs and suggesting next steps."}}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock structured_data %}
 
 {% block injectcss %}
 <style>
@@ -120,7 +150,7 @@
       <p class="info-intro">We'd love to <em>hear</em> from you.</p>
       <p class="info-body">Whether you have a fully scoped brief or a rough idea, we're here to help you shape it into something exceptional. No jargon, no pressure.</p>
       <div class="info-cards">
-        <div class="info-card"><div class="info-ic">📧</div><div><h4>Email</h4><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>{% if SITE.sales_email %}<br><a href="mailto:{{ SITE.sales_email }}">{{ SITE.sales_email }}</a>{% endif %}</div></div>
+        <div class="info-card"><div class="info-ic">📧</div><div><h4>Email</h4><!--email_off--><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>{% if SITE.sales_email %}<br><a href="mailto:{{ SITE.sales_email }}">{{ SITE.sales_email }}</a>{% endif %}<!--/email_off--></div></div>
         <div class="info-card"><div class="info-ic">📞</div><div><h4>Phone</h4><a href="tel:{{ SITE.phone_tel }}">{{ SITE.phone_display }}</a></div></div>
         <div class="info-card"><div class="info-ic">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/{{ SITE.whatsapp_digits }}?text={{ SITE.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ SITE.whatsapp_display }}</a></div></div>
         <div class="info-card"><div class="info-ic">📍</div><div><h4>Location</h4>{% if SITE.map_url %}<a href="{{ SITE.map_url }}" target="_blank" rel="noopener">{{ SITE.location }}</a>{% else %}<p>{{ SITE.location }}</p>{% endif %}{% if SITE.street_address %}<p>{{ SITE.street_address }}</p>{% endif %}{% if SITE.remote_note %}<p>{{ SITE.remote_note }}</p>{% endif %}</div></div>

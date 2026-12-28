@@ -41,3 +41,22 @@ def clear_pricing_cache(sender, **kwargs):
 @receiver([post_save, post_delete], sender=PortfolioProject)
 def clear_portfolio_cache(sender, **kwargs):
     _clear("portfolio_featured_projects")
+
+
+# ---- IndexNow: tell Bing and AI search the moment public content changes -------------------------------------
+from django.conf import settings as _settings  # noqa: E402
+
+from .models import Solution, SiteSettings  # noqa: E402
+from .seo import indexnow_async  # noqa: E402
+
+
+@receiver(post_save, sender=PortfolioProject)
+@receiver(post_save, sender=Solution)
+def ping_indexnow_content(sender, instance, **kwargs):
+    if getattr(instance, "is_active", True):
+        indexnow_async([f"{_settings.SITE_URL}{instance.get_absolute_url()}"])
+
+
+@receiver(post_save, sender=SiteSettings)
+def ping_indexnow_site(sender, instance, **kwargs):
+    indexnow_async([f"{_settings.SITE_URL}/", f"{_settings.SITE_URL}/contact/"])

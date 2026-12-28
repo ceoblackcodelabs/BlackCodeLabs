@@ -46,6 +46,7 @@ class Post(models.Model):
     service = models.CharField(max_length=30, blank=True, default="", choices=SERVICE_CHOICES,
                                help_text="Which of our offers the post is about (used by the pop-up redirect).")
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True, null=True, editable=False)
     likes = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="liked_posts", blank=True)
 
     class Meta:

@@ -4,7 +4,7 @@
 
 {% block title %}Software Development Company in Kenya | BlackCodeLabs{% endblock title %}
 {% block title_suffix %}{% endblock title_suffix %}
-{% block meta_description %}BlackCodeLabs is a Nairobi software development company building custom websites, web apps, mobile apps, APIs and M-Pesa integrations with Django and React Native. Transparent KES pricing. Free consultation.{% endblock meta_description %}
+{% block meta_description %}Nairobi software company building custom websites, web apps, mobile apps, APIs and M-Pesa integrations. Transparent KES pricing. Free consultation.{% endblock meta_description %}
 {% block meta_keywords %}software development company Kenya, best software company in Kenya, web development Nairobi, mobile app developers Kenya, custom software development Kenya, M-Pesa integration developers, Django development agency, React Native developers Kenya, tech consultant Kenya, IT consultants Nairobi, BlackCodeLabs{% endblock meta_keywords %}
 {% block og_title %}BlackCodeLabs — We Build Digital Empires | Software Company in Kenya{% endblock og_title %}
 {% block og_description_inner %}We design and engineer custom web platforms, mobile apps, and APIs — built to scale, secure by default, and shipped fast.{% endblock og_description_inner %}
@@ -15,29 +15,30 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "{{ SITE_URL }}/#service",
-  "name": "BlackCodeLabs",
-  "url": "{{ SITE_URL }}/",
-  "image": "{{ SITE_URL }}{% static 'assets/images/og-image.jpg' %}",
-  "description": "Custom software development agency in Kenya specialising in web platforms, mobile apps, APIs, M-Pesa integrations and automation, built with Django and React Native.",
-  "priceRange": "KES 35,000 - KES 1,500,000+",
-  "currenciesAccepted": "KES",
-  "paymentAccepted": "M-Pesa, Bank Transfer, Card",
-  "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
-  "areaServed": [{"@type": "Country", "name": "Kenya"}, {"@type": "Place", "name": "East Africa"}],
-  "knowsAbout": ["Web Development", "Mobile App Development", "API Development", "M-Pesa Integration", "Django", "React Native", "Software Consulting"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Software Development Services",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website & Web App Development"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mobile App Development (iOS & Android)"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "API & Backend Engineering"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "M-Pesa & Payment Integration"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Technology Consulting"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@id": "{{ SITE_URL }}/#organization",
+      "knowsAbout": ["Web Development", "Mobile App Development", "API Development", "M-Pesa Integration", "Django", "React Native", "AI Automation", "Cybersecurity"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Software Development Services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website & Web App Development"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mobile App Development (iOS & Android)"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "API & Backend Engineering"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "M-Pesa & Payment Integration"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Technology Consulting"}}
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ SITE_URL }}/#faq",
+      "mainEntity": [{% for q,a in hc.FAQ %}
+        {"@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ a|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}
+      ]
+    }
+  ]
 }
 </script>
 {% endblock structured_data %}
@@ -128,7 +129,7 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
   <textarea name="message" rows="4" placeholder="What would you like to build?" required></textarea><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="dbtn primary">Send message</button><p id="msg" role="status"></p></form></div>
 </section>
 <section id="faq" class="sec"><div class="wrap faqg"><div class="faql" data-r><p class="eb">FAQ</p><h2><b>Questions,</b> <i>answered.</i></h2>
- <div class="still glass"><h3>Still deciding?</h3><p>Tell us what you need and an engineer will reply.</p><div class="row"><a class="dbtn primary" href="{% url 'contact' %}" data-bcl-quote>Talk to us &rarr;</a>{% if SITE.email %}<a class="dbtn" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>{% endif %}</div></div></div>
+ <div class="still glass"><h3>Still deciding?</h3><p>Tell us what you need and an engineer will reply.</p><div class="row"><a class="dbtn primary" href="{% url 'contact' %}" data-bcl-quote>Talk to us &rarr;</a>{% if SITE.email %}<!--email_off--><a class="dbtn" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a><!--/email_off-->{% endif %}</div></div></div>
  <div class="faq" data-r>{% for q,a in hc.FAQ %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div></div></section>
 <section id="insights" class="sec"><div class="wrap"><div class="hh"><div data-r><p class="eb">Insights</p><h2><b>Ideas from</b> <i>the studio.</i></h2></div><a class="dbtn white" href="{% url 'blog:list' %}" data-r>See more &rarr;</a></div>
  <div class="grid4 mt">{% for p in latest_posts %}<article class="ins i{{ forloop.counter }}" data-r><img class="section-photo" src="{{ p.cover }}" alt="" aria-hidden="true" loading="lazy"><small>{{ p.category.name|default:"Article" }}</small><svg class="dsv" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 6 9 10.500 9 15a9 9 0 0 1-18 0c0-4.500 4-9 9-15z" fill="currentColor"/></svg><div><h3>{{ p.title|truncatechars:78 }}</h3><a class="meta" href="{{ p.get_absolute_url }}">Read article &rarr;</a></div></article>{% endfor %}</div></div></section>

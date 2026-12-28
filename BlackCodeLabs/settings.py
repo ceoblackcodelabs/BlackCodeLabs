@@ -80,6 +80,8 @@ SOCIALACCOUNT_PROVIDERS = {
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'Home.seo.CanonicalHostMiddleware',             # www -> apex 301
+    'Home.seo.CanonicalPathMiddleware',             # /Pricing/ and //pricing/ -> /pricing/ (301)
+    'Home.seo.SecurityHeadersMiddleware',           # Permissions-Policy
     'whitenoise.middleware.WhiteNoiseMiddleware',   # must sit right after security
     'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

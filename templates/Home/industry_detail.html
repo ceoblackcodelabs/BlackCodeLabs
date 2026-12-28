@@ -1,9 +1,9 @@
 {% extends 'Home/base.html' %}
-{% load static %}
+{% load static seo_tags %}
 
-{% block title %}AI Systems & Software for {{ niche.display }} in Kenya{% endblock %}
+{% block title %}Software for {{ niche.display|seo_title:34 }} in Kenya{% endblock %}
 {% block title_suffix %} | BlackCodeLabs{% endblock title_suffix %}
-{% block meta_description %}{{ niche.headline }} {{ niche.intro|truncatechars:120 }}{% endblock meta_description %}
+{% block meta_description %}{% filter seo_desc:155 %}{{ niche.headline }} {{ niche.intro }}{% endfilter %}{% endblock meta_description %}
 {% block canonical_url %}{{ SITE_URL }}{% url 'industry_detail' niche.slug %}{% endblock canonical_url %}
 {% block og_title %}{{ niche.headline }} | {{ niche.name }} | BlackCodeLabs{% endblock og_title %}
 {% block og_description_inner %}{{ niche.intro }}{% endblock og_description_inner %}

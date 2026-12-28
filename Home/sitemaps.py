@@ -1,7 +1,30 @@
+import datetime
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from .models import Solution, PortfolioProject
+
+
+def _file_date(*relative):
+    """Date a template last changed on disk: an honest 'last modified' for pages with no database record."""
+    times = [Path(settings.BASE_DIR, r).stat().st_mtime for r in relative if Path(settings.BASE_DIR, r).exists()]
+    return datetime.datetime.fromtimestamp(max(times), tz=datetime.timezone.utc) if times else None
+
+
+_STATIC_FILES = {
+    "home": ("templates/Home/index.html", "Home/home_content.py"),
+    "solutions": ("templates/Home/solutions.html",),
+    "pricing": ("templates/Home/pricing.html",),
+    "portfolio": ("templates/Home/portfolio.html",),
+    "affiliate": ("templates/Affiliates/affiliate.html",),
+    "contact": ("templates/Home/contact.html",),
+    "qr_generator": ("templates/Home/qr_generator.html",),
+    "blog:list": ("Blogs/templates/blog/post_list.html",),
+    "industries": ("templates/Home/industries.html", "Home/niches.py"),
+}
 
 
 class StaticViewSitemap(Sitemap):
@@ -18,6 +41,9 @@ class StaticViewSitemap(Sitemap):
 
     def priority(self, item):
         return 1.0 if item == "home" else 0.7
+
+    def lastmod(self, item):
+        return _file_date(*_STATIC_FILES.get(item, ()))
 
 
 class SolutionSitemap(Sitemap):
@@ -63,7 +89,7 @@ class BlogSitemap(Sitemap):
         return reverse("blog:detail", kwargs={"slug": obj.slug})
 
     def lastmod(self, obj):
-        return obj.published_at
+        return obj.updated_at or obj.published_at
 
 
 class IndustrySitemap(Sitemap):
@@ -76,6 +102,9 @@ class IndustrySitemap(Sitemap):
 
     def location(self, item):
         return reverse("industry_detail", args=[item])
+
+    def lastmod(self, item):
+        return _file_date("templates/Home/industry_detail.html", "Home/niches.py")
 
 
 sitemaps = {

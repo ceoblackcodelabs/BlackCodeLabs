@@ -1,11 +1,12 @@
 """SEO / AI-discovery plumbing: robots.txt, llms.txt, IndexNow, www redirect."""
 import json
+import re
 import threading
 import urllib.request
 
 from django.conf import settings
 from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect
-from django.urls import reverse
+from django.urls import Resolver404, resolve, reverse
 
 AI_BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
@@ -28,9 +29,12 @@ def robots_txt(request):
 
 def llms_txt(request, full=False):
     """Plain-markdown site summary for AI assistants (llmstxt.org convention)."""
-    from Home.models import Solution
+    from Home.models import Solution, SiteSettings, PortfolioProject
+    from Home.niches import NICHES
+    from Home import home_content as hc
     from Blogs.models import Post
     u = settings.SITE_URL
+    site = SiteSettings.load()
     L = [
         "# BlackCodeLabs",
         "",
@@ -40,11 +44,19 @@ def llms_txt(request, full=False):
         "",
         "## Facts",
         "- Name: BlackCodeLabs (also written BlackCodeLabs Kenya, domain blackcodelab.com)",
-        "- Location: Nairobi, Kenya. Serves clients across East Africa and internationally.",
+        f"- Location: {site.location}. Serves clients across East Africa and internationally.",
         "- Stack: Django, React, React Native, PostgreSQL, M-Pesa Daraja API, WhatsApp and AI automation.",
         "- Pricing starts around KES 45,000 for a business website, KES 150,000 for a custom web platform "
         "or store with M-Pesa, and KES 450,000 for a mobile app with backend. See the pricing page.",
-        f"- Contact: {u}/contact/",
+        f"- Projects delivered: {site.projects_delivered}+",
+        "",
+        "## Contact",
+        f"- Email: {site.email}",
+        f"- Phone: {site.phone_display}",
+        f"- WhatsApp: {site.whatsapp_display} (https://wa.me/{site.whatsapp_digits})",
+        f"- Hours ({site.hours_timezone}): Mon-Fri {site.hours_weekdays}; Sat {site.hours_saturday}; Sun {site.hours_sunday}",
+        f"- Typical response time: {site.response_time}",
+        f"- Contact page: {u}/contact/",
         "",
         "## Key pages",
         f"- [Home]({u}/): overview of services and work",
@@ -59,6 +71,18 @@ def llms_txt(request, full=False):
     ]
     for s in Solution.objects.filter(is_active=True):
         L.append(f"- [{s.title}]({u}{reverse('solution_detail', kwargs={'slug': s.slug})}): {s.short_description}")
+    L += ["", "## Industries we build for"]
+    for n in NICHES:
+        L.append(f"- [{n['name']}]({u}{reverse('industry_detail', args=[n['slug']])})")
+    L += ["", "## Portfolio"]
+    for p in PortfolioProject.objects.filter(is_active=True):
+        L.append(f"- [{p.title}]({u}{p.get_absolute_url()}): {p.summary}")
+    L += ["", "## Frequently asked questions"]
+    for q, a in hc.FAQ:
+        L.append(f"- **{q}** {a}")
+    sameas = site.same_as
+    if sameas:
+        L += ["", "## Official profiles"] + [f"- {x}" for x in sameas]
     L += ["", "## Recent articles"]
     posts = Post.objects.filter(status="published").order_by("-published_at")
     for p in posts[: (200 if full else 25)]:
@@ -88,7 +112,7 @@ def indexnow_submit(urls):
         "urlList": urls[:10000],
     }).encode()
     # Some shared-host IPs get 403 from one endpoint; try the next.
-    for endpoint in ("https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"):
+    for endpoint in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow", "https://yandex.com/indexnow"):
         req = urllib.request.Request(endpoint, data=body, headers={
             "Content-Type": "application/json; charset=utf-8", "User-Agent": "BlackCodeLabs-IndexNow/1.0"})
         try:
@@ -109,6 +133,40 @@ def legacy_blogs_redirect(request, rest=""):
     """/Blogs/... (old mixed-case URLs) -> /blogs/... with a permanent redirect."""
     qs = request.META.get("QUERY_STRING", "")
     return HttpResponsePermanentRedirect(f"/blogs/{rest}" + (f"?{qs}" if qs else ""))
+
+
+class CanonicalPathMiddleware:
+    """/Pricing/, /BLOGS/ and //pricing/ -> one 301 to the lowercase single-slash URL (only if that URL exists)."""
+    SKIP = ("/static/", "/media/", "/devadmin/", "/accounts/", "/api/", "/studio/", "/qr-code/image")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        path = request.path
+        if path.startswith(("/static/", "/media/")):
+            return self.get_response(request)
+        fixed = re.sub(r"/{2,}", "/", path).lower()
+        if fixed != path and not fixed.startswith(self.SKIP):
+            try:
+                resolve(fixed)
+            except Resolver404:
+                pass
+            else:
+                qs = request.META.get("QUERY_STRING", "")
+                return HttpResponsePermanentRedirect(fixed + (f"?{qs}" if qs else ""))
+        return self.get_response(request)
+
+
+class SecurityHeadersMiddleware:
+    """Adds headers Django does not send by default (HSTS is switched on in Cloudflare instead)."""
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+        return response
 
 
 class CanonicalHostMiddleware:

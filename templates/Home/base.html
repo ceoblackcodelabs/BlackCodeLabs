@@ -209,7 +209,7 @@
         <h5 style="margin-top:1.5rem;">Contact</h5>
         <ul>
           <li><a href="{% url "contact" %}">Get in Touch</a></li>
-          <li><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></li>
+          <li><!--email_off--><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a><!--/email_off--></li>
           <li><a href="tel:{{ SITE.phone_tel }}">{{ SITE.phone_display }}</a></li>
           {% if SITE.location %}<li>{% if SITE.map_url %}<a href="{{ SITE.map_url }}" target="_blank" rel="noopener">{{ SITE.location }}</a>{% else %}<span>{{ SITE.location }}</span>{% endif %}</li>{% endif %}
           {% if SITE.google_reviews %}<li><a href="{{ SITE.google_reviews }}" target="_blank" rel="noopener">Review us on Google</a></li>{% endif %}

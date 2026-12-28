@@ -980,6 +980,10 @@ class SiteSettings(models.Model):
     facebook = models.URLField(blank=True)
     tiktok = models.URLField("TikTok", blank=True)
     google_reviews = models.URLField("Google reviews link", blank=True)
+    profile_links = models.TextField(
+        "Other profile links", blank=True,
+        help_text="One web address per line: Google Business Profile, Bing Places, Apple Business Connect, Clutch, "
+                  "GoodFirms, LinkedIn company page. Shared with Google and AI search as proof these profiles are yours.")
 
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -1025,6 +1029,13 @@ class SiteSettings(models.Model):
     @property
     def whatsapp_display(self):
         return _pretty_phone(self.whatsapp_digits)
+
+    @property
+    def same_as(self):
+        """Every profile URL that proves who we are (socials plus the directory listings), de-duplicated."""
+        urls = [u for _, u in self.socials]
+        urls += [l.strip() for l in (self.profile_links or "").splitlines() if l.strip().startswith("http")]
+        return list(dict.fromkeys(urls))
 
     @property
     def socials(self):

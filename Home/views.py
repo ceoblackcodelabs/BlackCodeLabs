@@ -434,6 +434,8 @@ class SolutionDetailView(DetailView):
         physical = {'infrastructure', 'cctv-surveillance', 'access-control', 'it-support'}
         pool = Solution.objects.filter(is_active=True).exclude(pk=self.object.pk)
         same = [s for s in pool if (s.slug in physical) == (self.object.slug in physical)]
+        from .solution_content import SOLUTION_EXTRAS
+        context['extras'] = SOLUTION_EXTRAS.get(self.object.slug)
         context['related'] = (same + [s for s in pool if s not in same])[:3]
         return context
 

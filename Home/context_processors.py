@@ -34,6 +34,6 @@ def site_meta(request):
         "SOCIAL_GITHUB": site.github if site else settings.SOCIAL_GITHUB,
         "SOCIAL_INSTAGRAM": site.instagram if site else settings.SOCIAL_INSTAGRAM,
         "SOCIAL_YOUTUBE": site.youtube if site else settings.SOCIAL_YOUTUBE,
-        "SOCIAL_LINKS": [u for _, u in site.socials] if site else [],
+        "SOCIAL_LINKS": site.same_as if site else [],
         "FUNNEL_CONFIG": _FUNNEL,
     }
