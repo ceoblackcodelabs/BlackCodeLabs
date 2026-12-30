@@ -336,6 +336,9 @@ SITE_NAME = 'BlackCodeLabs'
 # Webmaster Tools give you when you add the property — they render
 # automatically in the <head> once set.
 GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
+# Google reviews on the home page (see Home/google_reviews.py). Empty key = use the numbers from Site settings.
+GOOGLE_PLACES_API_KEY = config('GOOGLE_PLACES_API_KEY', default='')
+GOOGLE_PLACE_ID = config('GOOGLE_PLACE_ID', default='')
 BING_SITE_VERIFICATION = config('BING_SITE_VERIFICATION', default='FB67A03642BB6A7E28C25C3C010798EF')
 # GA4 measurement ID (G-XXXXXXXXXX); the gtag snippet renders only when set.
 GA_MEASUREMENT_ID = config('GA_MEASUREMENT_ID', default='')

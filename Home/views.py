@@ -121,6 +121,8 @@ class HomePageView(TemplateView):
         counter.projects_delivered = SiteSettings.load().projects_delivered  # one editable, verifiable number
         context.update(_home_sections(counter, cached["tech_services"]))
         context["clients"] = _clients()
+        from .google_reviews import google_context
+        context["google"] = google_context(SiteSettings.load())
         return context
 
 @method_decorator(cache_page(PAGE_CACHE_SECONDS), name='dispatch')

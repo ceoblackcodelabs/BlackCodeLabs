@@ -279,7 +279,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Business hours", {"fields": ("hours_weekdays", "hours_saturday", "hours_sunday", "hours_timezone",
                                        "response_time")}),
         ("Social media", {"fields": ("x_twitter", "linkedin", "github", "instagram", "youtube", "facebook", "tiktok",
-                                     "google_reviews", "profile_links"),
+                                     "google_reviews", "google_rating", "google_review_count", "profile_links"),
                           "description": "Leave a box empty to hide that icon. Filled-in profiles appear in the footer "
                                          "and are shared with Google."}),
         ("Footer", {"fields": ("footer_text",)}),

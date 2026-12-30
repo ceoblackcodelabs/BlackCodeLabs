@@ -980,6 +980,10 @@ class SiteSettings(models.Model):
     facebook = models.URLField(blank=True)
     tiktok = models.URLField("TikTok", blank=True)
     google_reviews = models.URLField("Google reviews link", blank=True)
+    google_rating = models.DecimalField("Google rating", max_digits=2, decimal_places=1, null=True, blank=True,
+                                        help_text="e.g. 4.9. Shown on the home page until live reviews are connected.")
+    google_review_count = models.PositiveIntegerField("Google review count", null=True, blank=True,
+                                                      help_text="e.g. 14. Replaced automatically once the Google API key is set.")
     profile_links = models.TextField(
         "Other profile links", blank=True,
         help_text="One web address per line: Google Business Profile, Bing Places, Apple Business Connect, Clutch, "

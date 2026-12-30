@@ -73,3 +73,9 @@ nav { background: rgba(5,5,5,.97); }
 .dq .cp .vis.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,rgba(5,5,5,.7))}
 .dq .cp .vis.big::after,.dq .cp .vis.big i{display:none}
 .dq .cp .vis.big .bn{z-index:3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* Google rating badge above the client stories */
+.dq .gbadge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;font-size:1rem;text-decoration:none;background:rgba(255,255,255,.06)}
+.dq .gbadge:hover{background:rgba(255,255,255,.14)}
+.dq .gbadge .gstars{color:#fbbc04;letter-spacing:.08em}
+.dq .gbadge small{color:#d8d8d8;font-size:.95rem}

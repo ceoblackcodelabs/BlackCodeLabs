@@ -92,3 +92,38 @@ class SeoTests(TestCase):
 
     def test_permissions_policy_header(self):
         self.assertIn("camera=()", self.client.get("/").headers.get("Permissions-Policy", ""))
+
+
+class GoogleReviewsTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def test_home_shows_saved_rating_without_an_api_key(self):
+        from Home.models import SiteSettings
+        s = SiteSettings.load(); s.google_rating = "4.9"; s.google_review_count = 14; s.save()
+        html = self.client.get("/").content.decode()
+        self.assertIn("gbadge", html)
+        self.assertIn("14 reviews", html)
+
+    def test_live_reviews_replace_saved_numbers(self):
+        from unittest import mock
+        from django.test import override_settings
+        fake = {"rating": 5.0, "userRatingCount": 20, "googleMapsUri": "https://maps.google.com/?cid=1",
+                "reviews": [{"rating": 5, "text": {"text": "Delivered on time and the M-Pesa checkout works well."},
+                             "authorAttribution": {"displayName": "Test Client", "uri": "https://maps.google.com/u/1"},
+                             "relativePublishTimeDescription": "a week ago"}]}
+        with override_settings(GOOGLE_PLACES_API_KEY="k", GOOGLE_PLACE_ID="pid"), \
+                mock.patch("Home.google_reviews._call", return_value=fake):
+            html = self.client.get("/").content.decode()
+        self.assertIn("20 reviews", html)
+        self.assertIn("Test Client", html)
+        self.assertIn("Google review", html)
+
+    def test_api_failure_does_not_break_the_page(self):
+        from unittest import mock
+        from django.test import override_settings
+        with override_settings(GOOGLE_PLACES_API_KEY="k", GOOGLE_PLACE_ID="pid"), \
+                mock.patch("Home.google_reviews._call", side_effect=OSError("boom")):
+            self.assertEqual(self.client.get("/").status_code, 200)
