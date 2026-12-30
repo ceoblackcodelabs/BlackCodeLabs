@@ -973,7 +973,7 @@ class SiteSettings(models.Model):
 
     # Socials (leave blank to hide)
     x_twitter = models.URLField("X (Twitter)", blank=True, default="https://twitter.com/blackcodelabs")
-    linkedin = models.URLField("LinkedIn", blank=True, default="https://linkedin.com/company/blackcodelabs")
+    linkedin = models.URLField("LinkedIn", blank=True, default="https://www.linkedin.com/company/blackcodelabs/")
     github = models.URLField("GitHub", blank=True, default="https://github.com/ceoblackcodelabs")
     instagram = models.URLField(blank=True)
     youtube = models.URLField("YouTube", blank=True)
