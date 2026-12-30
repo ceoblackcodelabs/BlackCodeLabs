@@ -961,9 +961,9 @@ class SiteSettings(models.Model):
                                    blank=True)
 
     # Hours
-    hours_weekdays = models.CharField("Mon – Fri", max_length=60, default="9:00 AM – 6:00 PM")
-    hours_saturday = models.CharField("Saturday", max_length=60, default="10:00 AM – 2:00 PM")
-    hours_sunday = models.CharField("Sunday", max_length=60, default="Closed")
+    hours_weekdays = models.CharField("Mon – Fri", max_length=60, default="Open 24 hours")
+    hours_saturday = models.CharField("Saturday", max_length=60, default="Open 24 hours")
+    hours_sunday = models.CharField("Sunday", max_length=60, default="Open 24 hours")
     hours_timezone = models.CharField("Time zone label", max_length=40, default="EAT / UTC+3")
     response_time = models.CharField(max_length=60, default="4–8 hours", help_text="“Typically respond within …”")
 
