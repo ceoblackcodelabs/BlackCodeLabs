@@ -127,3 +127,13 @@ class GoogleReviewsTests(TestCase):
         with override_settings(GOOGLE_PLACES_API_KEY="k", GOOGLE_PLACE_ID="pid"), \
                 mock.patch("Home.google_reviews._call", side_effect=OSError("boom")):
             self.assertEqual(self.client.get("/").status_code, 200)
+
+
+class PortfolioStackHiddenTests(TestCase):
+    def test_tech_stack_not_shown(self):
+        from Home.models import PortfolioProject
+        p = PortfolioProject.objects.create(title="Secret Stack", summary="A test project summary for the page.",
+                                            technologies="Django, PostgreSQL", completed_year=2025)
+        html = self.client.get(p.get_absolute_url()).content.decode()
+        self.assertNotIn("Built with:", html)
+        self.assertNotIn("PostgreSQL", html)

@@ -22,8 +22,7 @@
   "image": "{{ project.cover }}",
   "url": "{{ SITE_URL }}{{ project.get_absolute_url }}",
   "inLanguage": "en-KE",
-  "about": "{{ project.get_category_display|escapejs }}",{% if project.technologies %}
-  "keywords": "{{ project.technologies|escapejs }}",{% endif %}{% if project.completed_year %}
+  "about": "{{ project.get_category_display|escapejs }}",{% if project.completed_year %}
   "dateCreated": "{{ project.completed_year }}",{% endif %}
   "creator": { "@id": "{{ SITE_URL }}/#organization" }
 }
@@ -75,18 +74,12 @@
 </div>
 
 <div class="pd-body">
-  <p>{{ project.description|default:project.summary|linebreaks }}</p>
-  {% if project.tech_list %}
-  <div class="pd-tech">
-    {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
-  </div>
-  {% endif %}
+  <div>{{ project.description|default:project.summary|linebreaks }}</div>
   <h2 style="font-family:var(--font-d);font-size:1.3rem;margin:2rem 0 .8rem">Project details</h2>
   <ul class="pd-facts" style="list-style:none;display:grid;gap:.5rem;font-size:.92rem">
     {% if project.client_name %}<li><strong>Client:</strong> {{ project.client_name }}</li>{% endif %}
     <li><strong>Type:</strong> {{ project.get_category_display }}</li>
     {% if project.completed_year %}<li><strong>Year:</strong> {{ project.completed_year }}</li>{% endif %}
-    {% if project.technologies %}<li><strong>Built with:</strong> {{ project.technologies }}</li>{% endif %}
     <li><strong>Built by:</strong> BlackCodeLabs, a software company in Nairobi, Kenya</li>
   </ul>
   <p style="margin-top:1.4rem">Want something similar for your business? We scope every project in writing, price it in KES and keep you updated at every milestone. See our <a href="{% url 'pricing' %}" style="color:var(--accent)">pricing</a>, browse more <a href="{% url 'portfolio' %}" style="color:var(--accent)">projects</a> or read about our <a href="{% url 'solutions' %}" style="color:var(--accent)">software solutions</a>.</p>
