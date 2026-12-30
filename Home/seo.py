@@ -135,6 +135,16 @@ def legacy_blogs_redirect(request, rest=""):
     return HttpResponsePermanentRedirect(f"/blogs/{rest}" + (f"?{qs}" if qs else ""))
 
 
+# Old or mistyped URLs that Google still has; each goes to the closest live page.
+LEGACY_REDIRECTS = {
+    "/index.html": "/",
+    "/demo/": "/contact/",
+    "/portfolio/verifix/": "/portfolio/verrifix/",
+    "/portfolio/marisol/": "/portfolio/marisol-estates/",
+    "/portfolio/bcl-production/": "/portfolio/votehub-awards-platform/",
+}
+
+
 class CanonicalPathMiddleware:
     """/Pricing/, /BLOGS/ and //pricing/ -> one 301 to the lowercase single-slash URL (only if that URL exists)."""
     SKIP = ("/static/", "/media/", "/devadmin/", "/accounts/", "/api/", "/studio/", "/qr-code/image")
@@ -146,6 +156,8 @@ class CanonicalPathMiddleware:
         path = request.path
         if path.startswith(("/static/", "/media/")):
             return self.get_response(request)
+        if path in LEGACY_REDIRECTS:
+            return HttpResponsePermanentRedirect(LEGACY_REDIRECTS[path])
         fixed = re.sub(r"/{2,}", "/", path).lower()
         if fixed != path and not fixed.startswith(self.SKIP):
             try:

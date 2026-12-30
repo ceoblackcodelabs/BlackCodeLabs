@@ -137,3 +137,14 @@ class PortfolioStackHiddenTests(TestCase):
         html = self.client.get(p.get_absolute_url()).content.decode()
         self.assertNotIn("Built with:", html)
         self.assertNotIn("PostgreSQL", html)
+
+
+class LegacyRedirectTests(TestCase):
+    def test_old_urls_redirect(self):
+        for old, new in [("/index.html", "/"), ("/demo/", "/contact/"),
+                         ("/portfolio/verifix/", "/portfolio/verrifix/"),
+                         ("/portfolio/marisol/", "/portfolio/marisol-estates/"),
+                         ("/portfolio/bcl-production/", "/portfolio/votehub-awards-platform/")]:
+            r = self.client.get(old)
+            self.assertEqual(r.status_code, 301, old)
+            self.assertEqual(r["Location"], new)
