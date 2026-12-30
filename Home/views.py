@@ -82,7 +82,6 @@ def _home_sections(counter, tech_services):
         "cap_half": (len(capabilities) + 1) // 2,
         "coverage": SERVICES,
         "sectors": [{**n, "svg": svg(n["icon"])} for n in NICHES],
-        "stack": hc.STACK,
     }
 
 

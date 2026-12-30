@@ -16,7 +16,7 @@ SOLUTION_EXTRAS = {
         "faq": [
             ("How long does a website or web app take?", "A focused business website usually takes two to four weeks. A custom web platform or store with M-Pesa takes six to twelve weeks, depending on the number of features."),
             ("Will I own the source code?", "Yes. You receive the repository, the hosting accounts and your data, with documentation for handover."),
-            ("Can you build for both iPhone and Android?", "Yes. We build mobile apps for iOS and Android from one codebase with React Native, connected to a secure backend."),
+            ("Can you build for both iPhone and Android?", "Yes. We build mobile apps for iOS and Android with one team, connected to a secure backend."),
         ],
     },
     "automation": {

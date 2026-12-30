@@ -5,7 +5,7 @@
 {% block title %}Software Development Company in Kenya | BlackCodeLabs{% endblock title %}
 {% block title_suffix %}{% endblock title_suffix %}
 {% block meta_description %}Nairobi software company building custom websites, web apps, mobile apps, APIs and M-Pesa integrations. Transparent KES pricing. Free consultation.{% endblock meta_description %}
-{% block meta_keywords %}software development company Kenya, best software company in Kenya, web development Nairobi, mobile app developers Kenya, custom software development Kenya, M-Pesa integration developers, Django development agency, React Native developers Kenya, tech consultant Kenya, IT consultants Nairobi, BlackCodeLabs{% endblock meta_keywords %}
+{% block meta_keywords %}software development company Kenya, best software company in Kenya, web development Nairobi, mobile app developers Kenya, custom software development Kenya, M-Pesa integration developers, software developers Nairobi, tech consultant Kenya, IT consultants Nairobi, BlackCodeLabs{% endblock meta_keywords %}
 {% block og_title %}BlackCodeLabs — We Build Digital Empires | Software Company in Kenya{% endblock og_title %}
 {% block og_description_inner %}We design and engineer custom web platforms, mobile apps, and APIs — built to scale, secure by default, and shipped fast.{% endblock og_description_inner %}
 {% block twitter_title %}BlackCodeLabs — We Build Digital Empires | Software Company in Kenya{% endblock twitter_title %}
@@ -19,7 +19,7 @@
     {
       "@type": ["Organization", "ProfessionalService"],
       "@id": "{{ SITE_URL }}/#organization",
-      "knowsAbout": ["Web Development", "Mobile App Development", "API Development", "M-Pesa Integration", "Django", "React Native", "AI Automation", "Cybersecurity"],
+      "knowsAbout": ["Web Development", "Mobile App Development", "API Development", "M-Pesa Integration", "AI Automation", "Cybersecurity"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Software Development Services",
@@ -62,7 +62,7 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
   <div class="hero-inner">
     <div class="hero-eyebrow">Custom Software · AI ERPs · M-Pesa Systems</div>
     <h1 class="hero-h1">Custom software<br><em>for Kenyan</em><br>businesses.</h1>
-    <p class="hero-sub">BlackCodeLabs designs and engineers production-grade web platforms, mobile apps, and APIs for startups and growing businesses — built on Django and React Native, secure by default, and shipped fast.</p>
+    <p class="hero-sub">BlackCodeLabs designs and engineers production-grade web platforms, mobile apps, and APIs for startups and growing businesses — secure by default and shipped fast.</p>
     <div class="hero-btns">
       <a href="{% url 'solutions' %}" class="btn btn-red btn-lg">Explore Solutions</a>
       <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">Get a Free Consultation →</a>
@@ -89,9 +89,8 @@ try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("
  <div class="grid2 mt">
   <div class="card glass" data-r><h3>Our vision</h3><p>{{ hc.VISION }}</p></div><div class="card glass" data-r><h3>Our mission</h3><p>{{ hc.MISSION }}</p></div></div>
  <div class="grid4 mt">{% for t,d in hc.VALUES %}<div class="val" data-r><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
- <div class="split mt">
-  <div data-r><h3 class="h3">Our stack</h3><div class="flags" aria-label="Technology we build with">{% for name,role in stack %}<div class="flg" role="img" aria-label="{{ name }}" data-role="{{ role }}"><span>{{ name }}</span></div>{% endfor %}<div class="fname"><b>Django</b><small>Backend</small></div></div></div>
-  <div data-r><h3 class="h3">Studio details</h3><dl class="reg">
+ <div class="mt">
+   <div data-r><h3 class="h3">Studio details</h3><dl class="reg">
    <div><dt>Based in</dt><dd>{{ SITE.location|default:"Nairobi, Kenya" }}</dd></div>
    <div><dt>We build</dt><dd>Web, mobile, APIs, AI ERPs</dd></div>
    <div><dt>Pricing</dt><dd>Fixed project price in KES</dd></div>

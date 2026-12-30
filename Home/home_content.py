@@ -38,7 +38,7 @@ POSITIONING = ("We pair senior engineering with the way Kenyan businesses actual
                "quietly in the background, so you can focus on growth.")
 
 ABOUT = ("BlackCodeLabs is a Nairobi software studio. We design and build custom websites, web apps, mobile apps, APIs and "
-         "AI-powered ERPs for startups and growing businesses, with Django and React Native, secure by default and shipped fast.")
+         "AI-powered ERPs for startups and growing businesses, secure by default and shipped fast.")
 VISION = "Every ambitious business in Africa runs on software that sells, serves and scales for them."
 MISSION = ("Turn the tools you already use, WhatsApp, M-Pesa, spreadsheets and phone calls, into reliable software "
            "that saves time, reduces errors and helps your business grow.")
@@ -48,9 +48,6 @@ VALUES = [
     ("Transparent pricing", "Fixed project prices in KES, agreed before we start."),
     ("Long-term partnership", "We stay on after launch to support and improve."),
 ]
-STACK = [("Django", "Backend"), ("React Native", "Mobile apps"), ("PostgreSQL", "Data"), ("Redis", "Speed"),
-         ("Docker", "Delivery"), ("Daraja API", "M-Pesa payments"), ("WhatsApp API", "Messaging")]
-
 INDUSTRY_TITLE = "Every business loses leads in its own way."
 INDUSTRY_P1 = ("A tour company misses a Sunday-night safari enquiry. A school forgets to follow up after a tour. A dealership "
                "never calls back the buyer who test drove. The loss is rarely about effort; it is about work scattered across "

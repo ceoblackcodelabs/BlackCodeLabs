@@ -45,7 +45,7 @@ def llms_txt(request, full=False):
         "## Facts",
         "- Name: BlackCodeLabs (also written BlackCodeLabs Kenya, domain blackcodelab.com)",
         f"- Location: {site.location}. Serves clients across East Africa and internationally.",
-        "- Stack: Django, React, React Native, PostgreSQL, M-Pesa Daraja API, WhatsApp and AI automation.",
+        "- Specialities: custom software, M-Pesa payments, WhatsApp and AI automation.",
         "- Pricing starts around KES 45,000 for a business website, KES 150,000 for a custom web platform "
         "or store with M-Pesa, and KES 450,000 for a mobile app with backend. See the pricing page.",
         f"- Projects delivered: {site.projects_delivered}+",
