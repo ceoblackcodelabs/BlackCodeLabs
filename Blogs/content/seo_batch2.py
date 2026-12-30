@@ -42,6 +42,21 @@ POSTS = [
                 "Long feature lists are not the goal. Ask the principal, the bursar and one class teacher what they do on a normal Monday, and make sure the system makes exactly those tasks faster. If a teacher needs a training day to enter marks, adoption will fail."]),
             ("Custom or ready-made?", [
                 "Ready-made systems are cheaper to start but rarely match your report-form layout, fee structure or CBC assessment format. A custom system is built around how your school already works, and you own it. Many schools start with the modules that hurt most (fees and parent communication) and add the rest later."]),
+            ("A day in the life: how it feels once it is running", [
+                "On the first day of term, the bursar no longer opens a bank statement. Parents pay to the school Paybill using the admission number, each payment lands on the right learner within seconds, and the parent receives a receipt by SMS. The principal opens a dashboard and sees collection so far against the term target, by class. On the same screen, the class teacher sees only their own learners and enters marks from a phone between lessons. By the end of the term, report forms are generated from those marks instead of being typed again by hand."]),
+            ("Rolling it out without chaos", [
+                "<ol><li><strong>Start with one pain point.</strong> Fees and parent messages are the usual first step, because the payback is visible within a month.</li>"
+                "<li><strong>Clean your data first.</strong> Agree a single admission number format, correct guardian phone numbers and settle opening fee balances before you import anything.</li>"
+                "<li><strong>Train by role.</strong> A short session for the bursar, another for teachers, a one-page guide for parents.</li>"
+                "<li><strong>Run in parallel for a few weeks.</strong> Keep the old records going until the new totals match, then switch off the old process.</li>"
+                "<li><strong>Add modules term by term.</strong> Timetables, library, transport and boarding can follow once the core is trusted.</li></ol>"]),
+            ("Protecting learner data", [
+                "Records of children are among the most sensitive personal data a school holds. Make sure the system uses individual logins (never a shared teacher password), limits each role to what it needs, keeps backups, and lets you remove access the day a staff member leaves. Parents should be told what you collect and why, which is part of your duties under the Data Protection Act, 2019. Our <a href=\"/blogs/post/odpc-registration-data-protection-kenya-business/\">ODPC guide</a> explains the basics."]),
+            ("Typical mistakes to avoid", [
+                "<ul><li>Buying on a demo that used perfect sample data, then discovering your fee structure does not fit.</li>"
+                "<li>Letting one person hold the only admin login.</li>"
+                "<li>Skipping the parent communication plan, so parents keep paying by old habits.</li>"
+                "<li>Choosing a system that only works on a desktop in the office.</li></ul>"]),
             ("How to choose, in five questions", [
                 "<ol><li>Can I see it running at another school?</li><li>Does it work well on a phone with a weak connection?</li>"
                 "<li>Can it post M-Pesa payments automatically?</li><li>Who owns the data if we stop paying?</li><li>What does support look like in term-opening week?</li></ol>"]),
@@ -50,6 +65,8 @@ POSTS = [
             ("How much does a school management system cost in Kenya?", "It depends on the modules and the number of learners. Custom systems are quoted as a one-time build fee plus a monthly fee for hosting, security and support. We give a fixed quote after a short free demo."),
             ("Can parents pay school fees by M-Pesa directly into the system?", "Yes. With a Paybill connected to the system, payments are matched to the learner and a receipt is sent immediately."),
             ("Does it handle the Competency Based Curriculum?", "A custom system can be set up with your own assessment format and report forms, including CBC-style competency reports."),
+            ("How long does it take to move from Excel to a school system?", "A school with clean records can be running fees and parent messaging within a few weeks. Data cleaning is usually the slowest part, so start tidying admission numbers and guardian contacts early."),
+            ("Can several branches or campuses use one system?", "Yes. Each campus can have its own classes and fee structure while the owner sees combined totals."),
             ("Is student data safe?", "Student records are personal data under the Data Protection Act, 2019. A proper system uses encrypted connections, role-based access and regular backups."),
         ],
         [("/industries/schools/", "What we build for schools"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
@@ -98,12 +115,28 @@ POSTS = [
                 "Rent, school fees, subscriptions, utilities, loan repayments and any case where many customers pay regular amounts against a reference. The account number is what makes automatic matching possible."]),
             ("Online payments and automation", [
                 "To accept payments on a website or app, or to post payments into a system automatically, you connect through Safaricom's Daraja platform using STK Push and payment notifications. This works with business shortcodes and needs the right set-up and approvals. Our <a href=\"/blogs/post/mpesa-daraja-stk-push-integration-guide/\">STK Push integration guide</a> explains the flow."]),
+            ("A worked example", [
+                "Take a small private school collecting fees. With a Till, a parent pays KES 15,000 and the school sees only a name and amount on the statement, so the bursar must guess which learner it was for. With a Paybill, the parent enters the admission number as the account, and the payment is matched to that learner automatically. The same logic applies to a landlord with twenty units, a gym with monthly members or a water vendor with regular customers: whenever you need to know who paid for what, the account reference is the feature that saves you hours."]),
+            ("Quick decision guide", [
+                "<ul><li><strong>Walk-in customers, one-off purchases, no system:</strong> Till.</li>"
+                "<li><strong>Recurring payments or invoices with references:</strong> Paybill.</li>"
+                "<li><strong>You want payments posted into software automatically:</strong> Paybill, connected through Daraja.</li>"
+                "<li><strong>You want customers to pay from your website with a phone prompt:</strong> a shortcode connected through Daraja, set up and approved correctly.</li></ul>"]),
+            ("Mistakes we see", [
+                "<ul><li>Choosing a Till, then needing account references six months later and having to change numbers and re-educate customers.</li>"
+                "<li>Giving customers the wrong shortcode type in invoices.</li>"
+                "<li>Reconciling by scrolling through statements instead of automating the match.</li>"
+                "<li>Keeping the shortcode manager role on one person's phone with no backup.</li></ul>"]),
+            ("Reconciliation: the hidden cost", [
+                "The real cost of payments is not the transaction fee, it is staff time spent matching money to customers. Automated matching removes that time and the errors that come with it. It also gives you real-time reports on who has paid and who has not, so follow-ups can start the same day instead of at month end."]),
             ("Fees and registration", [
                 "Charges and requirements change, so check Safaricom's current tariff and the documents they ask for before you apply. We do not quote fees here because they are updated by Safaricom from time to time."]),
         ],
         [
             ("Can I connect a Till to my website?", "Options depend on the shortcode type and Safaricom's current rules. We assess your shortcode first and tell you honestly what is possible."),
             ("Which is better for reconciliation?", "A Paybill, because every payment carries an account reference you can match to a customer or invoice."),
+            ("What do I need to apply for a business shortcode?", "Safaricom sets the requirements and they change over time, usually including business registration documents and identification. Check the current list on Safaricom's business pages before you apply."),
+            ("Can customers pay without typing the account number?", "Yes, when payment is started from your website or app with STK Push, the customer only confirms on their phone and the reference is filled in for them."),
             ("Can I have both?", "Yes. Some businesses use a Till at the counter and a Paybill for online or recurring payments."),
         ],
         [(S + "api/", "API and payment integrations"), ("/blogs/post/mpesa-payments-business-system/", "M-Pesa in a business system"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
@@ -307,11 +340,30 @@ POSTS = [
                 "Store developer accounts, hosting for the backend, SMS or notification charges, security updates and fixes after each phone system update. Budget for these every year."]),
             ("Start small", [
                 "Build a first version that does one job well, put it in front of real users, then add features based on what they use. This is usually cheaper and safer than building everything at once."]),
+            ("Indicative price bands", [
+                "Prices vary by project, so treat these as a planning guide rather than a quote. A small app with a handful of screens and no accounts sits at the lower end. An app with user accounts, an admin panel, notifications and one or two integrations such as M-Pesa sits in the middle, and this is where our own mobile app with backend starts, from KES 450,000. Larger apps with several user roles, maps, live tracking, payments and reporting cost more because there is simply more to design, build and test. The fastest way to a real number is a short scoping call and a written fixed quote."]),
+            ("What is included in a proper quote", [
+                "<ul><li>Design of the key screens and a clickable preview before coding starts.</li>"
+                "<li>Android and, if agreed, iOS builds.</li>"
+                "<li>A backend and admin panel to manage users, content and orders.</li>"
+                "<li>Testing on real phones, including low-end Android devices.</li>"
+                "<li>Publishing to the stores and handover of accounts and code.</li></ul>"]),
+            ("Ways to lower the cost without lowering quality", [
+                "<ul><li>Launch with the three features users cannot live without.</li>"
+                "<li>Reuse your existing website's login, content and payments where possible.</li>"
+                "<li>Prepare content, logos and text before development starts, since waiting for materials stretches timelines.</li>"
+                "<li>Decide on one platform first if your customers mostly use one type of phone.</li></ul>"]),
+            ("Questions to ask any developer", [
+                "<ol><li>Is the price fixed, and what exactly is included?</li><li>Who owns the code and the store accounts?</li>"
+                "<li>What does monthly hosting and maintenance cost?</li><li>How will you test on low-end phones and slow networks?</li>"
+                "<li>What happens if I want to move to another developer later?</li></ol>"]),
             ("App or website?", [
                 "If users only need to browse or book, a fast mobile website may be enough. Read our guide on <a href=\"/blogs/post/website-vs-web-app-vs-mobile-app-for-your-kenyan-business/\">website vs web app vs mobile app</a>."]),
         ],
         [
             ("How long does it take to build an app?", "Most apps take a few months from design to store release, depending on scope and feedback speed."),
+            ("Do I need an app, or is a mobile website enough?", "If customers mainly browse, enquire or book occasionally, a fast mobile website often does the job for less. Apps pay off when people use the product often, need notifications, or you need features like offline use or the camera."),
+            ("Why do app prices vary so much between developers?", "Scope, experience and what is included differ. A low quote may exclude the backend, testing, store publishing or support. Always compare written scopes, not just totals."),
             ("Who owns the app?", "You do. The code, designs and store accounts should be in your name."),
             ("Can you maintain it after launch?", "Yes. We offer maintenance plans for updates, fixes and hosting."),
         ],
