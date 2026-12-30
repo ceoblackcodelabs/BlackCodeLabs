@@ -86,12 +86,18 @@ POSTS = [
                 "<li>Automatic blocking so one room cannot be sold twice.</li>"
                 "<li>Confirmation and reminder messages by email and WhatsApp.</li>"
                 "<li>A simple admin view for reception: arrivals, departures, notes and cancellations.</li></ul>"]),
+            ('What guests expect from a booking page', ['Travellers decide in seconds. They want to see real photos of the room, the price per night, what is included (breakfast, Wi-Fi, parking), cancellation rules and the exact location before they commit. A page that hides the total price until the last step loses people. Show the full cost, taxes included, as early as you can, and keep the booking form to the minimum: dates, number of guests, name, phone and email.']),
+            ('Rates, seasons and offers', ['Nairobi demand shifts between weekdays and weekends, school holidays, conferences and festive periods. A good system lets you set a base rate and then adjust by date range, add minimum stays for busy weekends, and publish offers such as a weekday corporate rate or a weekend package. You change a price once and it is live on the site immediately, instead of editing several listings by hand.']),
+            ('Running reception on the same system', ["Reception sees today's arrivals and departures, guest notes (late arrival, airport pickup, dietary needs) and payment status in one screen. When a guest pays a deposit by M-Pesa, the booking is marked as deposit received, and the balance due at check-in is shown clearly. Housekeeping lists can be generated from the same data so rooms are prepared in the right order."]),
+            ('Measuring what works', ['Track where bookings come from (Google, social media, repeat guests, referrals), which room types sell first and which dates stay empty. With that, you can adjust pricing and spend your marketing budget where it pays back. Collect guest emails with consent and send a polite offer before the quiet season.']),
             ("Connecting to other channels", [
                 "If you also list on other platforms, the system can keep calendars in sync so a booking on one side closes the room on the other. We scope this honestly: some channels allow it, some do not."]),
             ("Make the website sell", [
                 "The booking form is only half of it. Fast pages on mobile, real photos, clear rates, a map and directions, and good local search listings are what turn a visitor into a booking. See our <a href=\"/blogs/post/local-seo-nairobi-google-business-profile-guide/\">Nairobi local SEO guide</a>."]),
         ],
         [
+            ('Can I show my rooms in both English and Swahili?', 'Yes. Content can be shown in more than one language if your guests need it.'),
+            ('What if a guest cancels?', 'You set the cancellation rules once, such as free cancellation until a date or a deposit that is non-refundable, and the system applies them and records every change.'),
             ("Can guests pay a deposit by M-Pesa when booking?", "Yes. You can require a deposit or full payment, and the booking is confirmed automatically once the payment is received."),
             ("Will it stop double-bookings?", "Yes. Each room date is reserved the moment it is booked, so it cannot be sold again."),
             ("Does it work for tour operators and lodges too?", "Yes. The same approach works for packages, tours and lodge stays. See our tourism page for examples."),
@@ -157,10 +163,16 @@ POSTS = [
                 "<li>Follow-ups to quotes that have gone quiet.</li></ul>"]),
             ("The rules you must follow", [
                 "Messages that start a conversation outside the 24-hour window must use pre-approved templates, and customers must have agreed to hear from you. Keep messages useful and let people opt out. Respecting consent also keeps you aligned with the Data Protection Act, 2019."]),
+            ('A typical customer journey', ['A customer messages your number asking about a service. The system replies immediately with a greeting and asks what they need. For common questions it answers straight away from your approved information. If the customer wants a quote, the system collects the details (what, where, when), creates a lead in your CRM and notifies the right salesperson. If the quote goes quiet for two days, an approved template reminds the customer politely. When they pay by M-Pesa, a receipt is sent automatically. At every step a person can take over.']),
+            ('Shared inbox for your team', ['Instead of one phone passed between staff, everyone replies from a shared inbox. You can assign conversations, add internal notes, see who replied last and avoid two people answering the same customer. Managers can see response times and spot messages that have waited too long.']),
+            ('Getting started in four steps', ['First list the ten questions your team answers most. Second, write the answers in your own voice. Third, connect your number and set up approved templates for reminders and confirmations. Fourth, test with real staff messages for a week, adjust, and then open it to customers. Starting small and improving each week works better than trying to automate everything at once.']),
+            ('What not to do', ['Do not message people who have not agreed to hear from you, do not send long promotional blasts, and do not let a bot argue with an upset customer. Quality of conversations matters more than volume, and Meta can restrict numbers that get many complaints.']),
             ("Keep it human", [
                 "A good set-up answers the routine questions quickly and hands the rest to a person with the full conversation history. It never invents prices or promises."]),
         ],
         [
+            ('Can I still use the WhatsApp Business app on my phone?', 'Depending on the set-up, the same number may not be usable in both places at once. We explain the options before connecting.'),
+            ('Can I send promotional messages to my customer list?', 'Only to people who have opted in, and using approved templates. We help you set up consent properly.'),
             ("Do I need a new number?", "Usually you register a number for the platform. We advise on whether to use a new number or migrate an existing one."),
             ("Does it cost per message?", "Meta charges per conversation depending on the type, and rates change, so check their current pricing. We include the running cost in your monthly plan estimate."),
             ("Can it connect to M-Pesa and my CRM?", "Yes. Payments and customer records can trigger messages automatically."),
@@ -180,12 +192,18 @@ POSTS = [
                 "Offer M-Pesa STK Push so the customer confirms on their phone without typing a paybill number, plus card payment for those who prefer it. Confirm the order the moment payment lands. See our <a href=\"/blogs/post/checkout-ux-mpesa/\">M-Pesa checkout design guide</a>."]),
             ("Delivery and returns", [
                 "Set delivery fees by area (Nairobi, major towns, upcountry), show an estimated delivery time, and state your returns policy in plain words. Unclear delivery cost is a top reason baskets are abandoned."]),
+            ('What to put on a product page', ['Product pages sell the product. Include several clear photos, a short description in plain words, the price, sizes or variants, delivery information and stock status. Add reviews from real customers when you have them. Photos shot on a phone in good light, on a plain background, beat stock images every time.']),
+            ('Trust signals for first-time buyers', ['Many Kenyan shoppers have been burned by fake online sellers. Show your physical address, phone number and WhatsApp link, display your business name and registration where relevant, offer cash or pay-on-delivery in areas where you can manage it, and make your returns policy easy to find. These small details lift conversion more than a fancy design.']),
+            ('Launch checklist', ['Test checkout on a low-end phone and slow connection. Place a real test order and pay with M-Pesa. Confirm order emails and messages arrive. Check that delivery fees calculate correctly for each area. Add your site to Google Search Console and create a Google Business Profile for your shop. Then start with a small advertising or social media push and watch what happens.']),
+            ('Growing after launch', ['Once orders flow, add abandoned-cart reminders by WhatsApp, a loyalty discount for repeat customers, and bundles that raise the average order. Review which products sell and which pages customers leave, and improve those first.']),
             ("Stock and orders", [
                 "Connect stock to orders so you never sell what you do not have, and give your team a simple order screen with status updates that notify the customer by SMS or WhatsApp."]),
             ("Get found", [
                 "Write unique product descriptions, use clear category pages and add your shop to Google Business Profile so local buyers can find you."]),
         ],
         [
+            ('Do I need a separate app for my shop?', 'No. A fast mobile-friendly store works for most businesses, and an app can come later if repeat customers justify it.'),
+            ('Can I sell on social media and my website together?', 'Yes. Stock and orders can be kept in one system so you never oversell.'),
             ("How much does an online store cost in Kenya?", "Our custom web platform or online store with M-Pesa starts from KES 150,000. A smaller catalogue site costs less. See the pricing page for current figures."),
             ("Can I manage products myself?", "Yes. You get an admin area to add products, change prices and process orders."),
             ("Do I need a business registration to accept M-Pesa online?", "You need a Safaricom business shortcode, which has its own requirements. We guide you through it."),
@@ -208,10 +226,16 @@ POSTS = [
                 "<li>Does it link to M-Pesa so paid invoices are marked paid automatically?</li></ul>"]),
             ("Check the official rules", [
                 "Requirements and deadlines are set by KRA and can change. Always confirm the current rules on KRA's website or with your tax adviser. We build the software integration; we do not give tax advice."]),
+            ('The problem with double entry', ['Many businesses record the sale in one tool, then retype it into another to issue the tax invoice. That doubles the work and creates mismatches between what you sold, what you invoiced and what you banked. Over a month, those mismatches become hours of reconciliation, and over a year they become questions from your accountant.']),
+            ('What a connected flow looks like', ['A sale is recorded once at the till or in your billing screen. The invoice is generated with the right customer details and item information. A customer paying by M-Pesa is matched automatically and the invoice is marked paid. At month end, your accountant receives a clean export. Fewer manual steps means fewer errors.']),
+            ('Preparing your business', ['Before choosing software, clean your item list (names, units, tax classification), make sure customer PINs are correct for business buyers, and decide who in your team can issue, correct or cancel an invoice. Keep a record of every change so you can explain it later.']),
+            ('Work with your accountant', ["Tax rules are your accountant's territory. Ask them which invoice details and reports they need, then make sure the software produces exactly that. We can build the integration and the reports around those requirements."]),
             ("Integrate once, save every month", [
                 "When sales, payments and invoices live in one system, month-end becomes a report instead of a week of reconciliation."]),
         ],
         [
+            ('Will my current POS work?', 'Some do and some do not. We check what yours supports before recommending a change.'),
+            ('What happens if KRA changes the rules?', 'Systems should be updated when requirements change. A maintenance plan covers this so you are not caught off guard.'),
             ("Can you integrate my system with eTIMS?", "We assess your current system and the available KRA options first, then tell you honestly what can be connected."),
             ("Do small businesses need this?", "Obligations depend on your registration and turnover. Confirm with KRA or your accountant."),
         ],
@@ -233,12 +257,18 @@ POSTS = [
                 "<li>Protect the data: strong passwords, access limits, backups and encryption.</li>"
                 "<li>Have a way to handle requests to see or delete someone's data.</li>"
                 "<li>Know what to do if there is a breach, including who to notify.</li></ol>"]),
+            ("Your rights and your customers' rights", ['People whose data you hold have rights, including to know what you hold about them, to correct it and in some cases to ask you to delete it. Decide now who receives such requests, how you verify the person, and how quickly you will respond. Writing a one-page procedure is enough to start.']),
+            ('Common gaps in small businesses', ['Customer lists in personal WhatsApp groups, spreadsheets emailed to many people, CCTV footage with no retention rule, staff laptops without a password, website contact forms that send data without encryption, and no record of who has access to what. Fixing these does not need expensive tools, only decisions and discipline.']),
+            ('When something goes wrong', ['Prepare a simple response plan: who takes charge, how to contain the problem (change passwords, disconnect affected systems), how to find out what data was affected, and who must be told, including the regulator and the people affected where the law requires. Practising this once a year is better than inventing it during a crisis.']),
+            ('A 30-day starter plan', ['Week one: list what personal data you hold and where. Week two: publish a privacy notice and tidy access. Week three: fix passwords, enable two-step login and set up backups. Week four: write your request and breach procedures and train your staff. After that, review every few months.']),
             ("Where systems come in", [
                 "Many breaches come from weak website forms, shared passwords and unencrypted backups. A security audit finds these before someone else does."]),
             ("Check the source", [
                 "Requirements, fees and deadlines come from the ODPC and the Act. Confirm the details on the ODPC website. This guide is general information, not legal advice."]),
         ],
         [
+            ('Does the Act apply to a small shop?', 'It can, if you handle personal data. The obligations are lighter for smaller operations, but the basics still apply.'),
+            ('Is CCTV footage personal data?', 'Footage that identifies people is generally personal data, so use signs, limit access and set a retention period.'),
             ("Do I need to register with the ODPC?", "It depends on what data you handle and your size. Use the ODPC's guidance or ask a lawyer to confirm."),
             ("Can you help us comply?", "We run security audits and fix the technical gaps. For legal interpretation, speak to a qualified advocate."),
             ("What are the risks of ignoring it?", "Penalties are possible, and a breach damages customer trust. Prevention is cheaper."),
@@ -260,12 +290,18 @@ POSTS = [
                 "<li><strong>Weather protection:</strong> outdoor units must be rated for rain and dust.</li></ul>"]),
             ("Storage and remote viewing", [
                 "Decide how many days of footage you must keep and size the recorder to match. Set up phone viewing with strong passwords, and keep the recorder on a protected network so it cannot be reached by strangers."]),
+            ('Cameras for different places', ['A shop floor needs wide coverage and clear faces at the door. A parking area needs cameras that read number plates at the angles cars arrive. A stockroom needs coverage of shelves and the entrance. An estate gate needs night performance and a view of both vehicles and the driver. One camera type rarely suits every location, which is why a site survey matters.']),
+            ('Cabling and network', ['Neat cabling and a properly protected network are what make a system reliable. Cheap installations often fail because of poor connections or water getting into outdoor joints. Ask how cables are protected, how cameras are powered and whether the recorder sits in a secure, ventilated place.']),
+            ('Privacy and signage', ["Cameras capture personal data. Put clear signs where recording takes place, avoid pointing cameras at private areas such as toilets or neighbours' homes, restrict who can view footage, and decide how long you keep it. This protects people and protects you."]),
+            ('Maintenance', ['Lenses get dusty, disks wear out and settings drift. Schedule a check at least twice a year, test that recordings can actually be played back, and confirm the clock is correct so footage can be used as evidence if needed.']),
             ("Power and uptime", [
                 "Backup power keeps cameras recording during outages, which is when incidents often happen."]),
             ("Ask the installer", [
                 "Request a site survey, a written quote listing every item, warranty terms and who maintains the system after installation."]),
         ],
         [
+            ('How many cameras do I need?', 'It depends on the site, not a formula. A survey identifies the points that must be covered and the number follows.'),
+            ('Can CCTV link to an alarm or access control?', 'Yes, systems can be combined so an event triggers an alert or a recording.'),
             ("How much does CCTV installation cost?", "It depends on the number of cameras, cable runs and storage. We quote after a site visit."),
             ("Can I watch the cameras on my phone?", "Yes. Remote viewing is standard, set up securely."),
             ("Do you also do access control?", "Yes. We install access control and can link it to your wider security set-up."),
@@ -286,12 +322,18 @@ POSTS = [
                 "<li>Reports by day, product and branch.</li></ul>"]),
             ("Offline matters", [
                 "Internet cuts should not stop sales. Ask whether the system keeps working offline and syncs later."]),
+            ('Choosing by how you sell', ['A salon books appointments and sells services and products. A restaurant needs tables, orders to the kitchen and split bills. A hardware shop has thousands of items with different units. A mini-supermarket needs barcode scanning. Make a list of how you actually sell, then check that the system handles each case without tricks.']),
+            ('Stock control that works', ['Record deliveries when they arrive, count stock regularly and compare the count with the system. The difference shows loss, mistakes or theft. Set minimum levels for fast movers so you reorder before you run out, and look at slow movers so cash is not trapped on shelves.']),
+            ('End of day routine', ["Close the till, compare the cash and M-Pesa totals with the system, and review the day's report. Doing this daily takes minutes and catches problems when they are still small, instead of at month end."]),
+            ('Training your staff', ['Keep the sales screen simple, give each person their own login, and run a short practice session with real products before going live. A system staff understand is a system staff use.']),
             ("Multiple branches", [
                 "If you plan to grow, pick a system that shows all branches in one dashboard instead of separate spreadsheets."]),
             ("Off-the-shelf or custom", [
                 "Off-the-shelf POS is quick to start. Custom makes sense when you have unusual pricing, bundles, loyalty rules or need links to accounting and delivery."]),
         ],
         [
+            ('Can I print receipts or send them by SMS?', 'Yes, receipts can be printed or sent digitally depending on your set-up.'),
+            ('What if the power goes out?', 'With a battery backup and offline mode, you can keep selling and sync later.'),
             ("Can the POS reduce stock theft?", "It does not stop it, but staff logins, stock counts and variance reports make losses visible quickly."),
             ("Does it work on a phone or tablet?", "Yes, a good system runs on phones, tablets and a normal computer."),
             ("Can it connect to my online store?", "Yes. One stock count can serve both the shop and the website."),
@@ -310,6 +352,10 @@ POSTS = [
                 "<li>Loan applications, approvals, schedules and repayment tracking.</li>"
                 "<li>Statements and balances for each member.</li>"
                 "<li>Reports for the committee and for audit.</li></ul>"]),
+            ('Loans done properly', ['The system should hold your loan products (interest method, maximum amounts relative to savings, repayment period), guide an application through the approval steps, produce a repayment schedule and update balances as each payment arrives. It should also flag members falling behind early so the committee can act before arrears grow.']),
+            ('Dividends and interest on deposits', ['At year end, calculating dividends manually is slow and error-prone. Automated calculation from the contribution history, using the rules your members have approved, saves days of work and gives each member a clear breakdown.']),
+            ('Controls for the committee', ['Different people should prepare, approve and review transactions. The system should record who did what and when, and prevent anyone from quietly editing history. This protects the SACCO, its officials and its members.']),
+            ('Moving from paper or Excel', ['Plan the migration carefully. Agree the cut-off date, import member balances and loans, have the committee verify a sample, and run both systems briefly in parallel. A smooth start builds trust in the new system.']),
             ("Trust is the product", [
                 "Members must see that their money is recorded correctly. Clear statements and an audit trail of every change build confidence and reduce disputes."]),
             ("Rules and regulation", [
@@ -318,6 +364,8 @@ POSTS = [
                 "A lighter system suits informal groups: contributions, rotating payouts and reminders by WhatsApp."]),
         ],
         [
+            ('Can it send SMS or WhatsApp reminders for loan repayments?', 'Yes, automatic reminders reduce arrears and save staff time.'),
+            ('Can members apply for loans online?', 'Yes, applications can be submitted online and routed through your approval process.'),
             ("Can members check balances on their phones?", "Yes, through a secure web page or mobile app, with each member seeing only their own account."),
             ("Does it post M-Pesa deposits automatically?", "Yes, when connected to your Paybill."),
             ("Can you migrate our existing Excel records?", "Yes. We clean and import member and loan history, then agree the opening balances with you."),
@@ -380,6 +428,10 @@ POSTS = [
                 "<ul><li>Prices, opening hours, locations and delivery questions.</li><li>Booking requests and appointment reminders.</li>"
                 "<li>Collecting customer details for a salesperson to follow up.</li>"
                 "<li>After-hours replies so no enquiry waits until morning.</li></ul>"]),
+            ('What you need before you start', ['Gather your price lists, service descriptions, frequently asked questions, opening hours, location details and policies on delivery and refunds. A chatbot is only as good as the information behind it. Put the information in one place and keep it up to date.']),
+            ('Testing and safety', ['Before launch, test with fifty or more real customer questions, including awkward and mistaken ones. Set rules: never quote a price that is not in the list, never promise a delivery date unless confirmed, and always offer a human when the customer asks. Review conversations weekly in the first month and fix gaps.']),
+            ('Measuring results', ["Count conversations handled, enquiries turned into leads, handovers to staff, and customer ratings. If after-hours enquiries are now answered within seconds, that is a clear improvement. If many people ask the same unanswered question, add it to the bot's knowledge."]),
+            ('Costs to plan for', ['Expect a set-up fee, then a monthly cost covering hosting, the AI service and maintenance. Messaging costs on WhatsApp depend on volume. We give you an estimate once we know your channels and expected volume.']),
             ("Where it needs a person", [
                 "Complaints, negotiations and anything involving money decisions should go to a human. A good bot says so and passes the conversation on with the history."]),
             ("Keep answers accurate", [
@@ -388,6 +440,8 @@ POSTS = [
                 "Customers write in English, Swahili and Sheng. Plan for mixed language and test with real messages."]),
         ],
         [
+            ('Will the bot make up answers?', 'It is configured to answer only from your approved information and to say when it does not know.'),
+            ('Can I see the conversations?', 'Yes. You can review transcripts to improve answers and follow up on leads.'),
             ("Will it replace my staff?", "No. It handles repetitive questions so your team can focus on customers who need real attention."),
             ("Can it work on WhatsApp?", "Yes, through the official WhatsApp Business Platform."),
             ("How long does set-up take?", "A first version can be live in a couple of weeks once your content is ready."),
@@ -407,12 +461,18 @@ POSTS = [
                 "<li>Backups and how fast you could recover.</li></ul>"]),
             ("Common problems", [
                 "Shared admin passwords, outdated plug-ins, no two-step login, backups stored on the same server, and former staff who still have access."]),
+            ('Quick wins you can do today', ['Turn on two-step login for email, banking and your website admin. Use a password manager and unique passwords. Remove accounts of former staff. Update your website software and plug-ins. Make a backup and, importantly, test restoring it. These steps close the doors attackers use most often.']),
+            ('Phishing and the human factor', ['Many attacks begin with a convincing message asking someone to click a link, send money or share a code. Train staff to pause and verify, especially when an email or WhatsApp message asks for urgent payment or changes bank details. Agree a rule that payment detail changes are confirmed by phone with a known number.']),
+            ('Email protection', ['Fraudsters often send mail pretending to be your domain. Proper email authentication settings make it harder, and help your genuine mail reach inboxes. It is a small technical change with a large benefit.']),
+            ('After the audit', ['Fix the highest risks first, set a date to re-test, and keep a short security routine: monthly updates, quarterly access review, and yearly audit. Security is a habit, not a one-off project.']),
             ("The report", [
                 "You get findings ranked by risk, explained in plain language, with clear steps to fix each one. We can fix them for you or hand the list to your own team."]),
             ("Link to compliance", [
                 "A good audit supports your duties under the Data Protection Act, 2019. See our <a href=\"/blogs/post/odpc-registration-data-protection-kenya-business/\">ODPC guide</a>."]),
         ],
         [
+            ('Is penetration testing different from an audit?', 'A penetration test actively tries to break in to prove what is exploitable, while an audit also reviews settings, policies and practices. Many engagements combine both.'),
+            ('Do you test mobile apps too?', 'Yes. Apps and the services behind them can be included in scope.'),
             ("How long does an audit take?", "A small business audit usually takes days, not weeks, depending on the number of systems."),
             ("Will testing disrupt my business?", "We agree scope and timing in writing and avoid risky tests on live systems."),
             ("Do I need an audit if I use a website builder?", "Your accounts, email and payment links still need checking."),
@@ -430,6 +490,10 @@ POSTS = [
                 "<ul><li>Properties, units and tenants with lease dates.</li><li>Rent invoices and M-Pesa payments posted by unit.</li>"
                 "<li>Arrears reminders by SMS or WhatsApp.</li><li>Maintenance requests with status updates.</li>"
                 "<li>Owner statements and agent commission reports.</li></ul>"]),
+            ('Tenant lifecycle', ['Record the application, deposit, lease dates and agreed rent. Generate monthly invoices automatically, track payments, apply late fees only if your lease allows, and handle notice and move-out with a checklist. Each step is logged so there is a clear history if a dispute arises.']),
+            ('Maintenance without chaos', ['Tenants report a problem by form or message. The request is logged with photos, assigned to a technician, and updated as it progresses. The tenant is notified when it is fixed. Landlords can see costs per property, which helps decide when repairs or upgrades are worthwhile.']),
+            ('Statements landlords trust', ['A monthly statement shows rent collected, arrears, expenses, your commission and the amount remitted. When landlords can see the detail without asking, calls and doubts drop and relationships improve.']),
+            ('Reducing arrears', ['Send a friendly reminder before rent is due, a second one on the due date and a firmer one after a few days. Automatic reminders are consistent and never forgotten, which gets many tenants paying on time.']),
             ("Rent by M-Pesa", [
                 "Using the unit number as the account reference, payments are matched without manual checking, and the tenant gets a receipt straight away."]),
             ("For agents managing many landlords", [
@@ -438,6 +502,8 @@ POSTS = [
                 "Pair the system with a listing website so vacant units are advertised and enquiries are captured automatically."]),
         ],
         [
+            ('Can I manage several landlords?', "Yes. Each landlord's properties and money are kept separate, with their own statements."),
+            ('Can I upload lease documents?', 'Yes, documents can be stored against the tenant or unit.'),
             ("Can tenants see their rent balance?", "Yes, through a simple web page or message request."),
             ("Does it work for a few units?", "Yes. It scales from a single building to hundreds of units."),
             ("Can it connect to a listings website?", "Yes. Vacancies can be published automatically."),
@@ -459,12 +525,18 @@ POSTS = [
                 "<li>You need deep links to M-Pesa, WhatsApp, KRA or your own systems.</li>"
                 "<li>Per-user licences are getting expensive.</li>"
                 "<li>You want to own the system and its data.</li></ul>"]),
+            ('Hidden costs of off-the-shelf', ['The sticker price is only the start. Add per-user fees as you hire, add-ons you need to unlock features, time spent working around gaps, copy-pasting between systems and data stuck in a format you cannot export. Many businesses discover that the cheap tool is the expensive one after two or three years.']),
+            ('Hidden costs of custom', ['Custom software also has running costs: hosting, security updates, small changes and support. It can also go wrong if the scope is vague or the developer disappears. Choose a partner who documents the system, hands over the code and offers a maintenance plan.']),
+            ('A simple scoring exercise', ['List your top ten requirements. Score each option from zero to two on how well it meets each one. Add the three-year cost. If an off-the-shelf tool scores high and costs less, buy it. If it scores low on the requirements that matter most, build.']),
+            ('How to start a custom project safely', ['Begin with a small phase that proves value in weeks, not months. Agree a fixed price for that phase, measure results, then decide on the next. This keeps risk low and lets you change direction based on real use.']),
             ("A middle path", [
                 "Many businesses keep standard tools for accounting and email and build custom software only for the part that makes them different, such as booking, dispatch or customer onboarding."]),
             ("Count the whole cost", [
                 "Compare three years of licences, workarounds and staff time against a one-time build plus support. Our <a href=\"/blogs/post/saas-vs-self-hosted-software/\">SaaS vs self-hosted guide</a> goes deeper."]),
         ],
         [
+            ('Can custom software replace several tools at once?', 'Often yes, if those tools overlap, but it is wise to replace them in steps.'),
+            ('What if my needs change?', 'Custom software can be changed, and you decide the priorities. With off-the-shelf you wait for the vendor.'),
             ("Is custom software always more expensive?", "Upfront, usually yes. Over several years it can be cheaper if you avoid growing licence fees and manual work."),
             ("Can we start small?", "Yes. Build the most painful workflow first, then extend."),
             ("Who owns custom software?", "You do, when the contract says so. We hand over code, domain and hosting access."),
