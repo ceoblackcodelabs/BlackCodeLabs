@@ -1,0 +1,422 @@
+"""Fourteen Kenya-focused commercial-intent articles (seeded by `manage.py seed_seo_batch2`).
+
+Rules: plain HTML, no technology names, no invented statistics, internal links to live pages only.
+"""
+from .kit import cta
+
+S = "/solutions/"
+
+
+def _post(slug, title, category, excerpt, short, sections, faq, links, wa):
+    body = [f"<p><strong>Short answer:</strong> {short}</p>"]
+    for h, paras in sections:
+        body.append(f"<h2>{h}</h2>")
+        for p in paras:
+            body.append(p if p.startswith("<") else f"<p>{p}</p>")
+    body.append(cta("Want this built for your business?",
+                    "Tell us what you need and get a fixed quote in KES with a clear timeline.", wa))
+    body.append('<p><strong>Related:</strong> ' + " · ".join(f'<a href="{u}">{t}</a>' for u, t in links) + "</p>")
+    body.append("<h2>Frequently asked questions</h2>")
+    for q, a in faq:
+        body.append(f"<h3>{q}</h3><p>{a}</p>")
+    return dict(slug=slug, title=title, category=category, excerpt=excerpt, body="".join(body))
+
+
+POSTS = [
+    _post(
+        "school-management-system-kenya",
+        "School Management System in Kenya: What to Look For (and What It Costs)",
+        "Enterprise Solutions",
+        "A practical guide for Kenyan school owners and principals: the modules that matter, M-Pesa fee collection, parent communication and how to choose a system you will actually use.",
+        "a good school management system in Kenya handles admissions, fee collection by M-Pesa, class and exam records, parent messaging and reports in one place, runs on any phone, and is set up around your school's own fee structure and report forms.",
+        [
+            ("What a school system should cover", [
+                "<ul><li><strong>Admissions and student records:</strong> one profile per learner with guardians, class, medical notes and history.</li>"
+                "<li><strong>Fees:</strong> fee structures per class and term, balances, receipts and arrears reports.</li>"
+                "<li><strong>Academics:</strong> timetables, marks entry, report forms and class rankings.</li>"
+                "<li><strong>Communication:</strong> SMS or WhatsApp notices to parents, with fee reminders sent automatically.</li>"
+                "<li><strong>Staff:</strong> attendance, payroll inputs and role-based access so a teacher sees only their own classes.</li></ul>"]),
+            ("Fee collection with M-Pesa", [
+                "Most school bursars still match payments by reading M-Pesa statements. A system connected to your Paybill posts each payment to the right learner automatically, using the admission number as the account reference, and sends the parent a receipt. That alone usually saves several hours every week at the start of term. See our guide to <a href=\"/blogs/post/mpesa-payments-business-system/\">M-Pesa payments in a business system</a>."]),
+            ("Features that look good but get ignored", [
+                "Long feature lists are not the goal. Ask the principal, the bursar and one class teacher what they do on a normal Monday, and make sure the system makes exactly those tasks faster. If a teacher needs a training day to enter marks, adoption will fail."]),
+            ("Custom or ready-made?", [
+                "Ready-made systems are cheaper to start but rarely match your report-form layout, fee structure or CBC assessment format. A custom system is built around how your school already works, and you own it. Many schools start with the modules that hurt most (fees and parent communication) and add the rest later."]),
+            ("How to choose, in five questions", [
+                "<ol><li>Can I see it running at another school?</li><li>Does it work well on a phone with a weak connection?</li>"
+                "<li>Can it post M-Pesa payments automatically?</li><li>Who owns the data if we stop paying?</li><li>What does support look like in term-opening week?</li></ol>"]),
+        ],
+        [
+            ("How much does a school management system cost in Kenya?", "It depends on the modules and the number of learners. Custom systems are quoted as a one-time build fee plus a monthly fee for hosting, security and support. We give a fixed quote after a short free demo."),
+            ("Can parents pay school fees by M-Pesa directly into the system?", "Yes. With a Paybill connected to the system, payments are matched to the learner and a receipt is sent immediately."),
+            ("Does it handle the Competency Based Curriculum?", "A custom system can be set up with your own assessment format and report forms, including CBC-style competency reports."),
+            ("Is student data safe?", "Student records are personal data under the Data Protection Act, 2019. A proper system uses encrypted connections, role-based access and regular backups."),
+        ],
+        [("/industries/schools/", "What we build for schools"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your school management system guide and would like a quote."),
+    _post(
+        "hotel-booking-system-nairobi",
+        "Hotel and Guest House Booking System in Nairobi: Get Direct Bookings",
+        "Web Development",
+        "How Nairobi hotels, lodges and guest houses can take direct bookings with M-Pesa and cards, stop double-bookings and rely less on commission-heavy platforms.",
+        "a hotel booking system lets guests check availability, book and pay on your own website, blocks double-bookings automatically, and sends confirmations by email and WhatsApp, so more of your revenue comes direct instead of through commission platforms.",
+        [
+            ("Why direct bookings matter", [
+                "Booking platforms bring guests but take a commission on every stay and own the guest relationship. A direct booking engine on your own site keeps the full rate and gives you the guest's contact details for repeat business."]),
+            ("What the system should do", [
+                "<ul><li>Live room availability and rates by date, including seasonal and weekday pricing.</li>"
+                "<li>Booking with M-Pesa, card or a deposit, and automatic receipts.</li>"
+                "<li>Automatic blocking so one room cannot be sold twice.</li>"
+                "<li>Confirmation and reminder messages by email and WhatsApp.</li>"
+                "<li>A simple admin view for reception: arrivals, departures, notes and cancellations.</li></ul>"]),
+            ("Connecting to other channels", [
+                "If you also list on other platforms, the system can keep calendars in sync so a booking on one side closes the room on the other. We scope this honestly: some channels allow it, some do not."]),
+            ("Make the website sell", [
+                "The booking form is only half of it. Fast pages on mobile, real photos, clear rates, a map and directions, and good local search listings are what turn a visitor into a booking. See our <a href=\"/blogs/post/local-seo-nairobi-google-business-profile-guide/\">Nairobi local SEO guide</a>."]),
+        ],
+        [
+            ("Can guests pay a deposit by M-Pesa when booking?", "Yes. You can require a deposit or full payment, and the booking is confirmed automatically once the payment is received."),
+            ("Will it stop double-bookings?", "Yes. Each room date is reserved the moment it is booked, so it cannot be sold again."),
+            ("Does it work for tour operators and lodges too?", "Yes. The same approach works for packages, tours and lodge stays. See our tourism page for examples."),
+            ("How long does it take to build?", "A focused booking website usually takes a few weeks, depending on the number of room types and integrations."),
+        ],
+        [("/industries/tourism/", "What we build for tourism"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your hotel booking system guide and would like a quote."),
+    _post(
+        "mpesa-paybill-vs-till-number-business-kenya",
+        "Paybill vs Till Number: Which M-Pesa Option Is Right for Your Business?",
+        "Business & Strategy",
+        "Paybill or Buy Goods Till? A plain comparison for Kenyan business owners, including which one suits automation, reconciliation and online payments.",
+        "use a Till (Buy Goods) for simple in-person sales, and a Paybill when you need account numbers, bulk reconciliation or to connect payments to a website or system; if you plan any automation, a Paybill is usually the more flexible choice.",
+        [
+            ("How they differ", [
+                "<ul><li><strong>Till number (Buy Goods):</strong> customers enter the till and the amount. Simple and quick, ideal for shops, salons and restaurants.</li>"
+                "<li><strong>Paybill:</strong> customers enter the business number, an account number and the amount. The account number lets you tell customers or invoices apart.</li></ul>"]),
+            ("When a Till is enough", [
+                "If you sell over the counter and reconcile by looking at the day's statement, a Till is easy and familiar to customers."]),
+            ("When you need a Paybill", [
+                "Rent, school fees, subscriptions, utilities, loan repayments and any case where many customers pay regular amounts against a reference. The account number is what makes automatic matching possible."]),
+            ("Online payments and automation", [
+                "To accept payments on a website or app, or to post payments into a system automatically, you connect through Safaricom's Daraja platform using STK Push and payment notifications. This works with business shortcodes and needs the right set-up and approvals. Our <a href=\"/blogs/post/mpesa-daraja-stk-push-integration-guide/\">STK Push integration guide</a> explains the flow."]),
+            ("Fees and registration", [
+                "Charges and requirements change, so check Safaricom's current tariff and the documents they ask for before you apply. We do not quote fees here because they are updated by Safaricom from time to time."]),
+        ],
+        [
+            ("Can I connect a Till to my website?", "Options depend on the shortcode type and Safaricom's current rules. We assess your shortcode first and tell you honestly what is possible."),
+            ("Which is better for reconciliation?", "A Paybill, because every payment carries an account reference you can match to a customer or invoice."),
+            ("Can I have both?", "Yes. Some businesses use a Till at the counter and a Paybill for online or recurring payments."),
+        ],
+        [(S + "api/", "API and payment integrations"), ("/blogs/post/mpesa-payments-business-system/", "M-Pesa in a business system"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your Paybill vs Till guide and need M-Pesa set up for my business."),
+    _post(
+        "whatsapp-business-api-kenya-guide",
+        "WhatsApp Business API in Kenya: Automate Customer Replies and Follow-Ups",
+        "Business & Strategy",
+        "What the WhatsApp Business Platform is, how it differs from the free app, and how Kenyan businesses use it for quotes, bookings, reminders and support.",
+        "the WhatsApp Business app is fine for one phone, but the WhatsApp Business Platform (API) lets several staff share one number, send approved templates and connect to your CRM or booking system so replies and follow-ups can be automated.",
+        [
+            ("App vs platform", [
+                "The free WhatsApp Business app has labels, quick replies and catalogues, but it lives on one device. The platform connects your number to software, so a team can reply from a shared inbox and systems can send messages automatically."]),
+            ("What businesses automate", [
+                "<ul><li>Instant replies to common questions, with a handover to a person when needed.</li>"
+                "<li>Booking and appointment confirmations and reminders.</li>"
+                "<li>Order updates and payment receipts after an M-Pesa payment.</li>"
+                "<li>Follow-ups to quotes that have gone quiet.</li></ul>"]),
+            ("The rules you must follow", [
+                "Messages that start a conversation outside the 24-hour window must use pre-approved templates, and customers must have agreed to hear from you. Keep messages useful and let people opt out. Respecting consent also keeps you aligned with the Data Protection Act, 2019."]),
+            ("Keep it human", [
+                "A good set-up answers the routine questions quickly and hands the rest to a person with the full conversation history. It never invents prices or promises."]),
+        ],
+        [
+            ("Do I need a new number?", "Usually you register a number for the platform. We advise on whether to use a new number or migrate an existing one."),
+            ("Does it cost per message?", "Meta charges per conversation depending on the type, and rates change, so check their current pricing. We include the running cost in your monthly plan estimate."),
+            ("Can it connect to M-Pesa and my CRM?", "Yes. Payments and customer records can trigger messages automatically."),
+        ],
+        [(S + "automation/", "Business automation"), (S + "chatbots/", "AI chatbots"), ("/blogs/post/automated-follow-ups-whatsapp-email/", "Automated follow-ups"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your WhatsApp Business API guide and want to automate my customer replies."),
+    _post(
+        "ecommerce-website-kenya-mpesa-checkout",
+        "How to Build an Online Store in Kenya With M-Pesa Checkout",
+        "Web Development",
+        "Planning an online shop in Kenya? The features, delivery set-up and M-Pesa checkout steps that turn browsers into paying customers.",
+        "a Kenyan online store needs fast mobile pages, clear product photos, M-Pesa (and card) checkout, delivery options by area, and automatic order confirmations; start with a small catalogue and grow it once orders flow.",
+        [
+            ("Start with the customer's phone", [
+                "Most Kenyan shoppers browse on mobile, often on a weak connection. Keep pages light, show the price early, and make the buy button easy to reach with one thumb."]),
+            ("Checkout that Kenyans actually use", [
+                "Offer M-Pesa STK Push so the customer confirms on their phone without typing a paybill number, plus card payment for those who prefer it. Confirm the order the moment payment lands. See our <a href=\"/blogs/post/checkout-ux-mpesa/\">M-Pesa checkout design guide</a>."]),
+            ("Delivery and returns", [
+                "Set delivery fees by area (Nairobi, major towns, upcountry), show an estimated delivery time, and state your returns policy in plain words. Unclear delivery cost is a top reason baskets are abandoned."]),
+            ("Stock and orders", [
+                "Connect stock to orders so you never sell what you do not have, and give your team a simple order screen with status updates that notify the customer by SMS or WhatsApp."]),
+            ("Get found", [
+                "Write unique product descriptions, use clear category pages and add your shop to Google Business Profile so local buyers can find you."]),
+        ],
+        [
+            ("How much does an online store cost in Kenya?", "Our custom web platform or online store with M-Pesa starts from KES 150,000. A smaller catalogue site costs less. See the pricing page for current figures."),
+            ("Can I manage products myself?", "Yes. You get an admin area to add products, change prices and process orders."),
+            ("Do I need a business registration to accept M-Pesa online?", "You need a Safaricom business shortcode, which has its own requirements. We guide you through it."),
+        ],
+        [("/industries/retail/", "What we build for retail"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your online store guide and want a shop with M-Pesa checkout."),
+    _post(
+        "kra-etims-invoicing-software-kenya",
+        "KRA eTIMS and Your Business Software: What to Check",
+        "Business & Strategy",
+        "Using eTIMS for tax invoices? What Kenyan businesses should check in their billing or POS software so invoices stay compliant and bookkeeping stays simple.",
+        "if your business issues invoices in Kenya, check that your billing or point-of-sale software can issue eTIMS-compliant invoices or connect to KRA's system, so you do not retype sales and your records match what KRA sees.",
+        [
+            ("Why it matters", [
+                "KRA's electronic tax invoice management system is how many businesses now issue and report invoices. Doing it by hand duplicates work and invites mistakes."]),
+            ("What to ask your software", [
+                "<ul><li>Can it issue invoices that meet the current KRA requirements?</li>"
+                "<li>Does it keep your customers' PINs and item codes correctly?</li>"
+                "<li>Can it export clean sales reports for your accountant?</li>"
+                "<li>Does it link to M-Pesa so paid invoices are marked paid automatically?</li></ul>"]),
+            ("Check the official rules", [
+                "Requirements and deadlines are set by KRA and can change. Always confirm the current rules on KRA's website or with your tax adviser. We build the software integration; we do not give tax advice."]),
+            ("Integrate once, save every month", [
+                "When sales, payments and invoices live in one system, month-end becomes a report instead of a week of reconciliation."]),
+        ],
+        [
+            ("Can you integrate my system with eTIMS?", "We assess your current system and the available KRA options first, then tell you honestly what can be connected."),
+            ("Do small businesses need this?", "Obligations depend on your registration and turnover. Confirm with KRA or your accountant."),
+        ],
+        [(S + "api/", "API integrations"), ("/blogs/post/mpesa-payments-business-system/", "M-Pesa in a business system"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your eTIMS guide and need my billing software checked."),
+    _post(
+        "odpc-registration-data-protection-kenya-business",
+        "ODPC Registration and the Data Protection Act: A Simple Guide for Kenyan Businesses",
+        "Security & Bug Bounty",
+        "Do you need to register with the Office of the Data Protection Commissioner? A plain-language checklist of what Kenyan businesses should do with customer data.",
+        "if your business collects personal data such as names, phone numbers or ID details, the Data Protection Act, 2019 applies to you; check whether you must register with the ODPC, keep a clear privacy notice, secure the data and respond to people's requests.",
+        [
+            ("What counts as personal data", [
+                "Names, phone numbers, emails, ID numbers, photos, location, employee and customer records. If you can identify a person from it, treat it as personal data."]),
+            ("A practical checklist", [
+                "<ol><li>Find out if you must register as a data controller or processor, using the ODPC's guidance.</li>"
+                "<li>Publish a privacy notice that says what you collect and why.</li>"
+                "<li>Collect only what you need and get consent where required.</li>"
+                "<li>Protect the data: strong passwords, access limits, backups and encryption.</li>"
+                "<li>Have a way to handle requests to see or delete someone's data.</li>"
+                "<li>Know what to do if there is a breach, including who to notify.</li></ol>"]),
+            ("Where systems come in", [
+                "Many breaches come from weak website forms, shared passwords and unencrypted backups. A security audit finds these before someone else does."]),
+            ("Check the source", [
+                "Requirements, fees and deadlines come from the ODPC and the Act. Confirm the details on the ODPC website. This guide is general information, not legal advice."]),
+        ],
+        [
+            ("Do I need to register with the ODPC?", "It depends on what data you handle and your size. Use the ODPC's guidance or ask a lawyer to confirm."),
+            ("Can you help us comply?", "We run security audits and fix the technical gaps. For legal interpretation, speak to a qualified advocate."),
+            ("What are the risks of ignoring it?", "Penalties are possible, and a breach damages customer trust. Prevention is cheaper."),
+        ],
+        [(S + "security/", "Cybersecurity services"), ("/blogs/post/startup-compliance-kenya/", "Startup compliance in Kenya"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your ODPC guide and would like a security and compliance audit."),
+    _post(
+        "cctv-installation-nairobi-business-guide",
+        "CCTV Installation in Nairobi: A Buyer's Guide for Shops, Offices and Estates",
+        "Security & Bug Bounty",
+        "How to plan CCTV for your Nairobi premises: camera types, coverage, storage, remote viewing and what to ask an installer before you pay.",
+        "good CCTV starts with a site survey, not a camera count: decide what you must see (entrances, tills, stock, parking), choose camera types for day and night, size the storage, and make sure you can view it from your phone.",
+        [
+            ("Plan coverage first", [
+                "List the points that matter: entrances and exits, cash points, stores, loading areas and perimeter. Place cameras so faces and number plates are readable, not just a wide view."]),
+            ("Choosing cameras", [
+                "<ul><li><strong>Day and night:</strong> check low-light and infrared performance.</li>"
+                "<li><strong>Resolution:</strong> higher is better only where you need detail.</li>"
+                "<li><strong>Weather protection:</strong> outdoor units must be rated for rain and dust.</li></ul>"]),
+            ("Storage and remote viewing", [
+                "Decide how many days of footage you must keep and size the recorder to match. Set up phone viewing with strong passwords, and keep the recorder on a protected network so it cannot be reached by strangers."]),
+            ("Power and uptime", [
+                "Backup power keeps cameras recording during outages, which is when incidents often happen."]),
+            ("Ask the installer", [
+                "Request a site survey, a written quote listing every item, warranty terms and who maintains the system after installation."]),
+        ],
+        [
+            ("How much does CCTV installation cost?", "It depends on the number of cameras, cable runs and storage. We quote after a site visit."),
+            ("Can I watch the cameras on my phone?", "Yes. Remote viewing is standard, set up securely."),
+            ("Do you also do access control?", "Yes. We install access control and can link it to your wider security set-up."),
+        ],
+        [(S + "cctv-surveillance/", "CCTV and surveillance"), (S + "access-control/", "Access control"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your CCTV guide and would like a site survey and quote."),
+    _post(
+        "pos-system-kenya-small-business",
+        "Choosing a POS System for a Small Business in Kenya",
+        "Business & Strategy",
+        "What a point-of-sale system should do for a Kenyan shop, salon or restaurant: M-Pesa, stock, receipts, multiple branches and working when the internet drops.",
+        "a good Kenyan POS records every sale, takes M-Pesa and cash, tracks stock, prints or sends receipts, works when the internet drops, and gives you daily sales reports you can read on your phone.",
+        [
+            ("Must-have features", [
+                "<ul><li>Fast sales screen your staff can learn in minutes.</li><li>M-Pesa and cash in one till report.</li>"
+                "<li>Stock levels that drop with each sale and alert you on low items.</li>"
+                "<li>Staff logins so you can see who sold what.</li>"
+                "<li>Reports by day, product and branch.</li></ul>"]),
+            ("Offline matters", [
+                "Internet cuts should not stop sales. Ask whether the system keeps working offline and syncs later."]),
+            ("Multiple branches", [
+                "If you plan to grow, pick a system that shows all branches in one dashboard instead of separate spreadsheets."]),
+            ("Off-the-shelf or custom", [
+                "Off-the-shelf POS is quick to start. Custom makes sense when you have unusual pricing, bundles, loyalty rules or need links to accounting and delivery."]),
+        ],
+        [
+            ("Can the POS reduce stock theft?", "It does not stop it, but staff logins, stock counts and variance reports make losses visible quickly."),
+            ("Does it work on a phone or tablet?", "Yes, a good system runs on phones, tablets and a normal computer."),
+            ("Can it connect to my online store?", "Yes. One stock count can serve both the shop and the website."),
+        ],
+        [("/industries/retail/", "What we build for retail"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your POS guide and would like a quote for my shop."),
+    _post(
+        "sacco-management-software-kenya",
+        "SACCO Management Software in Kenya: Members, Loans and M-Pesa in One System",
+        "Enterprise Solutions",
+        "What a SACCO or chama needs from software: member records, contributions, loans, statements and M-Pesa deposits that post automatically.",
+        "SACCO software should keep member records, post contributions and loan repayments automatically from M-Pesa, calculate interest and balances correctly, and give members statements they can view on their phones.",
+        [
+            ("Core modules", [
+                "<ul><li>Member registration with next of kin and documents.</li><li>Contributions and shares with automatic posting from M-Pesa.</li>"
+                "<li>Loan applications, approvals, schedules and repayment tracking.</li>"
+                "<li>Statements and balances for each member.</li>"
+                "<li>Reports for the committee and for audit.</li></ul>"]),
+            ("Trust is the product", [
+                "Members must see that their money is recorded correctly. Clear statements and an audit trail of every change build confidence and reduce disputes."]),
+            ("Rules and regulation", [
+                "Regulated SACCOs have supervisory and reporting requirements. Confirm what applies to you with the regulator, and we will build reports to match."]),
+            ("Chama and smaller groups", [
+                "A lighter system suits informal groups: contributions, rotating payouts and reminders by WhatsApp."]),
+        ],
+        [
+            ("Can members check balances on their phones?", "Yes, through a secure web page or mobile app, with each member seeing only their own account."),
+            ("Does it post M-Pesa deposits automatically?", "Yes, when connected to your Paybill."),
+            ("Can you migrate our existing Excel records?", "Yes. We clean and import member and loan history, then agree the opening balances with you."),
+        ],
+        [(S + "development/", "Custom development"), (S + "api/", "M-Pesa and API integrations"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your SACCO software guide and would like a quote."),
+    _post(
+        "mobile-app-development-cost-kenya",
+        "How Much Does a Mobile App Cost in Kenya? (2026 Price Guide)",
+        "Mobile Development",
+        "What drives the price of an Android and iOS app in Kenya, typical ranges, hidden costs to plan for and how to start small.",
+        "a simple business app can start in the low hundreds of thousands of shillings, and a full app with a backend, payments and admin panel costs more; our mobile app with backend starts from KES 450,000, and the final price depends on features, screens and integrations.",
+        [
+            ("What drives the cost", [
+                "<ul><li>Number of screens and features.</li><li>User accounts and an admin panel.</li>"
+                "<li>M-Pesa, maps, notifications and other integrations.</li>"
+                "<li>Whether you need both Android and iOS.</li>"
+                "<li>Design effort and testing time.</li></ul>"]),
+            ("Costs people forget", [
+                "Store developer accounts, hosting for the backend, SMS or notification charges, security updates and fixes after each phone system update. Budget for these every year."]),
+            ("Start small", [
+                "Build a first version that does one job well, put it in front of real users, then add features based on what they use. This is usually cheaper and safer than building everything at once."]),
+            ("App or website?", [
+                "If users only need to browse or book, a fast mobile website may be enough. Read our guide on <a href=\"/blogs/post/website-vs-web-app-vs-mobile-app-for-your-kenyan-business/\">website vs web app vs mobile app</a>."]),
+        ],
+        [
+            ("How long does it take to build an app?", "Most apps take a few months from design to store release, depending on scope and feedback speed."),
+            ("Who owns the app?", "You do. The code, designs and store accounts should be in your name."),
+            ("Can you maintain it after launch?", "Yes. We offer maintenance plans for updates, fixes and hosting."),
+        ],
+        [(S + "development/", "App development"), ("/pricing/", "Pricing"), ("/blogs/post/how-much-does-a-website-cost-in-kenya/", "Website cost guide"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your app cost guide and would like a quote for my app idea."),
+    _post(
+        "ai-chatbot-for-kenyan-business",
+        "AI Chatbot for Your Kenyan Business: Use Cases, Limits and Costs",
+        "Business & Strategy",
+        "How an AI chatbot answers customers on your website and WhatsApp, what it is good at, where it needs a human, and how to start safely.",
+        "an AI chatbot can answer routine questions on your website and WhatsApp around the clock using your own approved information, capture leads, and hand complex cases to your team, but it must be trained on your content and tested before it talks to customers.",
+        [
+            ("Good use cases", [
+                "<ul><li>Prices, opening hours, locations and delivery questions.</li><li>Booking requests and appointment reminders.</li>"
+                "<li>Collecting customer details for a salesperson to follow up.</li>"
+                "<li>After-hours replies so no enquiry waits until morning.</li></ul>"]),
+            ("Where it needs a person", [
+                "Complaints, negotiations and anything involving money decisions should go to a human. A good bot says so and passes the conversation on with the history."]),
+            ("Keep answers accurate", [
+                "The bot should answer from your documents and price lists, not guess. We test it against real customer questions and set rules for what it must never say."]),
+            ("Language", [
+                "Customers write in English, Swahili and Sheng. Plan for mixed language and test with real messages."]),
+        ],
+        [
+            ("Will it replace my staff?", "No. It handles repetitive questions so your team can focus on customers who need real attention."),
+            ("Can it work on WhatsApp?", "Yes, through the official WhatsApp Business Platform."),
+            ("How long does set-up take?", "A first version can be live in a couple of weeks once your content is ready."),
+        ],
+        [(S + "chatbots/", "AI chatbots"), (S + "automation/", "Business automation"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your AI chatbot guide and would like one for my business."),
+    _post(
+        "cybersecurity-audit-kenya-sme",
+        "Cybersecurity Audit for Kenyan SMEs: What It Covers and Why It Pays Off",
+        "Security & Bug Bounty",
+        "What happens in a security audit, the common weaknesses we see in small business websites and systems, and how to prioritise fixes.",
+        "a cybersecurity audit tests your website, servers, accounts and staff habits for weaknesses, then gives you a ranked list of fixes; for most SMEs the biggest wins are strong passwords, two-step login, updates, backups and locking down admin access.",
+        [
+            ("What we check", [
+                "<ul><li>Website and web application for common attack paths.</li><li>Server and hosting configuration.</li>"
+                "<li>Email security, including spoofing protection.</li><li>Account security and access rights.</li>"
+                "<li>Backups and how fast you could recover.</li></ul>"]),
+            ("Common problems", [
+                "Shared admin passwords, outdated plug-ins, no two-step login, backups stored on the same server, and former staff who still have access."]),
+            ("The report", [
+                "You get findings ranked by risk, explained in plain language, with clear steps to fix each one. We can fix them for you or hand the list to your own team."]),
+            ("Link to compliance", [
+                "A good audit supports your duties under the Data Protection Act, 2019. See our <a href=\"/blogs/post/odpc-registration-data-protection-kenya-business/\">ODPC guide</a>."]),
+        ],
+        [
+            ("How long does an audit take?", "A small business audit usually takes days, not weeks, depending on the number of systems."),
+            ("Will testing disrupt my business?", "We agree scope and timing in writing and avoid risky tests on live systems."),
+            ("Do I need an audit if I use a website builder?", "Your accounts, email and payment links still need checking."),
+        ],
+        [(S + "security/", "Cybersecurity services"), ("/blogs/post/startup-security-basics/", "Security basics"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your cybersecurity audit guide and want an audit for my business."),
+    _post(
+        "property-management-software-kenya",
+        "Property Management Software in Kenya: Rent Collection, Tenants and Statements",
+        "Enterprise Solutions",
+        "How landlords and agents can collect rent by M-Pesa, track arrears, manage tenants and maintenance, and send owners clear monthly statements.",
+        "property management software lets you collect rent by M-Pesa with each payment matched to the right unit, track arrears, log maintenance, and send landlords statements automatically, replacing notebooks and spreadsheets.",
+        [
+            ("What it should handle", [
+                "<ul><li>Properties, units and tenants with lease dates.</li><li>Rent invoices and M-Pesa payments posted by unit.</li>"
+                "<li>Arrears reminders by SMS or WhatsApp.</li><li>Maintenance requests with status updates.</li>"
+                "<li>Owner statements and agent commission reports.</li></ul>"]),
+            ("Rent by M-Pesa", [
+                "Using the unit number as the account reference, payments are matched without manual checking, and the tenant gets a receipt straight away."]),
+            ("For agents managing many landlords", [
+                "Separate each landlord's income and expenses so statements are accurate and disputes are rare."]),
+            ("Beyond rent", [
+                "Pair the system with a listing website so vacant units are advertised and enquiries are captured automatically."]),
+        ],
+        [
+            ("Can tenants see their rent balance?", "Yes, through a simple web page or message request."),
+            ("Does it work for a few units?", "Yes. It scales from a single building to hundreds of units."),
+            ("Can it connect to a listings website?", "Yes. Vacancies can be published automatically."),
+        ],
+        [("/industries/real-estate/", "What we build for real estate"), (S + "development/", "Custom development"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your property management guide and would like a quote."),
+    _post(
+        "custom-software-vs-off-the-shelf-kenya",
+        "Custom Software or Off-the-Shelf? How Kenyan Businesses Should Decide",
+        "Software Development",
+        "A simple decision guide: when ready-made software is enough, when custom pays off, and how to avoid paying for features you never use.",
+        "buy off-the-shelf software when your process is standard and speed matters, and build custom when your process is your advantage, you need links to M-Pesa and other systems, or you are paying for many licences you barely use.",
+        [
+            ("Choose off-the-shelf when", [
+                "<ul><li>Your process is common (basic accounting, email, payroll).</li><li>You need to start this week.</li>"
+                "<li>The monthly fee is small and the features fit.</li></ul>"]),
+            ("Choose custom when", [
+                "<ul><li>Your process is unusual and the product keeps forcing workarounds.</li>"
+                "<li>You need deep links to M-Pesa, WhatsApp, KRA or your own systems.</li>"
+                "<li>Per-user licences are getting expensive.</li>"
+                "<li>You want to own the system and its data.</li></ul>"]),
+            ("A middle path", [
+                "Many businesses keep standard tools for accounting and email and build custom software only for the part that makes them different, such as booking, dispatch or customer onboarding."]),
+            ("Count the whole cost", [
+                "Compare three years of licences, workarounds and staff time against a one-time build plus support. Our <a href=\"/blogs/post/saas-vs-self-hosted-software/\">SaaS vs self-hosted guide</a> goes deeper."]),
+        ],
+        [
+            ("Is custom software always more expensive?", "Upfront, usually yes. Over several years it can be cheaper if you avoid growing licence fees and manual work."),
+            ("Can we start small?", "Yes. Build the most painful workflow first, then extend."),
+            ("Who owns custom software?", "You do, when the contract says so. We hand over code, domain and hosting access."),
+        ],
+        [(S + "development/", "Custom development"), ("/blogs/post/how-to-choose-a-software-development-company-in-kenya/", "Choosing a software company"), ("/pricing/", "Pricing"), ("/contact/", "Contact us")],
+        "Hi BlackCodeLabs, I read your custom vs off-the-shelf guide and want advice on my project."),
+]
